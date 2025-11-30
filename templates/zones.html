@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <title>AX PRO Wireless Alarm System
+      </title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+        <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+        <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+        <link href="/static/css/styles.css" rel="stylesheet" />
+        <link href="/static/css/modal.css" rel="stylesheet" />
+        <script src="/static/js/common.js"></script>
+        <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+       
+        <!-- Styles -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+<!-- Or for RTL support -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.rtl.min.css" />
+
+<!-- Scripts -->
+
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+-->
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.full.min.js"></script>
+        <script>
+          $(function(){
+           $("#zoneType").select2({
+            dropdownParent: $('#exampleModalZone'),
+            theme: "bootstrap-5",
+    
+    //width:$( this ).hasClass( 'w-100' ) ? '100%' : 'style',
+    placeholder: $( this ).data( 'placeholder' ),
+          }); 
+        }); 
+         </script>
+      </head>
+    <body class="sb-nav-fixed">
+         
+<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+    <!-- Navbar Brand-->
+    <a class="navbar-brand ps-3" href="/">AX PRO<br> Système d'alarme
+    </a>
+    <!-- Sidebar Toggle-->
+    <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
+    <!-- Navbar Search-->
+    <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+        <!--<div class="input-group">
+            <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
+            <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
+        </div>-->
+    </form>
+    <!-- Navbar-->
+    <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <li><a id="username" class="dropdown-item" href="#!">{{username}} {{lastname}}</a></li>
+                <!--<li><a class="dropdown-item" href="#!">Settings</a></li>-->
+                <li><hr class="dropdown-divider" /></li>
+                <form id="logout-form">
+                    <button type="submit" class="dropdown-item">Déconnexion</button>
+                </form>
+            </ul>
+        </li>
+    </ul>
+    <div id="myRole" style="display: none;">{{role}}</div>
+</nav>
+
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+                
+            </div>
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid px-4">
+                        <h1 class="mt-4">Configuration des zones</h1>
+                        <ol class="breadcrumb mb-4">
+                           <!---- -- <li class="breadcrumb-item"><a href="/index">Dashboard</a></li>
+                            <li class="breadcrumb-item active">Partitons Status</li>-->
+                        </ol>
+                    
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                <div class="col">
+                                <i class="fas fa-table me-1"></i>
+                                Configuration des zones
+                            </div>
+                            <div class="col-auto">
+                                <div class="input-group">
+                                    <input id="serial1" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                    
+                                    <button class="btn btn-primary" id="search1" type="button" disabled>
+                                      <i class="fas fa-search"></i>
+                                    </button>
+                                    <div class="invalid-tooltip">
+                                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                    </div>
+                                  </div>
+                            </div>
+                            </div>   
+                            </div>
+                            <div class="card-body">
+                              <div class="level2Element">
+                               <!---- <button type="button" class="btn btn-primary add-zone" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                                  Add Zone
+                                </button>-->
+                                <button type="button" class="btn btn-primary me-2 add-zone" style="display: none; margin-bottom: 10px;"><i class="fa fa-plus"></i> Ajouter </button>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <table id="datatablesSimple2" class="display nowrap"  style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nom</th>
+                                            <th>Type de détecteur</th>
+                                            <th>N° de série</th>
+                                            <th>SubSystem No</th>
+                                            <th>Type zone</th>
+                                       
+                                            <th>ttt</th>
+                                            
+                                            <th>linkedsys</th>
+                                            <th>supportsys</th>
+                                            <th>enter</th>
+                                            <th>exit</th>
+                                            <th>stay</th>
+                                            <th>siren</th>
+                                            <th>stayaway</th>
+                                            <th>relate</th>
+                                            <th>chime</th>
+                                            <th>silent</th>
+                                            <th>warning</th>
+                                            <th>isassociated</th>
+                                            <th>suppzone</th>
+                                            <th>alreadyzone</th>
+                                            <th>suppipc</th>
+                                            <th>alreadyic</th>
+                                            <th>associatedtime</th>
+                                            <th>timeout type</th>
+                                            <th>timeout</th>
+            
+                                            <th>knock</th>
+                                            <th>knocktime</th>
+                                            <th>key</th>
+                                            <th>zonestatus</th>
+                                            <th>arm</th>
+                                            <th>final</th>
+                                            <th>restart</th>
+                                            <th>assozone</th>
+                                            <th>assochan</th>
+                                           <th>maxchan</th>
+                                            <th>relatedchan</th>
+                                            <th>supppir</th>
+                                            <th>pir</th>
+                                            <th>armno</th>
+                                            <th>relator</th>
+                                            <th>report</th>
+                                            <th>reportenabled</th>
+                                            <th>Connexion</th>
+                                            <th>Opération</th>
+                                            
+                                          </tr>
+                                    </thead>
+                                    <tbody>  
+                                    </tbody>
+                                </table>
+                              </div>
+                            </div>
+                           <!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Paramètres de zone</h5>
+                <button type="button" class="btn-close" aria-label="Close"></button>
+                    <!--<span aria-hidden="true">&times;</span>-->
+                </button>
+            </div>
+            <div class="modal-body">
+                <ul class="list-group list-group-flush mx-n2">
+                    <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">ID</h6>
+                        </div>
+                        <div class="input-group mb-3">
+                            <input autocomplete="off" id="zonep1" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                          </div>
+                      </li>
+                      <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Nom</h6>
+                        </div>
+                        <div class="input-group mb-3">
+                            <input autocomplete="off" id="zonep2" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+                          </div>
+                      </li>
+                      <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Type zone</h6>
+                        </div>
+                        <select id="zonep3" class="form-select" aria-label="Default select example">
+                       
+                          
+                        </select>
+                      </li>
+                    <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Zone associée</h6>
+                      </div>
+                      <ul class="selectgroupe" id="zonep4">
+                        
+                               
+                      </ul>
+                    </li>
+                    <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Mode Armement</h6>
+                      </div>
+                      <select id="zonep18" class="form-select" aria-label="Default select example">
+                        <option value="and">and</option>
+                        <option value="or">or</option>  
+                      </select>
+                    </li>
+                    <li class="delayTime list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Délai d'entrée</h6>
+                      </div>
+                      <div class="input-group mb-3 ">
+                        <input autocomplete="off" id="zonep5" type="text" class="form-control"aria-describedby="basic-addon3">
+                      </div>
+                    </li>
+                    <li class="delayTime list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Délai de sortie</h6>
+                        </div>
+                        <div class="input-group mb-3 ">
+                          <input autocomplete="off" id="zonep6" type="text" class="form-control"aria-describedby="basic-addon3">
+                        </div>
+                      </li>
+                      <li class="delayTime list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Délai d'armement en mode à domicile
+                          </h6>
+                        </div>
+                        <div class="input-group mb-3 ">
+                          <input autocomplete="off" id="zonep7" type="text" class="form-control"aria-describedby="basic-addon3">
+                        </div>
+                      </li>
+                      <li class="reportSendDelay list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                          <h6 class="mb-0">Redémarrage temps activé</h6>
+                        </div>
+                        <div class="form-check form-switch">
+                          <input autocomplete="off" id="zonep27" class="form-check-input" type="checkbox" role="switch">
+                        </div>
+                      </li>
+                    <li class="awayBypass list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Suspension en mode à domicile Enabled</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input autocomplete="off" id="zonep9" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                    <li class="armNoBypass list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Interdire la suspension à l'armement</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input autocomplete="off" id="zonep26" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                   <!---- <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Relate Detector</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input autocomplete="off" id="zonep10" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>-->
+                    <li class="chime list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Carillon
+                        </h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input autocomplete="off" id="zonep11" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                    <li class="chime list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Sonnerie de carillon</h6>
+                        </div>
+                        <select id="zonep12" class="form-select" aria-label="Default select example">
+                          <option value="single">Son unique</option>
+                          <option value="continuous">Son continu</option>  
+                        </select>
+                      </li>
+                    <li class="silent list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Effacement d'alarme</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input autocomplete="off" id="zonep13" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                    <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Délai de la sirène</h6>
+                      </div>
+                      <select id="zonep8" class="form-select" aria-label="Default select example">
+                       
+                          
+                      </select>
+                    </li>
+                    <li class="crossZoneCfg list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Zone de croisement</h6>
+                      </div>
+                      <select id="zonep14" class="form-select" aria-label="Default select example">
+                         
+                      </select>
+                    </li>
+                    <li class="crossZoneCfg list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Taux d'interrogation</h6>
+                      </div>
+                      <div class="input-group mb-3 ">
+                        <input autocomplete="off" id="zonep17" type="text" class="form-control"aria-describedby="basic-addon3">
+                      </div>
+                    </li>
+                    <li class="common1 list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Lié Channel</h6>
+                      </div>
+                      <select id="zonep15" class="form-select" aria-label="Default select example">
+                         
+                      </select>
+                    </li>
+                    <li class="common1 list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Lié PIRCAM</h6>
+                      </div>
+                      <select id="zonep16" class="form-select" aria-label="Default select example">
+                         
+                      </select>
+                    </li>
+                    <li class="doubleKnock list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Double déclenchement</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input autocomplete="off" id="zonep19" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                    <li class="doubleKnock list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Intervalle de temps entre deux déclenchements
+                        </h6>
+                      </div>
+                      <div class="input-group mb-3 ">
+                        <input autocomplete="off" id="zonep20" type="text" class="form-control"aria-describedby="basic-addon3">
+                      </div>
+                    </li>
+                    <li class="timeout list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Valeur de délai d'attente</h6>
+                      </div>
+                      <div class="input-group mb-3 ">
+                        <input autocomplete="off" id="zonep21" type="text" class="form-control"aria-describedby="basic-addon3">
+                      </div>
+                    </li>
+                    <li class="timeout list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Type d'alarme de délai d'attente</h6>
+                      </div>
+                      <select id="zonep22" class="form-select" aria-label="Default select example">
+                        <option value="tigger">Alarme dans la zone activée</option>
+                        <option value="recover">Réinitialiser la temporisation</option>  
+                      </select>
+                    </li>
+                    <li class="finalDoorExit list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Sortie de la dernière porte</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input autocomplete="off" id="zonep23" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                    <li class="reportSendDelay list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Temps d'avertissement activé</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input autocomplete="off" id="zonep28" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                    <li class="reportSendDelay list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Temps d'avertissement</h6>
+                      </div>
+                      <div class="input-group mb-3 ">
+                        <input autocomplete="off" id="zonep29" type="text" class="form-control"aria-describedby="basic-addon3">
+                      </div>
+                    </li>
+                    <li class="newKeyZoneTriggerTypeCfg list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Type de déclenchement</h6>
+                      </div>
+                      <select id="zonep24" class="form-select" aria-label="Default select example">
+                        <option value="triggerTimes">par nombre de déclenchements</option>
+                        <option value="zoneStatus">par état de zone</option>  
+                      </select>
+                    </li>
+                    <li class="newKeyZoneTriggerTypeCfg list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Zone Status</h6>
+                      </div>
+                      <select id="zonep25" class="form-select" aria-label="Default select example">
+                        <option value="triggerArm">Déclenchement de l'armement</option>
+                        <option value="triggerDisArm">Déclenchement du désarmement</option>  
+                      </select>
+                    </li>
+              
+                  </ul>
+  
+            </div>
+            <div class="modal-footer">
+                <button id="saveBtn1" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                <button id="cancelBtn1" type="button" class="btn btn-light" >Annuler</button>
+                
+            </div>
+        </div>
+    </div>
+  </div>
+  
+  <!--------------------------------->
+  <div class="modal-backdrop fade show" id="backdrop1" style="display: none;"></div>
+   <!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal2">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Paramètres du détecteur</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class="list-group list-group-flush mx-n2">
+                  <li class="common2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">ID</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="detp1" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                        </div>
+                  </li>
+                  <li class="common2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Type de détecteur</h6>
+                    </div>
+                    <div class="input-group mb-3">
+                        <input autocomplete="off" id="detp2" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                      </div>
+                  </li>
+                  <li class="magnetic shock passive pircam list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">LED</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="detp3" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="panic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Option de sondage activée</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="detpp11" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="common2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Taux d'interrogation
+                      </h6>
+                    </div>
+                    <select id="detp4" class="form-select" aria-label="Default select example">
+                    </select>
+                  </li>
+                  <!--pircam-->
+                  <li class="pircam list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Fréquence de déclenchement</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="detpp1" type="number" min="0" max="10" class="form-control"aria-describedby="basic-addon3">
+                    </div>
+                  </li>
+                  <li class="pircam list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Temps de déclenchement PIRCAM</h6>
+                    </div>
+                    <select id="detpp2" class="form-select" aria-label="Default select example">
+
+                     
+                    </select>
+                  </li>
+                  <li class="pircam list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Résolution de l'image PIRCAM</h6>
+                    </div>
+                    <select id="detpp3" class="form-select" aria-label="Default select example">
+                      <option value="VGA (640x480)">VGA (640x480)</option>
+                      <option value="QVGA (320x240)">QVGA (320x240)</option>
+                      <option value="QQVGA (160x120)">QQVGA (160x120)</option>
+                    </select>
+                  </li>
+                  <li class="pircam list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Nombre de captures PIRCAM</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="detpp4" type="number" min="0" max="20" class="form-control"aria-describedby="basic-addon3">
+                    </div>
+                  </li>
+                  <li class="pircam passive list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Sensibilité</h6>
+                    </div>
+                    <select id="detpp5" class="form-select" aria-label="Default select example">
+                      <option value="high">high</option>
+                      <option value="auto">auto</option>
+                      <option value="antiPet">antiPet</option>
+                    </select>
+                  </li>
+                  <!--Shock-->
+                  <li class="shock list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Détection de choc</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="detps1" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="shock list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Sensibilité au choc</h6>
+                    </div>
+                    <select id="detps2" class="form-select" aria-label="Default select example">
+                      <option value="high">high</option>
+                      <option value="low">low</option>
+                      <option value="normal">normal</option>
+                    </select>
+                  </li>
+                  <li class="shock list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Détection d'inclinaison</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="detps3" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="shock list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Angle d'inclinaison</h6>
+                    </div>
+                    <select id="detps4" class="form-select" aria-label="Default select example">
+                      <option value="5">5</option>
+                      <option value="10">10</option>
+                      <option value="15">15</option>
+                      <option value="20">20</option>
+                      <option value="25">25</option>
+                     
+                    </select>
+                  </li>
+                  <li class="shock magnetic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Activer le contact de porte magnétique
+                      </h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="detps5" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="shock magnetic passive panic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Échec d'interrogation Nombre de tentatives pour déterminer la mise hors ligne
+                      </h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="detps6" type="number" min="3" max="10" class="form-control"aria-describedby="basic-addon3">
+                    </div>
+                  </li>
+                  <li class="shock list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Combiné dans</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="detps7" type="text" class="form-control"aria-describedby="basic-addon3">
+                    </div>
+                  </li>
+                  <li class="shock list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Mode Armement</h6>
+                    </div>
+                    <select id="detps8" class="form-select" aria-label="Default select example">
+                      <option value="and">and</option>
+                      <option value="or">or</option>
+                     
+                    </select>
+                  </li>
+                  <li class="shock magnetic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Zone d'alarme</h6>
+                    </div>
+                    <select id="detps9" class="form-select" aria-label="Default select example">
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                     
+                    </select>
+                  </li>
+                  <li class="shock magnetic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Activer</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="detps10" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="shock magnetic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Mode d'activation</h6>
+                    </div>
+                    <select id="detps11" class="form-select" aria-label="Default select example">
+                      <option value="normalOpen">Normal Open</option>
+                      <option value="normalClose">Normal Close</option>
+                      <option value="customize">Personaliser</option>
+                      <option value="tamper">Saboté</option>
+                    </select>
+                  </li>
+                  <li class="shock magnetic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Nombre d'impulsions</h6>
+                    </div>
+                    <select id="detps12" class="form-select" aria-label="Default select example">
+                      
+                    </select>
+                  </li>
+                  <li class="shock magnetic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Expiration après
+                      </h6>
+                    </div>
+                    <select id="detps13" class="form-select" aria-label="Default select example">
+                      
+                    </select>
+                  </li>
+                  <li id="inputzone" class="shock magnetic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Input ZoneID</h6>
+                    </div>
+                    <div class="input-group mb-3">
+                      <input autocomplete="off" id="detps14" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                    </div>
+                  </li>
+                  <!--magnetic-->
+                  <!--passive-->
+                  <li class="passive list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Nombre maximum de déclenchements
+                      </h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="detpp6" type="number" min="10" max="20" class="form-control"aria-describedby="basic-addon3">
+                    </div>
+                  </li>
+                  <!--panic-->
+                  <li class="panic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Type de bouton</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="detpp7" type="text" class="form-control"aria-describedby="basic-addon3" readonly>
+                    </div>
+                  </li>
+                  <li class="panic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Mode</h6>
+                    </div>
+                    <select id="detpp8" class="form-select" aria-label="Default select example">
+                      <option value="detector">detector</option>
+                      <option value="autoControl">autoControl</option>
+                    </select>
+                  </li>
+                  <li class="panic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Méthode de déclenchement de bouton
+                      </h6>
+                    </div>
+                    <select id="detpp9" class="form-select" aria-label="Default select example">
+                      <option value="longPress">longPress</option>
+                      <option value="shortPress">shortPress</option>
+                      <option value="doublePress">doublePress</option>
+                    </select>
+                  </li>
+                  <li id="autoControl" class="panic list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Associate Relay</h6>
+                    </div>
+                    <select id="detpp10" class="form-select" aria-label="Default select example">
+    
+                    </select>
+
+                  </li>
+                  
+                  </ul>
+  
+                </div>
+                <div class="modal-footer">
+                    <button id="saveBtn2" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                    <button id="cancelBtn2" type="button" class="btn btn-light" >Annuler</button>
+                    
+                </div>
+            </div>
+        </div>
+      </div>
+      
+      <!--------------------------------->
+      <div class="modal-backdrop fade show" id="backdrop2" style="display: none;"></div>
+     <!-- Creating a popup modal -->
+
+     <div class="modal" tabindex="-1" role="dialog" id="exampleModalZone">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Ajouter une zone</h5>
+              <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class="list-group list-group-flush mx-n2">
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">N° de série</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="zoneSerial" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" pattern="[A-Za-z0-9]{9}" maxlength="9" required>
+                          <div class="invalid-tooltip">
+                            Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                          </div>
+                        </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Type</h6>
+                    </div>
+                    <select id="zoneType" class="form-select" aria-label="Default select example" data-placeholder="Choose one thing" style="width: 100%;">
+                      
+                     
+                    </select>
+                  </li>
+                  </ul>
+
+                </div>
+                <div class="modal-footer">
+                    <button id="saveBtnZone" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                   
+                    <button id="cancelBtnZone" type="button" class="btn btn-light" >Annuler</button>
+                </div>
+            </div>
+        </div>
+      </div>
+      
+      <!--------------------------------->
+     <div class="modal-backdrop fade show" id="backdropZone" style="display: none;"></div>                
+    </div>
+                    </div>
+                </main>
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy;Website 2023</div>
+
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="/static/js/scripts.js"></script>
+        <script src="/static/js/datatables-simple-demo2.js"></script>
+        <script src="/static/js/deviceModels.js"></script>
+        <script src="/static/js/zone.js"></script>
+    </body>
+</html>

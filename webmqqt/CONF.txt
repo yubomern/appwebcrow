@@ -1,0 +1,15 @@
+[#sender]
+username = salt_apkmobile
+login = aP5kMob$$ile
+
+[#reciver]
+username = sdkf1
+login = SdkF1sdkf1
+
+[#conf_glob]
+host = 163.172.99.182
+port = 1886
+web_port = 18084
+client_id = my_client_001
+topic_pub = devices/sender
+topic_sub = devices/receiver

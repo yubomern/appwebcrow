@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <title>AX PRO Wireless Alarm System
+      </title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+        <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+        <link href="/static/css/styles.css" rel="stylesheet" />
+        <script src="/static/js/common.js"></script>
+        <!--<script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
+        -->
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+            
+    
+
+        <script type="text/javascript">
+            </script>
+    </head>
+    <body class="sb-nav-fixed">
+         
+<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+    <!-- Navbar Brand-->
+    <a class="navbar-brand ps-3" href="/">AX PRO<br> Système d'alarme
+    </a>
+    <!-- Sidebar Toggle-->
+    <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
+    <!-- Navbar Search-->
+    <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+        <!--<div class="input-group">
+            <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
+            <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
+        </div>-->
+    </form>
+    <!-- Navbar-->
+     <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <li><a id="username" class="dropdown-item" href="#!">{{username}} {{lastname}}</a></li>
+                <!--<li><a class="dropdown-item" href="#!">Settings</a></li>-->
+                <li><hr class="dropdown-divider" /></li>
+                <form id="logout-form">
+                    <button type="submit" class="dropdown-item">Déconnexion</button>
+                </form>
+            </ul>
+        </li>
+    </ul>
+<div id="myRole" style="display: none;">{{role}}</div>
+</nav>
+
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+                
+            </div>
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid px-4">
+                        <h1 class="mt-4">Tous les appareils</h1>
+                        <ol class="breadcrumb mb-4">
+                            <!---- <li class="breadcrumb-item"><a href="/index">Dashboard</a></li>
+                            <li class="breadcrumb-item active">Tous les appareils</li>-->
+                        </ol>
+                    
+                        <div class="card mb-4">
+                            
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6 class="my-1"><i class="fas fa-table me-1"></i>Tous les appareils</h6>
+                                <!--<div class="level2Element">
+                                    <button type="button" class="btn btn-primary me-2 add-new"><i class="fa fa-plus"></i> Ajouter</button>
+                                    <button type="button" class="btn btn-primary delete_all"><i class="fa fa-minus"></i> Supprimer </button>
+                                </div>-->
+                            </div>
+                            
+                         
+                            <div class="card-body">
+
+                                <table id="datatablesSimple" class=" display nowrap">
+                                    <thead>
+                                        <tr>
+                                            
+                                            <!--<th data-orderable="false"><input type="checkbox" class="form-check-input" id="master"></th>-->
+                                            <th>Date de création</th>
+                                            <th>N° de série</th>
+                                            <th>Nom</th>
+                                            <th >Adresse</th>
+                                            <th >ID de l'appareil</th>
+                                            <th >Mot de passe de connexion ISUP</th>
+                                            <th >ISUP Version</th>
+                                            <th >État</th>
+                                            <th>Date de connexion</th>
+                                            <th>Date de déconnexion</th>
+                                            <th >Code du client</th> 
+                                            <th>État de l'armement</th>
+                                            <th>Inscription</th>
+                                            <th>Compte FTP</th>
+                                            <th>Nbre de zones</th>
+                                            <th>Compte SIP</th>
+                                            <th>Opération</th>
+                                           
+                                            
+                                            
+                                        </tr>
+                                    </thead>
+                                  
+                                    <tbody>
+                                        {{#device}}
+                                        <tr>
+                                            <!--<td ><input type="checkbox" class="form-check-input sub_chk" data-id="{{serial}}"></td>-->
+                                            <td>{{add}}</td>
+                                            <td>{{serial}}</td>
+                                            <td>{{name}}</td>
+                                            <td>{{ip}}</td>
+                                            <td>{{id}}</td>
+                                            <td>{{pass}}</td>
+                                            <td>{{ver}}</td>
+                                            <td>
+                                                <div id="status">
+                                                    <div class="indicator {{status}}"></div>
+                                                    <div class="message">{{status}}</div>
+                                                </div>
+                                                
+                                                <a class="{{status}}" href="/partition-status?serial={{serial}}" title="Partitions" data-toggle="tooltip">
+                                                    <i class="material-icons">dashboard</i>
+                                                </a>
+                                                <a class="{{status}}" href="/zones?serial={{serial}}" title="Zones" data-toggle="tooltip">
+                                                    <i class="material-icons">layers</i>
+                                                </a>
+                                                <a class="{{status}}" href="/ext-status?serial={{serial}}" title="État" data-toggle="tooltip">
+                                                    <i class="material-icons">info</i>
+                                                </a>
+                                           
+                                                
+                                            </td>
+                                            <td>{{up}}</td>
+                                            <td>{{down}}</td>
+                                            <td >{{client}}</td>
+                                            <td>{{arming}}</td>
+                                            <td>{{reg}}</td>
+                                            <td>{{ftp}}</td>
+                                            <td>{{zone}}</td>
+                                            <td>{{sip}}</td>
+                                            <td>
+                                                
+                            
+                                                <a class="edit" title="Configuration de base" data-toggle="tooltip"><i class="material-icons">&#xE254;</i></a>
+                                                <a class="{{status}} edit1" title="Nom de l'appareil" data-toggle="tooltip"><i class="material-icons">edit_note</i></a>
+                                                <!--<a class="delete" title="Supprimer" data-toggle="tooltip"><i class="material-icons">&#xE872;</i></a>-->
+                                                
+                                            </td>
+                                        </tr>
+                                        {{/device}}
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+<!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal">
+    <div class="modal-dialog" role="document">
+        <form class="needs-validation" novalidate>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Modifier la configuration de base</h5>
+                <button type="button" class="btn-close" aria-label="Close"></button>
+                    <!--<span aria-hidden="true">&times;</span>-->
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">N° de série</span>
+                    <input id="serial1" type="text" class="form-control" aria-describedby="basic-addon3"
+                          readonly>
+                  </div>
+                  <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">ID de l'appareil</span>
+                    <input id="id" type="text" class="form-control" aria-describedby="basic-addon3"
+                           pattern=".{1,32}"
+                           title="Plage 1-32" data-toggle="tooltip" required>
+                    <div class="invalid-feedback">
+                      Veuillez entrer un ID valide.
+                    </div>
+                  </div>
+                  
+                  
+                  <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">Mot de passe de connexion ISUP</span>
+                    <input id="pass" type="text" class="form-control" aria-describedby="basic-addon3"
+                           pattern="^[0-9a-zA-Z]{8,32}$"
+                           title="Plage 8-32[a-z,A-Z,0-9]" data-toggle="tooltip" required>
+                    <div class="invalid-feedback">
+                      Veuillez entrer un mot de passe valide.
+                    </div>
+                  </div>
+                  <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">Code du client</span>
+                    <input id="client" type="text" class="form-control" aria-describedby="basic-addon3"pattern="^[0-9a-zA-Z]{8,32}$"
+                    title="Plage 8-32[a-z,A-Z,0-9]">
+                    <div class="invalid-feedback">
+                        Veuillez entrer un code client valide.
+                      </div>
+                </div>
+                  <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">Login FTP</span>
+                    <input id="ftp" type="text" class="form-control" aria-describedby="basic-addon3"
+                    pattern="[A-Za-z0-9]{1,32}"
+                           title="Longueur=9 [a-z,A-Z,0-9]" data-toggle="tooltip">
+                    <div class="invalid-feedback">
+                      Veuillez entrer un code de connexion FTP valide.
+                    </div>
+                  </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveBtn" type="submit" class="btn btn-outline-primary">Enregistrer</button>
+                <button id="cancelBtn" type="button" class="btn btn-light" >Annuler</button>
+            </div>
+        </div>
+    </form>
+    </div>
+</div>
+<div class="modal-backdrop fade show" id="backdrop" style="display: none;"></div>
+<!--------------------------------->
+<!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal1">
+    <div class="modal-dialog" role="document">
+        <form class="needs-validation1" novalidate>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Modifier le nom de l’appareil</h5>
+                <button type="button" class="btn-close" aria-label="Close"></button>
+                    <!--<span aria-hidden="true">&times;</span>-->
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">N° de série</span>
+                    <input id="serial2" type="text" class="form-control" aria-describedby="basic-addon3"
+                          readonly>
+                  </div>
+                  <div class="input-group mb-3  input-group-validation2">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">Nom</span>
+                    <input id="name" type="text" class="form-control" aria-describedby="basic-addon3"
+                           pattern=".{1,32}"
+                           title="Plage 1-32" data-toggle="tooltip" required>
+                    <div class="invalid-feedback">
+                      Veuillez entrer un nom valide.
+                    </div>
+                  </div>
+
+                  
+            </div>
+            <div class="modal-footer">
+                <button id="saveBtn1" type="submit" class="btn btn-outline-primary">Enregistrer</button>
+                <button id="cancelBtn1" type="button" class="btn btn-light" >Annuler</button>
+            </div>
+        </div>
+        </form>
+    </div>
+</div>
+<div class="modal-backdrop fade show" id="backdrop1" style="display: none;"></div>
+<!--------------------------------->
+<!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal2">
+    <div class="modal-dialog" role="document">
+        <form class="needs-validation2" novalidate>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Ajouter un appareil</h5>
+                <button type="button" class="btn-close" aria-label="Close"></button>
+                    <!--<span aria-hidden="true">&times;</span>-->
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-3  input-group-validation3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">N° de série</span>
+                    <input autocomplete="off" id="serial" type="text" class="form-control" aria-describedby="basic-addon3"
+                    pattern="[A-Za-z0-9]{9}" maxlength="9"
+                           title="Longueur=9[a-z,A-Z,0-9]" data-toggle="tooltip" required>
+                    <div class="invalid-feedback">
+                      Please enter a valid N° de série
+                    </div>
+                  </div>
+                  <div class="input-group mb-3  input-group-validation4">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">ISUP ID</span>
+                    <input autocomplete="off" id="id1" type="text" class="form-control" aria-describedby="basic-addon3"
+                           pattern=".{1,31}"
+                           title="Plage 1-31" data-toggle="tooltip" required>
+                    <div class="invalid-feedback">
+                      Veuillez entrer un ID valide.
+                    </div>
+                  </div>
+                  
+                  
+                  <div class="input-group mb-3  input-group-validation5">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">ISUP Pass</span>
+                    <input autocomplete="off" id="pass1" type="text" class="form-control" aria-describedby="basic-addon3"
+                           pattern="^[0-9a-zA-Z]{8,32}$"
+                           title="Plage 8-32[a-z,A-Z,0-9]" data-toggle="tooltip" required>
+                    <div class="invalid-feedback">
+                      Veuillez entrer un mot de passe valide.
+                    </div>
+                  </div>
+                  <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">ID Client</span>
+                    <input id="client1" type="text" class="form-control" aria-describedby="basic-addon3"pattern="^[0-9a-zA-Z]{8,32}$"
+                    title="Plage 8-32[a-z,A-Z,0-9]">
+                    <div class="invalid-feedback">
+                        Veuillez entrer un code client valide.
+                      </div>
+                </div>
+                  <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">Login FTP</span>
+                    <input id="ftp1" type="text" class="form-control" aria-describedby="basic-addon3"
+                    pattern="[A-Za-z0-9]{9}" maxlength="9"
+                           title="Longueur=9 [a-z,A-Z,0-9]" data-toggle="tooltip">
+                    <div class="invalid-feedback">
+                      Veuillez entrer un code de connexion FTP valide de 9 caractères.
+                    </div>
+                  </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveBtn2" type="submit" class="btn btn-outline-primary">Enregistrer</button>
+                <button id="cancelBtn2" type="button" class="btn btn-light" >Annuler</button>
+            </div>
+        </div>
+        </form>
+    </div>
+</div>
+<div class="modal-backdrop fade show" id="backdrop2" style="display: none;"></div>
+<!--------------------------------->
+                        </div>
+                    </div>
+                </main>
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy;Website 2023</div>
+
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="/static/js/scripts.js"></script>
+    
+        <script src="/static/js/datatables-simple-demo.js"></script>
+        <script src="/static/js/all-device.js"></script>
+    </body>
+</html>

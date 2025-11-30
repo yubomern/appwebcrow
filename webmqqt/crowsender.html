@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MQTT Web Interface (C++)</title>
+  <style>
+    body { font-family: Arial; background: #f5f5f5; padding: 2em; }
+    input, button { margin: .5em 0; padding: .5em; width: 300px; }
+    button { width: 150px; }
+    pre { background: #fff; padding: 1em; border: 1px solid #ccc; width: 500px; }
+  </style>
+</head>
+<body>
+  <h2>MQTT Web Interface (Crow C++)</h2>
+  <form id="form">
+    <input type="text" name="login" value="aP5kMob$$ile" placeholder="login"><br>
+    <input type="text" name="username" value="salt_apkmobile" placeholder="username"><br>
+    <input type="text" name="command" value="get" placeholder="command"><br>
+    <input type="text" name="status" value="" placeholder="status"><br>
+    <input type="text" name="id" value="Q04555581" placeholder="id"><br>
+    <button type="button" onclick="sendJson()">Send</button>
+  </form>
+  <h3>Response</h3>
+  <pre id="output">Waiting...</pre>
+
+  <h3>Device Status</h3>
+  <button onclick="loadStatus()">Refresh Status</button>
+  <pre id="status">Loading...</pre>
+
+  <script>
+    async function sendJson() {
+      const form = document.getElementById("form");
+      const data = {
+        raw: {
+          status: form.status.value,
+          login: form.login.value,
+          local_response: "initial_value",
+          id: form.id.value,
+          username: form.username.value,
+          command: form.command.value,
+          IDCodeAppareil: form.id.value
+        },
+        login: form.login.value,
+        username: form.username.value,
+        command: form.command.value,
+        status: form.status.value,
+        id: form.id.value
+      };
+
+      const res = await fetch("/api/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      document.getElementById("output").textContent = await res.text();
+    }
+
+    async function loadStatus() {
+      const res = await fetch("/api/status");
+      const text = await res.text();
+      document.getElementById("status").textContent = text;
+    }
+  </script>
+</body>
+</html>

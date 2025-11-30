@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <title>AX PRO Wireless Alarm System
+      </title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css">
+        <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+        <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+        <link href="/static/css/styles.css" rel="stylesheet" />
+        
+        <script src="/static/js/common.js"></script>
+        <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <script type="text/javascript">
+
+        </script>
+        
+    </head>
+    <body class="sb-nav-fixed">
+         
+<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+    <!-- Navbar Brand-->
+    <a class="navbar-brand ps-3" href="/">AX PRO<br> Système d'alarme
+    </a>
+    <!-- Sidebar Toggle-->
+    <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
+    <!-- Navbar Search-->
+    <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+        <!--<div class="input-group">
+            <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
+            <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
+        </div>-->
+    </form>
+    <!-- Navbar-->
+    <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <li><a id="username" class="dropdown-item" href="#!">{{username}} {{lastname}}</a></li>
+                <!--<li><a class="dropdown-item" href="#!">Settings</a></li>-->
+                <li><hr class="dropdown-divider" /></li>
+                <form id="logout-form">
+                    <button type="submit" class="dropdown-item">Déconnexion</button>
+                </form>
+            </ul>
+        </li>
+    </ul>
+    <div id="myRole" style="display: none;">{{role}}</div>
+</nav>
+
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+               
+            </div>
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid px-4">
+                        <h1 class="mt-4">Paramètres du réseau</h1>
+                        <ol class="breadcrumb mb-4">
+                            <!---- <li class="breadcrumb-item"><a href="/index">Dashboard</a></li>
+                            <li class="breadcrumb-item active">Communication Parameters</li>-->
+                        </ol>
+                        <div class="card mb-4">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                              <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#network" type="button" role="tab" aria-controls="home" aria-selected="true">TCP/IP</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                              <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#hik" type="button" role="tab" aria-controls="profile" aria-selected="false">Service Cloud</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                              <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#arc" type="button" role="tab" aria-controls="contact" aria-selected="false">ARC</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                              <button class="nav-link" id="contact-tab1" data-bs-toggle="tab" data-bs-target="#ftp" type="button" role="tab" aria-controls="contact" aria-selected="false">FTP</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                              <button class="nav-link" id="contact-tab2" data-bs-toggle="tab" data-bs-target="#sip" type="button" role="tab" aria-controls="contact" aria-selected="false">Service d'interphone </button>
+                            </li>
+                          </ul>
+                          
+                        </div>
+                        <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="network" role="tabpanel" aria-labelledby="home-tab">
+                                
+                                
+                            
+                                <div class="card mb-4">
+                            
+                                    <div class="card-header">
+                                        <div class="row align-items-center">
+                                        <div class="col">
+                                        <i class="fas fa-table me-1"></i>
+                                        Interfaces réseau
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="input-group">
+                                            <input id="serial1" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                            
+                                            <button class="btn btn-primary" id="search1" type="button" disabled>
+                                              <i class="fas fa-search"></i>
+                                            </button>
+                                            <div class="invalid-tooltip">
+                                              Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                            </div>
+                                          </div>
+                                    </div>
+                                    </div>   
+                                    </div>
+                                    
+                                 
+                                    <div class="card-body">
+        
+                                        <table id="datatablesSimple" class="display">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>   
+                                                    <th>Réseau</th>           
+                                                    <th>Addressage</th>
+                                                    <th>Adresse IPv4</th>
+                                                    <th>Masque de sous-réseau</th>
+                                                    <th>Passerelle par défaut IPv4</th>
+                                                    <th>Serveur DNS préféré</th>
+                                                    <th>Serveur DNS secondaire</th>
+                                                    <th>Adresse MAC</th>
+                                                    <th>Port HTTP</th>
+                                                    <th>Opération</th>
+                                                    
+                                                    
+                                                </tr>
+                                            </thead>
+                                           
+                                            <tbody>
+                                                
+                                                
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                
+                                <!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Interface réseau</h5>
+                <button type="button" class="btn-close" aria-label="Close"></button>
+                    <!--<span aria-hidden="true">&times;</span>-->
+                </button>
+            </div>
+            <div class="modal-body">
+                <ul class="list-group list-group-flush mx-n2">
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">ID</h6>
+                        </div>
+                        <div class="input-group mb-3">
+                        
+                            <input id="id" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                          </div>
+                      </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Type</h6>
+                      </div>
+                      <select id="type" class="form-select" aria-label="Default select example">
+                        <option value="2">Statique</option>
+                        <option  value="1">Dynamique</option>
+                        
+                      </select>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Adresse IPv4</h6>
+                      </div>
+                      <div class="input-group mb-3 ">
+                        
+                        <input id="ip" type="text" class="form-control"aria-describedby="basic-addon3"
+                               pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                               required>
+                        <div class="invalid-feedback">
+                          Veuillez saisir une adresse IP valide.
+                        </div>
+                      </div>
+                    </li>
+                    <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Masque de sous-réseau</h6>
+                        </div> 
+                        <div class="input-group mb-3">
+                            
+                            <input id="mask" type="text" class="form-control" aria-describedby="basic-addon3"
+                                   pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                                   required>
+                            <div class="invalid-feedback">
+                              Veuillez saisir une adresse IP valide.
+                            </div>
+                          </div>
+                    </li>
+                    <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Passerelle par défaut IPv4</h6>
+                        </div> 
+                        <div class="input-group mb-3">
+                            
+                            <input id="gate" type="text" class="form-control" aria-describedby="basic-addon3"
+                                   pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                                   required>
+                            <div class="invalid-feedback">
+                              Veuillez saisir une adresse IP valide.
+                            </div>
+                          </div>
+                    </li>
+                    <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Serveur DNS préféré</h6>
+                        </div> 
+                        <div class="input-group mb-3 ">
+                            
+                            <input id="dns1" type="text" class="form-control"  aria-describedby="basic-addon3"
+                                   pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                                   required>
+                            
+                            <div class="invalid-feedback">
+                              Veuillez saisir une adresse IP valide.
+                            </div>
+                          </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Serveur DNS secondaire
+                          </h6>
+                        </div>
+                        <div class="input-group mb-3 ">
+                            
+                            <input id="dns2" type="text" class="form-control" aria-describedby="basic-addon3"
+                                   pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                                   required>
+                            <div class="invalid-feedback">
+                              Veuillez saisir une adresse IP valide.
+                            </div>
+                          </div>
+                      </li>
+                     
+                  </ul>
+                <!------------->
+                <!--<div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon1">ID</span>
+                    <input id="id" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                  </div>
+                  
+                  <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon2">Type</span>
+                    <select id="type" class="form-select" aria-label="Default select example">
+                        <option value="2">Statique</option>
+                        <option  value="1">Dynamique</option>
+                        
+                      </select>
+                    
+                  </div>
+                  
+                  <div class="input-group mb-3 ">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">IP</span>
+                    <input id="ip" type="text" class="form-control"aria-describedby="basic-addon3"
+                           pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                           required>
+                    <div class="invalid-feedback">
+                      Veuillez saisir une adresse IP valide.
+                    </div>
+                  </div>
+                  
+                  
+                  <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">Masque de sous-réseau</span>
+                    <input id="mask" type="text" class="form-control" aria-describedby="basic-addon3"
+                           pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                           required>
+                    <div class="invalid-feedback">
+                      Veuillez saisir une adresse IP valide.
+                    </div>
+                  </div>
+                  <div class="input-group mb-3">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">Passerelle par défaut IPv4</span>
+                    <input id="gate" type="text" class="form-control" aria-describedby="basic-addon3"
+                           pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                           required>
+                    <div class="invalid-feedback">
+                      Veuillez saisir une adresse IP valide.
+                    </div>
+                  </div>
+                  
+                  <div class="input-group mb-3 ">
+                    <span class="input-group-text bg-primary text-white" id="basic-addon3">Serveur DNS préféré</span>
+                    <input id="dns1" type="text" class="form-control"  aria-describedby="basic-addon3"
+                           pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                           required>
+                           <span class="input-group-text bg-primary text-white" id="basic-addon3">DNS 2</span>
+                    <input id="dns2" type="text" class="form-control" aria-describedby="basic-addon3"
+                           pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                           required>
+                    <div class="invalid-feedback">
+                      Veuillez saisir une adresse IP valide.
+                    </div>
+                  </div>-->
+                  
+
+            </div>
+            <div class="modal-footer">
+                <button id="saveBtn" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                <button id="cancelBtn" type="button" class="btn btn-light" >Annuler</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--------------------------------->
+<div class="modal-backdrop fade show" id="backdrop" style="display: none;"></div>
+                            </div>
+                            <div class="tab-pane fade" id="hik" role="tabpanel" aria-labelledby="profile-tab">
+                                <div class="card mb-4">
+                                    
+                                    <div class="card-header">
+                                        <div class="row align-items-center">
+                                        <div class="col">
+                                        <i class="fas fa-table me-1"></i>
+                                        Service Cloud
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="input-group">
+                                            <input id="serial2" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                            
+                                            <button class="btn btn-primary" id="search2" type="button" disabled>
+                                              <i class="fas fa-search"></i>
+                                            </button>
+                                            <div class="invalid-tooltip">
+                                              Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                            </div>
+                                          </div>
+                                    </div>
+                                    </div>   
+                                    </div>
+                                    <div class="card-body">
+        
+                                        <table id="datatablesSimple1" class="display nowrap">
+                                            <thead>
+                                                <tr>
+                                                    <th>Activer</th>
+                                                    <th>État de la connexion </th>
+                                                    <th>Personnaliser</th>
+                                                    <th>Type d’adressage</th>
+                                                    <th>Adresse IPv4</th>
+                                                    <th>Nom de domaine</th>
+                                                    <th>Code de vérification</th>
+                                                    <th>Test périodique</th>
+                                                    <th>Intervalle des tests périodiques (s)</th>
+                                                    <th>Mode réseau</th>
+                                                    <th>Opération</th>
+                                                    
+                                                </tr>
+                                            </thead>
+                                            
+                                            <tbody>
+                                                
+                                                
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Service Cloud</h5>
+                <button type="button" class="btn-close" aria-label="Close"></button>
+                    <!--<span aria-hidden="true">&times;</span>-->
+                </button>
+            </div>
+            <div class="modal-body">
+                
+                <ul class="list-group list-group-flush mx-n2">
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Activer</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input id="enabled" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Personnaliser</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input id="p2" class="form-check-input" type="checkbox" role="switch" checked="">
+                      </div>
+                    </li>
+                    <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Type d’adressage</h6>
+                        </div> 
+                        <select id="p8" class=" form-select">
+                                          
+                            <option value="hostname" selected="">Nom de domaine</option>
+                            <option value="ipaddress">IP</option>
+                         
+                        </select>
+                    </li>
+                    <li  id="tp3"class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                          <h6 class="mb-0">Ip Address/Nom de domaine</h6>
+                        </div> 
+                        <div class="form-check form-switch">
+                          <input id="p3" autocomplete="off" class="form-control" type="text" /></div>
+                    </li>
+                    
+                    <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h6 class="mb-0">Mode réseau</h6>
+                        </div> 
+                        <select id="p4" class=" form-select">
+                            <option value="3">Réseau filaire et Wi-Fi</option>
+                            <option value="4">Réseau de données cellulaires</option>
+                            <option value="1">Auto</option>
+                        </select>
+                    </li>
+                    <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                          <h6 class="mb-0">Code de vérification</h6>
+                        </div> 
+                        <div class="form-check form-switch">
+                          <input id="p5" autocomplete="off" class="form-control" type="text" /></div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                          <h6 class="mb-0">Test périodique</h6>
+                        </div>
+                        <div class="form-check form-switch">
+                          <input id="p6" class="form-check-input" type="checkbox" role="switch" checked="">
+                        </div>
+                      </li>
+                      <li id="tp7" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                          <h6 class="mb-0">Intervalle des tests périodiques (s)</h6>
+                        </div> 
+                        <div class="form-check form-switch">
+                          <input id="p7" autocomplete="off" class="form-control" type="number" min="10" max="86400"/></div>
+                      </li>
+                  </ul>
+
+            </div>
+            <div class="modal-footer">
+                <button id="saveBtn1" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                <button id="cancelBtn1" type="button" class="btn btn-light" >Annuler</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop fade show" id="backdrop1" style="display: none;"></div>
+<!--------------------------------->
+                            </div>
+                            <div class="tab-pane fade" id="arc" role="tabpanel" aria-labelledby="contact-tab">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                      <div class="row align-items-center">
+                                      <div class="col">
+                                      <i class="fas fa-table me-1"></i>
+                                      Centre récepteur d'alarmes
+                                  </div>
+                                  <div class="col-auto">
+                                      <div class="input-group">
+                                          <input id="serial3" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                          
+                                          <button class="btn btn-primary" id="search3" type="button" disabled>
+                                            <i class="fas fa-search"></i>
+                                          </button>
+                                          <div class="invalid-tooltip">
+                                            Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                          </div>
+                                        </div>
+                                  </div>
+                                  </div>   
+                                  </div>
+                                  <div class="card-body form1">
+                                    <p>
+                                      <button id="btnARC1" class="btn btn-primary toggle-btn" data-target="arc1" >Centre 1</button>
+                                      <button id="btnARC2" class="btn btn-outline-secondary toggle-btn" data-target="arc1" >Centre 2</button>
+                                    </p>
+                                    
+                                    
+                                    <div class="collapse show" id="arc1">
+                                      
+                                    <div class="container-fluid">
+    
+                                        <div class="container">
+                                          <!-- Title -->
+                                          
+                                          
+                                          
+                                          <!-- Main content -->
+                                          <div class="row">
+                                            <!-- Left side -->
+                                            <div class="col-lg-7">
+                                              <div class="d-flex justify-content-between align-items-lg-center py-3 flex-column flex-lg-row">
+                                                <button class="level2Element btn btn-outline-primary btn-sm" id="enter-edit-mode1a"><i class="fa fa-pencil-square" aria-hidden="true"></i>
+                                                  Passer au mode d'édition</button>
+                                              <button class="btn btn-outline-primary btn-sm d-none" id="exit-edit-mode1a"><i class="fa fa-times-circle" aria-hidden="true"></i>
+                                                Quitter le mode édition</button> 
+                                              <div class="hstack gap-3 d-none" id="save-cancel-buttons-container1a">
+                                                <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                                <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                              </div>
+                                              
+                                              </div>
+                                              <!-- Notification settings -->
+                                              <div class="card1 mb-4">
+                                                <div class="card-body1">
+                                                  <h3 class="h6">ARC: Serveur d'alarmes</h3>
+                                                  <ul class="ul2 list-group list-group-flush mx-n2">
+                                                    <li id="larca0" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">ID</h7>
+                                                      </div> 
+                                                      <div class="form-check form-switch">
+                                                        <input id="idARC" autocomplete="off" class="form-control" type="text" readonly/></div>
+                                                  </li>
+                                                    <li id="larca1" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Activer</h7>
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input id="arca1" class="form-check-input" type="checkbox" role="switch">
+                                                      </div>
+                                                    </li>
+                                                    <li id="larca2" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Sauvegarde de l'ARC1</h7>
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input id="arca2" class="form-check-input" type="checkbox" role="switch">
+                                                      </div>
+                                                    </li>
+                                                    <li id="larca3"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto col-lg-8">
+                                                        <h7 class="mb-0">Type de protocole</h7>
+                                                      </div> 
+                                                      <select id="arca3" class=" form-select">
+                                                                        
+                                                          <option value="EHome" selected="">ISUP</option>
+                                                          <option value="SIA-DCS">SIA-DCS</option>
+                                                          <option value="ADM-CID">ADM-CID</option>
+                                                          <option value="*SIA-DCS">*SIA-DCS</option>
+                                                          <option value="*ADM-CID">*ADM-CID</option>
+                                                          <option value="else">ELSE</option>
+                                                       
+                                                      </select>
+                                                  </li>
+                                                    <li id="larca4"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto col-lg-8">
+                                                        <h7 class="mb-0">Type d'adresse</h7>
+                                                      </div> 
+                                                      <select id="arca4" class=" form-select">
+                                                                        
+                                                          <option value="hostName" selected="">Nom de domaine</option>
+                                                          <option value="ipAddress">IP</option>
+                                                       
+                                                      </select>
+                                                  </li>
+                                                  <li id="larca5" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">IP/Nom de domaine</h7>
+                                                    </div> 
+                                                    <div class="form-check form-switch">
+                                                      <input id="arca5" autocomplete="off" class="form-control" type="text" /></div>
+                                                </li>
+                                                <li id="larca6"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Numéro de port</h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="arca6" autocomplete="off" class="form-control" type="text" /></div>
+                                                </li>
+                                                <li id="larca7"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Code de compte
+                                                    </h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="arca7" autocomplete="off" class="form-control" type="text" /></div>
+                                                </li>
+                                                <li id="larca8"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto col-lg-8">
+                                                    <h7 class="mb-0">Mode de transmission</h7>
+                                                  </div> 
+                                                  <select id="arca8" class=" form-select">
+                                                                    
+                                                      <option value="TCP" selected="">TCP</option>
+                                                      <option value="UDP">UDP</option>
+                                                   
+                                                  </select>
+                                              </li>
+                                              <li id="larca9"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h7 class="mb-0">Expiration après</h7>
+                                                </div> 
+                                                <div class="form-check form-switch">
+                                                  <input id="arca9" autocomplete="off" class="form-control" type="text" /></div>
+                                              </li>
+                                              <li id="larca10"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h7 class="mb-0">Nombre de nouveaux transferts</h7>
+                                                </div> 
+                                                <div class="form-check form-switch">
+                                                  <input id="arca10" autocomplete="off" class="form-control" type="text" /></div>
+                                              </li>
+                                              <li id="larca11" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h7 class="mb-0">Test périodique</h7>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                  <input id="arca11" class="form-check-input" type="checkbox" role="switch">
+                                                </div>
+                                              </li>
+                                              <li id="larca12" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h7 class="mb-0">Intervalle de test cyclique</h7>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                  <input id="arca12" autocomplete="off" class="form-control" type="number" min="10" max="86400" /></div>
+                                              </li>
+                                              <li id="larca13"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto col-lg-8">
+                                                  <h7 class="mb-0">Sociétés</h7>
+                                                </div> 
+                                                <select id="arca13" class=" form-select">
+                                                                    
+                                                  <option value="FranceARC" selected="">Le central d'alarme en france</option>
+                                                  <option value="Multi">Hongrie - Société recevant plusieurs alarmes</option>
+                                                  <option value="None">Aucune</option>
+                                               
+                                              </select>
+                                              </li>
+                                              <li id="larca14" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto col-lg-8">
+                                                  <h7 class="mb-0">Mode de transfert d'images PIRCAM</h7>
+                                                </div>
+                                                <select id="arca14" class=" form-select">
+                                                                    
+                                                  <option value="Video" selected="">Vidéo</option>
+                                                  <option value="Picture">Image</option>
+                                                
+                                               
+                                              </select>
+                                              </li>
+                                                    <li id="larca15" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto ">
+                                                        <h7 class="mb-0">GMT</h7>
+  
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input id="arca15" class="form-check-input" type="checkbox" role="switch">
+                                                      </div>
+                                                    </li>
+                                                   
+                                                  <!--<li style="display: none;" id="larca16"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Alarm Recheck</h7>
+                                                    </div> 
+                                                    <div class="form-check form-switch">
+                                                      <input id="arca16" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>-->
+                                                  
+                                                  </ul>
+                                                </div>
+                                              </div>
+                                              
+                                            </div>
+                                            <!-- Right side -->
+                                            <div class="col-lg-5 ">
+                                              <div class="d-flex justify-content-between align-items-lg-center py-3 flex-column flex-lg-row">
+                                                <button class="level2Element btn btn-outline-primary btn-sm" id="enter-edit-mode2a"><i class="fa fa-pencil-square" aria-hidden="true"></i>
+                                                  Passer au mode d'édition</button>
+                                              <button class="btn btn-outline-primary btn-sm d-none" id="exit-edit-mode2a"><i class="fa fa-times-circle" aria-hidden="true"></i>
+                                                Quitter le mode édition</button> 
+                                              <div class="hstack gap-3 d-none" id="save-cancel-buttons-container2a">
+                                                <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                                <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                              </div>
+                                              
+                                              </div>
+                                              <!-- Basic information -->
+                                              <div class="card1 mb-4">
+                                                <h3 class="h6">EHome Server: Serveur de registre</h3>
+                                                <div class="card-body1">
+                                                  <ul class="list-group list-group-light">
+                                                    
+                                                    <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto col-lg-6">
+                                                        <h7 class="mb-0">Type d'adresse</h7>
+                                                      </div> 
+                                                      <select id="ehomea1" class=" form-select">
+                                                                        
+                                                          <option value="hostname" selected="">Nom de domaine</option>
+                                                          <option value="ipaddress">IP</option>
+                                                       
+                                                      </select>
+                                                  </li>
+                                                  <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">IP/Nom de domaine</h7>
+                                                    </div> 
+                                                    <div class="form-check form-switch">
+                                                      <input id="ehomea2" autocomplete="off" class="form-control" type="text" /></div>
+                                                </li>
+                                                <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Numéro de port</h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="ehomea3" autocomplete="off" class="form-control" type="text" /></div>
+                                                </li>
+                                                <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">ID de l'appareil</h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="ehomea4" autocomplete="off" class="form-control" type="text" /></div>
+                                                </li>
+                                                <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Mot de passe de connexion ISUP
+                                                    </h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="ehomea5" autocomplete="off" class="form-control" type="text" /></div>
+                                                </li>
+                                                <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Statut d'inscription</h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <span id="status-badge" class="badge"></span>
+                                                </li>
+                                                <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto col-lg-6">
+                                                    <h7 class="mb-0">Mode de communication</h7>
+                                                  </div> 
+                                                  <select id="ehomea7" class=" form-select">
+                                                                    
+                                                      <option value="2" selected="">wired network preferred</option>
+                                                      <option value="3">Réseau filaire et Wi-Fi</option>
+                                                      <option value="4">Réseau cellulaire</option>
+                                                      <option value="1"> Auto</option>
+                                                  </select>
+                                              </li>
+                                              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h7 class="mb-0">Test périodique
+                                                  </h7>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                  <input id="ehomea8" class="form-check-input" type="checkbox" role="switch">
+                                                </div>
+                                              </li>
+                                              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h7 class="mb-0">Intervalle de test cyclique</h7>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                  <input id="ehomea9" autocomplete="off" class="form-control" type="number" min="10" max="86400"/></div>
+                                              </li>
+                                                  </ul>
+                                                  
+                                                  </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        
+                                          </div></div>
+                                          <!--<div class="collapse" id="arc2">
+                                            <div class="container-fluid">
+    
+                                              <div class="container">
+                                          
+                                                <div class="row">
+                                           
+                                                  <div class="col-lg-7">
+                                                    <div class="d-flex justify-content-between align-items-lg-center py-3 flex-column flex-lg-row">
+                                                      <button class="btn btn-outline-primary btn-sm" id="enter-edit-mode1b"><i class="fa fa-pencil-square" aria-hidden="true"></i>
+                                                        Passer au mode d'édition</button>
+                                                    <button class="btn btn-outline-primary btn-sm d-none" id="exit-edit-mode1b"><i class="fa fa-times-circle" aria-hidden="true"></i>
+                                                      Quitter le mode édition</button> 
+                                                    <div class="hstack gap-3 d-none" id="save-cancel-buttons-container1b">
+                                                      <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                                      <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                                    </div>
+                                                    
+                                                    </div>
+                                                 
+                                                    <div class="card1 mb-4">
+                                                      <div class="card-body1">
+                                                        <h3 class="h6">ARC 2: Alarm Server</h3>
+                                                        <ul class="ul2 list-group list-group-flush mx-n2">
+                                                          <li id="larcb1" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto">
+                                                              <h7 class="mb-0">Activer</h7>
+                                                            </div>
+                                                            <div class="form-check form-switch">
+                                                              <input id="arcb1" class="form-check-input" type="checkbox" role="switch">
+                                                            </div>
+                                                          </li>
+                                                          <li id="larcb2" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto">
+                                                              <h7 class="mb-0">Spare Activer</h7>
+                                                            </div>
+                                                            <div class="form-check form-switch">
+                                                              <input id="arcb2" class="form-check-input" type="checkbox" role="switch">
+                                                            </div>
+                                                          </li>
+                                                          <li id="larcb3"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto col-lg-8">
+                                                              <h7 class="mb-0">Protocol</h7>
+                                                            </div> 
+                                                            <select id="arcb3" class=" form-select">
+                                                                              
+                                                                <option value="EHome" selected="">ISUP</option>
+                                                                <option value="SIA-DCS">SIA-DCS</option>
+                                                                <option value="ADM-CID">ADM-CID</option>
+                                                                <option value="else">ELSE</option>
+                                                             
+                                                            </select>
+                                                        </li>
+                                                          <li id="larcb4"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto col-lg-8">
+                                                              <h7 class="mb-0">Type d’adressage</h7>
+                                                            </div> 
+                                                            <select id="arcb4" class=" form-select">
+                                                                              
+                                                                <option value="hostName" selected="">Nom de domaine</option>
+                                                                <option value="ipAddress">IpAddress</option>
+                                                             
+                                                            </select>
+                                                        </li>
+                                                        <li id="larcb5" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                          <div class="ms-2 me-auto">
+                                                            <h7 class="mb-0">Ip Address/Nom de domaine</h7>
+                                                          </div> 
+                                                          <div class="form-check form-switch">
+                                                            <input id="arcb5" autocomplete="off" class="form-control" type="text" /></div>
+                                                      </li>
+                                                      <li id="larcb6"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Port No</h7>
+                                                        </div> 
+                                                        <div class="form-check form-switch">
+                                                          <input id="arcb6" autocomplete="off" class="form-control" type="text" /></div>
+                                                      </li>
+                                                      <li id="larcb7"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Center Account</h7>
+                                                        </div> 
+                                                        <div class="form-check form-switch">
+                                                          <input id="arcb7" autocomplete="off" class="form-control" type="text" /></div>
+                                                      </li>
+                                                      <li id="larcb8"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto col-lg-8">
+                                                          <h7 class="mb-0">Trans Mode</h7>
+                                                        </div> 
+                                                        <select id="arcb8" class=" form-select">
+                                                                          
+                                                            <option value="TCP" selected="">TCP</option>
+                                                            <option value="UDP">UDP</option>
+                                                         
+                                                        </select>
+                                                    </li>
+                                                    <li id="larcb9"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Timeout</h7>
+                                                      </div> 
+                                                      <div class="form-check form-switch">
+                                                        <input id="arcb9" autocomplete="off" class="form-control" type="text" /></div>
+                                                    </li>
+                                                    <li id="larcb10"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Retry Time</h7>
+                                                      </div> 
+                                                      <div class="form-check form-switch">
+                                                        <input id="arcb10" autocomplete="off" class="form-control" type="text" /></div>
+                                                    </li>
+                                                    <li id="larcb11" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Periodic Test</h7>
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input id="arcb11" class="form-check-input" type="checkbox" role="switch">
+                                                      </div>
+                                                    </li>
+                                                    <li id="larcb12" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Periodic Test Time</h7>
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input id="arcb12" autocomplete="off" class="form-control" type="text" /></div>
+                                                    </li>
+                                                    <li id="larcb13"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto col-lg-8">
+                                                        <h7 class="mb-0">Company</h7>
+                                                      </div> 
+                                                      <select id="arcb13" class=" form-select">
+                                                                    
+                                                        <option value="FranceARC" selected="">FranceARC</option>
+                                                        <option value="Multi">Multi</option>
+                                                        <option value="None">None</option>
+                                                     
+                                                    </select>
+                                                    </li>
+                                                    <li id="larcb14" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto col-lg-8">
+                                                        <h7 class="mb-0">Pircam Upload Mode</h7>
+                                                      </div>
+                                                      <select id="arcb14" class=" form-select">
+                                                                    
+                                                        <option value="Video" selected="">Video</option>
+                                                        <option value="Picture">Picture</option>
+                                                      
+                                                     
+                                                    </select>
+                                                    </li>
+                                                          <li id="larcb15" class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto">
+                                                              <h7 class="mb-0">Time Stamp GMT</h7>
+                                          
+                                                            </div>
+                                                            <div class="form-check form-switch">
+                                                              <input id="arcb15" class="form-check-input" type="checkbox" role="switch">
+                                                            </div>
+                                                          </li>
+                                                         
+                                                        <li id="larcb16"  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                          <div class="ms-2 me-auto">
+                                                            <h7 class="mb-0">Alarm Recheck</h7>
+                                                          </div> 
+                                                          <div class="form-check form-switch">
+                                                            <input id="arcb16" class="form-check-input" type="checkbox" role="switch">
+                                                          </div>
+                                                        </li>
+                                                        
+                                                        </ul>
+                                                      </div>
+                                                    </div>
+                                                    
+                                                  </div>
+                                             
+                                                  <div class="col-lg-5 ">
+                                                    <div class="d-flex justify-content-between align-items-lg-center py-3 flex-column flex-lg-row">
+                                                      <button class="btn btn-outline-primary btn-sm" id="enter-edit-mode2b"><i class="fa fa-pencil-square" aria-hidden="true"></i>
+                                                        Passer au mode d'édition</button>
+                                                    <button class="btn btn-outline-primary btn-sm d-none" id="exit-edit-mode2b"><i class="fa fa-times-circle" aria-hidden="true"></i>
+                                                      Quitter le mode édition</button> 
+                                                    <div class="hstack gap-3 d-none" id="save-cancel-buttons-container2b">
+                                                      <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                                      <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                                    </div>
+                                                    
+                                                    </div>
+                                         
+                                                    <div class="card1 mb-4">
+                                                      <h3 class="h6">EHome Server: Registration Server</h3>
+                                                      <div class="card-body1">
+                                                        <ul class="list-group list-group-light">
+                                                          
+                                                          <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto col-lg-6">
+                                                              <h7 class="mb-0">Type d’adressage</h7>
+                                                            </div> 
+                                                            <select id="ehomeb1" class=" form-select">
+                                                                              
+                                                                <option value="hostname" selected="">Nom de domaine</option>
+                                                                <option value="ipaddress">IpAddress</option>
+                                                             
+                                                            </select>
+                                                        </li>
+                                                        <li class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                          <div class="ms-2 me-auto">
+                                                            <h7 class="mb-0">Ip Address / Nom de domaine</h7>
+                                                          </div> 
+                                                          <div class="form-check form-switch">
+                                                            <input id="ehomeb2" autocomplete="off" class="form-control" type="text" /></div>
+                                                      </li>
+                                                      <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Port No</h7>
+                                                        </div> 
+                                                        <div class="form-check form-switch">
+                                                          <input id="ehomeb3" autocomplete="off" class="form-control" type="text" /></div>
+                                                      </li>
+                                                      <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">ID</h7>
+                                                        </div> 
+                                                        <div class="form-check form-switch">
+                                                          <input id="ehomeb4" autocomplete="off" class="form-control" type="text" /></div>
+                                                      </li>
+                                                      <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Key</h7>
+                                                        </div> 
+                                                        <div class="form-check form-switch">
+                                                          <input id="ehomeb5" autocomplete="off" class="form-control" type="text" /></div>
+                                                      </li>
+                                                      <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Register Status</h7>
+                                                        </div> 
+                                                        <div class="form-check form-switch">
+                                                          <span id="status-badge1" class="badge"></span>
+                                                      </li>
+                                                      <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto col-lg-6">
+                                                          <h7 class="mb-0">Network Type</h7>
+                                                        </div> 
+                                                        <select id="ehomeb7" class=" form-select">
+                                                                          
+                                                            <option value="2" selected="">wired network preferred</option>
+                                                            <option value="3">wired network</option>
+                                                            <option value="4"> 4-3G/4G/ GPRS</option>
+                                                        </select>
+                                                    </li>
+                                                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Periodic Test</h7>
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input id="ehomeb8" class="form-check-input" type="checkbox" role="switch">
+                                                      </div>
+                                                    </li>
+                                                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Periodic Test Time</h7>
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input id="ehomeb9" autocomplete="off" class="form-control" type="text" /></div>
+                                                    </li>
+                                                        </ul>
+                                                        
+                                                        </div>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                              
+                                                </div>
+                                          </div>-->
+                                </div>
+                                    
+                                    
+                                    
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="ftp" role="tabpanel" aria-labelledby="contact-tab1">
+                                <div class="card mb-4">
+                            
+                                  <div class="card-header">
+                                    <div class="row align-items-center">
+                                    <div class="col">
+                                    <i class="fas fa-table me-1"></i>
+                                    Serveur FTP 
+                                </div>
+                                <div class="col-auto">
+                                    <div class="input-group">
+                                        <input id="serial4" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                        
+                                        <button class="btn btn-primary" id="search4" type="button" disabled>
+                                          <i class="fas fa-search"></i>
+                                        </button>
+                                        <div class="invalid-tooltip">
+                                          Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                        </div>
+                                      </div>
+                                </div>
+                                </div>   
+                                </div>
+                                    <div class="card-body form2">
+        
+                                      <div class="container-fluid">
+    
+                                        <div class="container">
+                                          <!-- Title -->
+
+                                          <!-- Main content -->
+                                          <div class="row">
+                                            <!-- Left side -->
+                                            <div class="col-lg-8">
+                                              
+                                              <div class="d-flex justify-content-center align-items-center">
+                                                <div>
+                                                  <select id="ftpID" class="form-select form-select-sm mb-3 btn-outline-info" aria-label="Select Option">
+                                                    <option value="1">FTP principal</option>
+                                                    <option value="2">FTP de secours</option>
+                                                  </select>
+                                                </div>
+                                              </div>
+                                              <div class="d-flex justify-content-between align-items-lg-center py-3 flex-column flex-lg-row">
+                                                
+                                                <button class="level2Element btn btn-outline-primary btn-sm" id="enter-edit-modeFTP"><i class="fa fa-pencil-square" aria-hidden="true"></i>
+                                                  Passer au mode d'édition</button>
+                                              <button class="btn btn-outline-primary btn-sm d-none" id="exit-edit-modeFTP"><i class="fa fa-times-circle" aria-hidden="true"></i>
+                                                Quitter le mode édition</button> 
+                                               <!--- <div class="hstack gap-3" id="testFTP">
+                                                  <button class="btn btn-outline-warning btn-sm" id="testFTPbutton"><i class="fa fa-refresh" aria-hidden="true"></i>
+                                                    Test FTP</button>
+                                                </div>-->
+                                              <div class="hstack gap-3 d-none" id="save-cancel-buttons-containerFTP">
+                                                <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                                <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                              </div>
+                                              
+                                              </div>
+                                              <!-- Notification settings -->
+                                              <div class="card1 mb-4">
+                                                <div class="card-body1">
+                                                  <ul class="ul2 list-group list-group-flush mx-n2">
+                                                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Activer</h7>
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input id="ftpp1" class="form-check-input" type="checkbox" role="switch">
+                                                      </div>
+                                                    </li>
+                                                    
+                                                    <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto col-lg-8">
+                                                        <h7 class="mb-0">Type de serveur</h7>
+                                                      </div> 
+                                                      <select id="ftpp3" class=" form-select">
+                                                                        
+                                                          <option value="ipaddress" selected="">IP</option>
+                                                          <option value="hostname">Nom de domaine</option>
+                                                       
+                                                       
+                                                      </select>
+                                                  </li>
+                                                  <li class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">IP/Nom de domaine</h7>
+                                                    </div> 
+                                                    <div class="form-check form-switch">
+                                                      <input id="ftpp4" autocomplete="off" class="form-control" type="text" /></div>
+                                                </li>
+                                                <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Port</h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="ftpp5" autocomplete="off" class="form-control" type="text" /></div>
+                                                </li>
+                                                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Activer l'anonymat</h7>
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="ftpp2" class="form-check-input" type="checkbox" role="switch">
+                                                  </div>
+                                                </li>
+                                                <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Nom d'utilisateur</h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="ftpp6" autocomplete="off" class="form-control" type="text" /></div>
+                                                </li>
+                                                
+                                              <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div  class="ms-2 me-auto col-lg-8">
+                                                  <h7 class="mb-0">Mot de passe</h7>
+                                                </div> 
+                                                <div  class="input-group mb-3">
+                                                  <input id="ftpp7" autocomplete="off" class="form-control" type="password" />
+                                                  <span class="input-group-text" id="show_passwordd1" >
+                                                    <i class="bi bi-eye-fill" id="show_eye"></i>
+                                                    <i class="bi bi-eye-slash-fil d-none" id="hide_eye"></i>
+                                                </span>
+                                              </div>
+                                                </li>
+                                              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto col-lg-8">
+                                                  <h7 class="mb-0">Structure du répertoire
+                                                  </h7>
+                                                </div>
+                                                <select id="ftpp13" class=" form-select">
+                                                              
+                                                  <option value="0" selected="">Enregistrer dans le répertoire racine </option>
+                                                  <option value="1">Enregistrer dans le répertoire parent </option>
+                                                  <option value="2">Enregistrer dans le répertoire secondaire </option>
+
+                                              </select>
+                                              </li>
+                                              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto col-lg-8">
+                                                  <h7 class="mb-0">Répertoire parent</h7>
+                                                </div>
+                                                <select id="ftpp8" class=" form-select">
+                                                              
+                                                  <option value="customize" selected="">Personnaliser</option>
+                                                  <option value="devIp">Adresse IP de l'appareil</option>
+                                                  <option value="devId">Numéro appareil</option>
+                                                  <option value="devName">Nom de l'appareil</option>
+
+                                              </select>
+                                              </li>
+                                              <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h7 class="mb-0">Nom du répertoire</h7>
+                                                </div> 
+                                                <div class="form-check form-switch">
+                                                  <input id="ftpp9" autocomplete="off" class="form-control" type="text" /></div>
+                                              </li>
+                                              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto col-lg-8">
+                                                  <h7 class="mb-0">Répertoire enfant</h7>
+                                                </div>
+                                                <select id="ftpp10" class=" form-select">
+                                                              
+                                                  <option value="customize" selected="">Personnaliser</option>
+                                                  <option value="devIp">Adresse IP de l'appareil</option>
+                                                  <option value="devId">Numéro appareil</option>
+                                                  <option value="devName">Nom de l'appareil</option>
+
+                                              </select>
+                                              </li>
+                                              <li  class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h7 class="mb-0">Nom du répertoire</h7>
+                                                </div> 
+                                                <div class="form-check form-switch">
+                                                  <input id="ftpp11" autocomplete="off" class="form-control" type="text" /></div>
+                                              </li>
+                                              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto col-lg-8">
+                                                  <h7 class="mb-0">Type de protocole</h7>
+                                                </div>
+                                                <select id="ftpp12" class=" form-select">
+                                                              
+                                                  <option value="FTP" selected="">FTP</option>
+                                                  <option value="SFTP">SFTP</option>
+                                                  
+
+                                              </select>
+                                              </li>
+                                              
+                                                  </ul>
+                                                </div>
+                                              </div>
+                                              
+                                            </div>
+                                            <!-- Right side -->
+                                            <div class="col-lg-4 ">
+                                            </div>
+                                            </div>
+                                            </div>
+                                            </div>
+                                    </div>
+                                </div>
+                                    </div>
+                                    <!--Sip-->
+                                    <div class="tab-pane fade" id="sip" role="tabpanel" aria-labelledby="contact-tab2">
+                                      <div class="card mb-4">
+                                  
+                                        <div class="card-header">
+                                          <div class="row align-items-center">
+                                          <div class="col">
+                                          <i class="fas fa-table me-1"></i>
+                                          Service d'interphone 
+                                      </div>
+                                      <div class="col-auto">
+                                          <div class="input-group">
+                                              <input id="serial5" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                              
+                                              <button class="btn btn-primary" id="search5" type="button" disabled>
+                                                <i class="fas fa-search"></i>
+                                              </button>
+                                              <div class="invalid-tooltip">
+                                                Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                              </div>
+                                            </div>
+                                      </div>
+                                      </div>   
+                                      </div>
+                                          <div class="card-body form3">
+              
+                                            <div class="container-fluid">
+          
+                                              <div class="container">
+                                                <!-- Title -->
+      
+                                                <!-- Main content -->
+                                                <div class="row">
+                                                  <!-- Left side -->
+                                                  <div class="col-lg-7">
+                                                    
+                                                    <div class="d-flex justify-content-between align-items-lg-center py-3 flex-column flex-lg-row">
+                                                      
+                                                      <button class="level2Element btn btn-outline-primary btn-sm" id="enter-edit-modeSIP"><i class="fa fa-pencil-square" aria-hidden="true"></i>
+                                                        Passer au mode d'édition</button>
+                                                    <button class="btn btn-outline-primary btn-sm d-none" id="exit-edit-modeSIP"><i class="fa fa-times-circle" aria-hidden="true"></i>
+                                                      Quitter le mode édition</button> 
+                                                     <!--- <div class="hstack gap-3" id="testFTP">
+                                                        <button class="btn btn-outline-warning btn-sm" id="testFTPbutton"><i class="fa fa-refresh" aria-hidden="true"></i>
+                                                          Test FTP</button>
+                                                      </div>-->
+                                                    <div class="hstack gap-3 d-none" id="save-cancel-buttons-containerSIP">
+                                                      <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                                      <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                                    </div>
+                                                    
+                                                    </div>
+                                                    <!-- Notification settings -->
+                                                    <div class="card1 mb-4">
+                                                      <div class="card-body1">
+                                                        <ul class="ul2 list-group list-group-flush mx-n2">
+                                                          <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto">
+                                                              <h7 class="mb-0">Activer</h7>
+                                                            </div>
+                                                            <div class="form-check form-switch">
+                                                              <input id="sipp1" class="form-check-input" type="checkbox" role="switch">
+                                                            </div>
+                                                          </li>
+                                                          <li  class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto col-lg-8">
+                                                              <h7 class="mb-0">Type d'interphone</h7>
+                                                            </div> 
+                                                            <div class="common form-check form-check-inline">
+                                                              <input class="form-check-input" type="radio" name="sipprotocol" id="sippp1" value="SIP">
+                                                              <label class="form-check-label" for="SIP">SIP</label>
+                                                            </div>
+                                                            <div class="common form-check form-check-inline">
+                                                              <input class="form-check-input" type="radio" name="sipprotocol" id="sippp2" value="EZVIZSDK">
+                                                              <label class="form-check-label" for="EZVIZSDK">EZVIZSDK</label>
+                                                            </div>
+                                                            <div class="common form-check form-check-inline">
+                                                              <input class="form-check-input" type="radio" name="sipprotocol" id="sippp3" value="ISUP" >
+                                                              <label class="form-check-label" for="ISUP">ISUP</label>
+                                                            </div>
+                                                        </li>
+                                                          <li  class="sip li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto">
+                                                              <h7 class="mb-0">Statut d'inscription</h7>
+                                                            </div> 
+                                                            <div class="form-check form-switch">
+                                                              <span id="status-badge1" class="badge"></span>
+                                                          </li>
+                                                          <li  class="sip li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto col-lg-8">
+                                                              <h7 class="mb-0">Type d'adresse du serveur</h7>
+                                                            </div> 
+                                                            <select id="sipp2" class=" form-select">
+                                                                              
+                                                                <option value="ipAddress" selected="">IP</option>
+                                                                <option value="hostName">Nom de domaine</option>
+                                                             
+                                                             
+                                                            </select>
+                                                        </li>
+                                                        <li class="sip li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                          <div class="ms-2 me-auto">
+                                                            <h7 class="mb-0">IP/Nom de domaine</h7>
+                                                          </div> 
+                                                          <div class="form-check form-switch">
+                                                            <input id="sipp3" autocomplete="off" class="form-control" type="text" /></div>
+                                                      </li>
+                                                      <li  class="sip li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Port local</h7>
+                                                        </div> 
+                                                        <div class="form-check form-switch">
+                                                          <input id="sipp4" autocomplete="off" class="form-control" type="text" /></div>
+                                                      </li>
+                                                      <li  class="sip li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Port de serveur</h7>
+                                                        </div> 
+                                                        <div class="form-check form-switch">
+                                                          <input id="sipp5" autocomplete="off" class="form-control" type="number" min="10" max="60" /></div>
+                                                      </li>
+                                                      <li  class="sip li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Période de validité de l'inscription(min)
+                                                          </h7>
+                                                        </div> 
+                                                        <div class="form-check form-switch">
+                                                          <input id="sipp6" autocomplete="off" class="form-control" type="number" min="10" max="90"/></div>
+                                                      </li>
+                                                      <li  class="sip li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Nom d'utilisateur</h7>
+                                                        </div> 
+                                                        <div class="form-check form-switch">
+                                                          <input id="sipp7" autocomplete="off" class="form-control" type="text" /></div>
+                                                      </li>
+                                                      
+                                                      <li  class="sip li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div  class="ms-2 me-auto col-lg-8">
+                                                          <h7 class="mb-0">Mot de passe</h7>
+                                                        </div> 
+                                                        <div  class="input-group mb-3">
+                                                          <input id="sipp8" autocomplete="off" class="form-control" type="password" />
+                                                          <span class="input-group-text" id="show_passwordd2" >
+                                                            <i class="bi bi-eye-fill" id="show_eye"></i>
+                                                            <i class="bi bi-eye-slash-fil d-none" id="hide_eye"></i>
+                                                        </span>
+                                                      </div>
+                                                        </li>
+                                                    <li  class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto col-lg-8">
+                                                        <h7 class="mb-0">Priorité de vérification d'alarme</h7>
+                                                      </div> 
+                                                      <select id="sipp9" class=" form-select">
+                                                                        
+                                                          <option value="picture" selected="">Vérifier l'image en premier</option>
+                                                          <option value="audio">Vérifier la voix en premier</option>
+                                                       
+                                                       
+                                                      </select>
+                                                  </li>
+                                                  <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto col-lg-8">
+                                                      <h7 class="mb-0">Sirène d'interphone
+                                                      </h7>
+                                                    </div>
+                                                    <select id="sipp10" class="form-select" aria-label="Default select example">
+                                                     
+                                                        
+                                                    </select>
+                                                  </li>
+                                                  
+                                                   
+                                                    
+                                                        </ul>
+                                                      </div>
+                                                    </div>
+                                                    
+                                                  </div>
+                                                  <!-- Right side -->
+                                                  <div class="col-lg-5 ">
+                                                  </div>
+                                                  </div>
+                                                  </div>
+                                                  </div>
+                                          </div>
+                                      </div>
+                                          </div>
+                          </div>
+                        
+                        <!---------------------------->
+                        
+                    </div>
+                </main>
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy;Website 2023</div>
+
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="/static/js/scripts.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/simple-datatables@latest" crossorigin="anonymous"></script>
+        <script src="/static/js/datatables-simple-demo1.js"></script>
+        <script src="/static/js/network.js"></script>
+        <script src="/static/js/hik.js"></script>
+        <script src="/static/js/arc1.js"></script>
+        <script src="/static/js/ftp.js"></script>
+        <script src="/static/js/sip.js"></script>
+    </body>
+</html>

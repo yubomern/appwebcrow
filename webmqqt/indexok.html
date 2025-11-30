@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MQTT Web Client</title>
+</head>
+<body>
+<h1>MQTT Web Client</h1>
+<label>Topic: <input id="topic" value="test"></label><br>
+<label>Message: <input id="message" value="hello"></label><br>
+<button onclick="sendMessage()">Send</button>
+
+<script>
+function sendMessage() {
+    const topic = document.getElementById("topic").value;
+    const message = document.getElementById("message").value;
+    fetch('/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic: topic, message: message })
+    }).then(res => res.text()).then(console.log);
+}
+</script>
+</body>
+</html>

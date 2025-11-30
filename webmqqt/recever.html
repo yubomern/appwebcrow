@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Receiver</title></head>
+<body>
+  <h2>Receiver</h2>
+  <button id="g">Get last</button>
+  <pre id="last"></pre>
+
+  <h3>Manual response</h3>
+  <form id="resp">
+    ID: <input name="id"><br>
+    Execute: <input name="execute" value="true"><br>
+    Client ID: <input name="client_id"><br>
+    Username: <input name="username" value="testreciever"><br>
+    Login: <input name="login" value="testreciver12"><br>
+    <button>Send</button>
+  </form>
+  <div id="r"></div>
+
+<script>
+async function getLast(){
+  const res = await fetch('/api/last');
+  const j = await res.json();
+  document.getElementById('last').innerText = JSON.stringify(j, null, 2);
+}
+document.getElementById('g').addEventListener('click', getLast);
+document.getElementById('resp').addEventListener('submit', async (e)=> {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const body = {
+    id: fd.get('id'),
+    execute: fd.get('execute') === 'true',
+    client_id: fd.get('client_id'),
+    username: fd.get('username'),
+    login: fd.get('login')
+  };
+  const res = await fetch('/api/response', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  document.getElementById('r').innerText = await res.text();
+});
+getLast();
+</script>
+</body>
+</html>

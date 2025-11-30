@@ -1,0 +1,16 @@
+# Web port and server configuration
+port_web=18089
+tcp_port=1886
+server_port= 1886
+# EQMx Device Identifiers
+IDCodeAppariel=Q04555581
+IDClient=99999990
+arg=1310
+IDPARTITION=3
+server_ip= 163.172.99.182
+# Credentials
+receiver_login=sdkf1
+receiver_password=SdkF1sdkf1
+
+sender_login=aP5kMob$$ile
+sender_password=salt_apkmobile

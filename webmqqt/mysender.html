@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Sender</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen p-6">
+  <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow p-6">
+    <h1 class="text-2xl font-semibold mb-4">MQTT Sender (web)</h1>
+
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-700">Device ID</label>
+        <input id="deviceId" class="w-full mt-1 p-2 border rounded" placeholder="Q04555581" />
+      </div>
+
+      <div class="mb-2">
+                <label class="form-label">Username</label>
+                <input class="form-control" id="username" value="salt_apkmobile" required>
+            </div>
+            <div class="mb-2">
+                <label class="form-label">Login</label>
+                <input class="form-control" id="login" value="aP5kMob$$ile" required>
+            </div>
+            <div class="mb-2">
+                <label class="form-label">IDCodeAppareil</label>
+                <input class="form-control" id="IDCodeAppareil" value="Q04555581">
+            </div>
+
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700">Command</label>
+        <select id="command" class="w-full mt-1 p-2 border rounded">
+          <option value="get">get</option>
+          <option value="set">set</option>
+          <option value="custom">custom</option>
+        </select>
+      </div>
+
+      <div id="argRow" class="hidden">
+        <label class="block text-sm font-medium text-slate-700">Value / Arg</label>
+        <input id="arg" class="w-full mt-1 p-2 border rounded" placeholder="value" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700">Status (optional)</label>
+        <input id="status" class="w-full mt-1 p-2 border rounded" placeholder="alarmed / not alarmed" />
+      </div>
+
+      <div class="flex gap-2">
+        <button id="sendBtn" class="px-4 py-2 bg-blue-600 text-white rounded">Send</button>
+        <button id="getDeviceBtn" class="px-4 py-2 bg-emerald-600 text-white rounded">Get device state</button>
+      </div>
+
+      <pre id="out" class="mt-4 p-3 bg-slate-100 rounded text-sm"></pre>
+    </div>
+  </div>
+
+<script>
+document.getElementById('command').addEventListener('change', function() {
+  const v = this.value;
+  document.getElementById('argRow').style.display = (v === 'set' || v === 'custom') ? 'block' : 'none';
+});
+
+async function send() {
+  const id = document.getElementById('deviceId').value.trim();
+  if (!id) return alert('Device ID required');
+  const command = document.getElementById('command').value;
+
+  const username  =  document.getElementById('username').value;
+  const login   =  document.getElementById('login').value;
+  const arg = document.getElementById('arg').value;
+  const status = document.getElementById('status').value;
+  const payload = {
+    username: username, login: login, // set if CONF.txt uses auth
+    id: id,
+    status: status,
+    command: command === 'custom' ? arg : command
+  };
+  if (command === 'set') payload.arg = arg;
+  const res = await fetch('/api/send', { method: 'POST', body: JSON.stringify(payload), headers: {'Content-Type':'application/json'}});
+  const txt = await res.text();
+  document.getElementById('out').textContent = 'server: ' + res.status + ' - ' + txt;
+}
+
+async function getDevice() {
+  const id = document.getElementById('deviceId').value.trim();
+  if (!id) return alert('Device ID required');
+  const res = await fetch('/api/getdevice/' + encodeURIComponent(id));
+  const j = await res.json();
+  document.getElementById('out').textContent = JSON.stringify(j, null, 2);
+}
+
+document.getElementById('sendBtn').onclick = send;
+document.getElementById('getDeviceBtn').onclick = getDevice;
+</script>
+</body>
+</html>

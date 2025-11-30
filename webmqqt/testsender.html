@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MQTT Sender Interface</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+.container { max-width: 600px; background: white; margin: 40px auto; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+input, select, button, textarea { width: 100%; margin: 5px 0; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+button { background: #0078d4; color: white; cursor: pointer; }
+button:hover { background: #005fa3; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>MQTT Command Sender</h2>
+  <label>IDCodeAppareil</label>
+  <input type="text" id="id" value="Q04555581">
+
+  <label>IDClient</label>
+  <input type="text" id="idclient" value="99999990">
+
+  <label>IDPartition</label>
+  <input type="text" id="idpartition" value="1">
+
+  <label>Argument (arg)</label>
+  <input type="text" id="arg" value="1310">
+
+  <label>Status</label>
+  <select id="status">
+    <option value="not_alarmed">Not Alarmed</option>
+    <option value="alarmed">Alarmed</option>
+  </select>
+
+  <label>Command</label>
+  <input type="text" id="command" value="setdevice">
+
+  <hr>
+  <button onclick="sendCommand()">Send Command</button>
+
+  <pre id="output" style="background:#eee; padding:10px; margin-top:10px; height:120px; overflow:auto;"></pre>
+</div>
+
+<script>
+async function sendCommand() {
+  const data = {
+    username: "sender_user",  // must match CONF.txt
+    login: "sender_login",    // must match CONF.txt
+    IDCodeAppareil: document.getElementById("id").value,
+    IDClient: document.getElementById("idclient").value,
+    IDPARTITION: document.getElementById("idpartition").value,
+    arg: document.getElementById("arg").value,
+    status: document.getElementById("status").value,
+    command: document.getElementById("command").value
+  };
+
+  const res = await fetch("/api/send", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  });
+
+  const txt = await res.text();
+  document.getElementById("output").textContent = `[${res.status}] ${txt}`;
+}
+</script>
+</body>
+</html>

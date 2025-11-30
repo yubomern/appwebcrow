@@ -1,0 +1,60 @@
+Performing C++ SOURCE FILE Test CMAKE_HAVE_LIBC_PTHREAD failed with the following output:
+Change Dir: /home/ayoub/webmqqt/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake cmTC_9d3be/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_9d3be.dir/build.make CMakeFiles/cmTC_9d3be.dir/build
+gmake[1]: Entering directory '/home/ayoub/webmqqt/build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_9d3be.dir/src.cxx.o
+/usr/bin/c++   -DCMAKE_HAVE_LIBC_PTHREAD -std=gnu++11 -o CMakeFiles/cmTC_9d3be.dir/src.cxx.o -c /home/ayoub/webmqqt/build/CMakeFiles/CMakeTmp/src.cxx
+Linking CXX executable cmTC_9d3be
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9d3be.dir/link.txt --verbose=1
+/usr/bin/c++  -DCMAKE_HAVE_LIBC_PTHREAD CMakeFiles/cmTC_9d3be.dir/src.cxx.o -o cmTC_9d3be 
+/usr/bin/ld: CMakeFiles/cmTC_9d3be.dir/src.cxx.o: in function `main':
+src.cxx:(.text+0x2f): undefined reference to `pthread_create'
+/usr/bin/ld: src.cxx:(.text+0x3b): undefined reference to `pthread_detach'
+/usr/bin/ld: src.cxx:(.text+0x47): undefined reference to `pthread_cancel'
+/usr/bin/ld: src.cxx:(.text+0x58): undefined reference to `pthread_join'
+collect2: error: ld returned 1 exit status
+gmake[1]: *** [CMakeFiles/cmTC_9d3be.dir/build.make:106: cmTC_9d3be] Error 1
+gmake[1]: Leaving directory '/home/ayoub/webmqqt/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:140: cmTC_9d3be/fast] Error 2
+
+
+Source file was:
+#include <pthread.h>
+
+void* test_func(void* data)
+{
+  return data;
+}
+
+int main(void)
+{
+  pthread_t thread;
+  pthread_create(&thread, NULL, test_func, NULL);
+  pthread_detach(thread);
+  pthread_cancel(thread);
+  pthread_join(thread, NULL);
+  pthread_atfork(NULL, NULL, NULL);
+  pthread_exit(NULL);
+
+  return 0;
+}
+
+Determining if the function pthread_create exists in the pthreads failed with the following output:
+Change Dir: /home/ayoub/webmqqt/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake cmTC_86507/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_86507.dir/build.make CMakeFiles/cmTC_86507.dir/build
+gmake[1]: Entering directory '/home/ayoub/webmqqt/build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_86507.dir/CheckFunctionExists.cxx.o
+/usr/bin/c++   -DCHECK_FUNCTION_EXISTS=pthread_create -std=gnu++11 -o CMakeFiles/cmTC_86507.dir/CheckFunctionExists.cxx.o -c /home/ayoub/webmqqt/build/CMakeFiles/CheckLibraryExists/CheckFunctionExists.cxx
+Linking CXX executable cmTC_86507
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_86507.dir/link.txt --verbose=1
+/usr/bin/c++  -DCHECK_FUNCTION_EXISTS=pthread_create CMakeFiles/cmTC_86507.dir/CheckFunctionExists.cxx.o -o cmTC_86507  -lpthreads 
+/usr/bin/ld: cannot find -lpthreads
+collect2: error: ld returned 1 exit status
+gmake[1]: *** [CMakeFiles/cmTC_86507.dir/build.make:106: cmTC_86507] Error 1
+gmake[1]: Leaving directory '/home/ayoub/webmqqt/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:140: cmTC_86507/fast] Error 2
+
+
+

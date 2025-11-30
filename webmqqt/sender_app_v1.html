@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Sender UI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+    <div class="container">
+        <h3>Sender UI</h3>
+        <form id="frm">
+            <div class="mb-2">
+                <label class="form-label">Username</label>
+                <input class="form-control" id="username" value="salt_apkmobile">
+            </div>
+            <div class="mb-2">
+                <label class="form-label">Login</label>
+                <input class="form-control" id="login" value="aP5kMob$$ile">
+            </div>
+            <div class="mb-2">
+                <label class="form-label">IDCodeAppareil</label>
+                <input class="form-control" id="IDCodeAppareil" value="Q04555581">
+            </div>
+            <div class="mb-2">
+                <label class="form-label">IDClient</label>
+                <input class="form-control" id="IDClient" value="99999990">
+            </div>
+            <div class="mb-2">
+                <label class="form-label">arg</label>
+                <input class="form-control" id="arg" value="1310">
+            </div>
+            <div class="mb-2">
+                <label class="form-label">IDPARTITION</label>
+                <input class="form-control" id="IDPARTITION" value="3">
+            </div>
+            <div class="mb-2">
+                <label class="form-label">Command</label>
+                <select id="command" class="form-select">
+                    <option value="setdevice">setdevice</option>
+                    <option value="getdevice">getdevice</option>
+                </select>
+            </div>
+            <button type="button" id="sendBtn" class="btn btn-primary">Send</button>
+        </form>
+
+        <div class="mt-3">
+            <pre id="out"></pre>
+        </div>
+    </div>
+
+    <script>
+async function send() {
+  const payload = {
+    username: document.getElementById('username').value,
+    login: document.getElementById('login').value,
+    IDCodeAppareil: document.getElementById('IDCodeAppareil').value,
+    IDClient: document.getElementById('IDClient').value,
+    arg: parseInt(document.getElementById('arg').value || "0"),
+    IDPARTITION: parseInt(document.getElementById('IDPARTITION').value || "0"),
+    timestamp: new Date().toISOString(),
+    command: document.getElementById('command').value
+  };
+  try {
+    const r = await fetch('/api/send', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json; charset=utf-8'},
+      body: JSON.stringify(payload)
+    });
+    const txt = await r.text();
+    document.getElementById('out').innerText = 'Status: ' + r.status + ' - ' + txt;
+  } catch (e) {
+    document.getElementById('out').innerText = 'Error: ' + e;
+  }
+}
+document.getElementById('sendBtn').addEventListener('click', send);
+    </script>
+</body>
+</html>

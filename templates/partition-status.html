@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <title>AX PRO Wireless Alarm System
+      </title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+        <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+        <link href="/static/css/styles.css" rel="stylesheet" />
+        <link href="/static/css/modal.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
+        <script src="/static/js/common.js"></script>
+        <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.full.js"></script>
+        <!-- Include moment.js and moment-timezone libraries -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.36/moment-timezone-with-data.min.js"></script>
+        <script src="https://cdn.datatables.net/plug-ins/1.13.6/dataRender/ellipsis.js"></script>    
+          <!-- Styles -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+        <!-- Or for RTL support -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.rtl.min.css" />
+
+        <!-- Scripts -->
+
+        <!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+        -->
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.full.min.js"></script>
+        <!------------>
+        <!-- Popperjs -->
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha256-BRqBN7dYgABqtY9Hd4ynE+1slnEw+roEPFzQ7TRRfcg=" crossorigin="anonymous"></script>
+        <!-- Tempus Dominus JavaScript -->
+        <script src="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.7.13/dist/js/tempus-dominus.min.js" crossorigin="anonymous"></script>
+
+        <!-- Tempus Dominus Styles -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.7.13/dist/css/tempus-dominus.min.css" crossorigin="anonymous">
+        <link href="/static/css/modal.css" rel="stylesheet" />  
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto|Varela+Round|Open+Sans">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+      </head>
+    <body class="sb-nav-fixed">
+         
+<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+    <!-- Navbar Brand-->
+    <a class="navbar-brand ps-3" href="/">AX PRO<br> Système d'alarme
+    </a>
+    <!-- Sidebar Toggle-->
+    <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
+    <!-- Navbar Search-->
+    <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+        <!--<div class="input-group">
+            <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
+            <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
+        </div>-->
+    </form>
+    <!-- Navbar-->
+    <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <li><a id="username" class="dropdown-item" href="#!">{{username}} {{lastname}}</a></li>
+                <!--<li><a class="dropdown-item" href="#!">Settings</a></li>-->
+                <li><hr class="dropdown-divider" /></li>
+                <form id="logout-form">
+                    <button type="submit" class="dropdown-item">Déconnexion</button>
+                </form>
+            </ul>
+        </li>
+    </ul>
+    <div id="myRole" style="display: none;">{{role}}</div>
+</nav>
+
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+                
+            </div>
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid px-4">
+                        <h1 class="mt-4">Configuration des partitions</h1>
+                        <ol class="breadcrumb mb-4">
+                           <!---- -- <li class="breadcrumb-item"><a href="/index">Dashboard</a></li>
+                            <li class="breadcrumb-item active">Partitons Status</li>-->
+                        </ol>
+                    
+                        <div class="card mb-4" id="table-header">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                <div class="col">
+                                <i class="fas fa-table me-1"></i>
+                                Configuration des partitions
+                            </div>
+                            <div class="col-auto">
+                                <div class="input-group">
+                                    <input id="serial1" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                    
+                                    <button class="btn btn-primary" id="search1" type="button" disabled>
+                                      <i class="fas fa-search"></i>
+                                    </button>
+                                    <div class="invalid-tooltip">
+                                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                    </div>
+                                  </div>
+                            </div>
+                            </div>   
+                            </div>
+                            <div class="card-body">
+                               
+                                  
+                                <div id="buttons" class="card-body" style="display: none;">
+                                    
+                                    <div class="dropdown">
+                                        <button type="button" class="btn btn-primary me-2 disarm-all"><i class="fa fa-bell-slash" aria-hidden="true" ></i> Désarmer les partitions sélectionnées</button>
+                                        <button class="btn btn-primary dropdown-toggle" type="button" id="armSelectedDropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                          <i class="fa fa-bell" aria-hidden="true"></i> Armer les partitions sélectionnées
+                                        </button>
+                                        <div class="dropdown-menu" aria-labelledby="armSelectedDropdown">
+                                          <a class="dropdown-item" href="#" id="armStayOption">Mode à domicile</a>
+                                          <a class="dropdown-item" href="#" id="armAwayOption">Mode absence</a>
+                                        </div>
+                                      </div>
+                                      
+                                </div>
+                                <table id="datatablesSimple11" class="display nowrap"  style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th data-orderable="false"><input type="checkbox" class="form-check-input" id="master"></th>
+                                            <th>Partition</th>
+                                            <th>Nom</th>
+                                            <th>Activer</th>
+                                            <th>État</th>
+                                            <th>Alarm</th>
+                                            <th>Delay Time</th>
+                                            <th>Opération</th>
+                                            <th>lateE</th>
+                                            <th>late</th>
+                                            <th>armingE</th>
+                                            <th>arming</th>
+                                            <th>disarmingE</th>
+                                            <th>disarming</th>
+                                            <th>weekE</th>
+                                            <th>week</th>
+                                            <th>holidayE</th>
+                                            <th>holiday</th>
+                                            <th>singalE</th>
+                                            <th>mandatoryE</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>  
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Partition</h5>
+                <button type="button" class="btn-close" aria-label="Close"></button>
+                    <!--<span aria-hidden="true">&times;</span>-->
+                </button>
+            </div>
+            <div class="modal-body">
+                
+                <!--<ul class="list-group list-group-flush mx-n2">
+                    <li  id="tp3"class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                          <h6 class="mb-0">ID</h6>
+                        </div> 
+                        <div class="form-check form-switch">
+                          <input id="idpartition" autocomplete="off" class="form-control" type="text" readonly/></div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Enabled</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input id="enabled" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                    
+                    <li  id="tp3"class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                          <h6 class="mb-0">Nom</h6>
+                        </div> 
+                        <div class="form-check form-switch">
+                          <input id="name" autocomplete="off" class="form-control" type="text" /></div>
+                    </li>
+                    
+                    
+                  </ul>-->
+
+            </div>
+            <div class="modal-footer">
+                <button id="saveBtn1" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                <button id="cancelBtn1" type="button" class="btn btn-light" >Annuler</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop fade show" id="backdrop1" style="display: none;"></div>
+<!--------------------------------->
+<!------Modal-------------->
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal">
+    <div class="modal-dialog" role="document">
+     
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Sélectionner une commande</h5>
+                <button type="button" class="btn-close" aria-label="Close"></button>
+                    <!--<span aria-hidden="true">&times;</span>-->
+                </button>
+            </div>
+           <!-- Modal body -->
+        <div class="modal-body level3">
+            <ul class="list-group list-group-flush mx-n2">
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-4">
+                        <input id="cmdID" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                    </div>
+                    <div class="input-group mb-3">
+                      </div>
+                  </li>
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <form action="#" class="customRadio customCheckbox m-0 p-0">
+                        <div class="row mb-0">
+                        <div class="row justify-content-start">
+                            <div class="col-12">
+                             
+                            <div id="div1" class="row">
+                                <input type="radio" name="textEditor" id="cmddisarm" value="disarm">
+                                <label for="cmddisarm">Disarm</label>
+                            </div>
+                            <div id="div2" class="row">
+                                <input type="radio" name="textEditor" id="armstay" value="stay">
+                                <label for="armstay">Armer en mode à domicile</label>
+                            </div>
+                            <div id="div3" class="row">
+                                <input type="radio" name="textEditor" id="armaway" value="away" checked>
+                                <label for="armaway">Armer en mode absence</label>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        </form>
+                </li>
+              </ul>
+        
+            </div>
+            <!-- Modal footer -->
+            <div class="modal-footer level3 pt-0 mt-0 pb-5 pr-6 m-1 ">
+                <div class="col-2">
+                
+                </div>
+                <div class="col-6 justify-content-start">
+                
+                
+                </div>
+                <div class="col-2 justify-content-end ">
+                    <!-- <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button> -->
+                    <button id="cancelCmd" type="button" class="btn btn-outline-light modal_footer"  data-dismiss="modal">Annuler</button>
+                </div>
+                <div class="col-2 justify-content-start m-0 p-0">
+                    <button id="saveCmd" type="button" class="btn btn-primary box-shadow--16dp" data-dismiss="modal">OK</button> 
+            </div>  
+            </div>
+        </div>
+    </form>
+    </div>
+</div>
+<div class="modal-backdrop fade show" id="backdrop" style="display: none;"></div>
+<!------------------------------------->
+                        </div>
+                        <!---NEW DIV------------------------------------------------------------->
+                        <div class="card mb-4" id="edit-header" style="display: none;">
+                        <!--<div class="card-header row1">
+                                 
+                                  <button id="return-button" class="button1 btn btn-lg text-center"><span><i class="fa fa-arrow-left fa-3x"></i></span></button>
+                 
+                            
+                        </div>-->
+                        <div class="card-header">
+                            <div class="row align-items-center">
+                                <div class="col d-flex align-items-center">
+                                    <button id="return-button" class="button1 btn p-0"><span><i class="fa fa-arrow-left fa-lg"></i></span></button>
+                                    <p id="partition-title" class="mb-0 ms-2">Configuration de partition</p>
+                                </div>
+                        </div>   
+                        </div>
+                        <div class="card-body">
+                            <nav>
+                                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                  <a class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Informations de base</a>
+                                  <a class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" href="#nav-profile" role="tab" aria-controls="nav-profile" aria-selected="false">Associer une zone/un détecteur</a>
+                                  <a class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" href="#nav-contact" role="tab" aria-controls="nav-contact" aria-selected="false">Associer un périphérique
+                                </a>
+                                </div>
+                              </nav>
+                            <!--<nav>
+                                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                  <a class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Home</a>
+                                  <a class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" href="#nav-profile" role="tab" aria-controls="nav-profile" aria-selected="false">Profile</a>
+                                  <a class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" href="#nav-contact" role="tab" aria-controls="nav-contact" aria-selected="false">Contact</a>
+                                </div>
+                              </nav>
+                              <div class="tab-content" id="nav-tabContent">
+                                <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                                  <p>clicked home</p>
+                              <p>clicked home</p>
+                              <p>clicked home</p>
+                                </div>
+                                <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                                  <p>clicked profile</p>
+                                  <p>clicked profile</p>
+                                  <p>clicked profile</p>
+                                </div>
+                                <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">
+                                  <p>clicked contact</p>
+                                  <p>clicked contact</p>
+                                  <p>clicked contact</p>
+                                </div>
+                              </div>-->
+                            <div class=" tab-content" id="nav-tabContent">
+                                <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                                    <div class="card-body form1">
+                                        <div class="container-fluid">
+        
+                                            <div class="container">
+                                              <!-- Title -->
+                                              <!-- Main content -->
+                                              <div class="row">
+                                                <!-- Left side -->
+                                                <div class="col-lg-8">
+                                                 
+                                                  <!-- Basic information -->
+                                                  <div class="card1 mb-4">
+                                                    
+                                                    <div class="card-body1 ">
+                                                      <h5>Paramètres de base</h5>
+                                                        <ul class="level2Element1 list-group list-group-flush mx-n2">
+                                                            <li  id="tp3"class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                                <div class="ms-2 me-auto">
+                                                                  <h6 class="mb-0">ID</h6>
+                                                                </div> 
+                                                                <div class="form-check form-switch">
+                                                                  <input id="idpartition" autocomplete="off" class="form-control" type="text" readonly/></div>
+                                                            </li>
+                                                            <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                              <div class="ms-2 me-auto">
+                                                                <h6 class="mb-0">Activer</h6>
+                                                              </div>
+                                                              <div class="form-check form-switch">
+                                                                <input id="enabled" class="form-check-input" type="checkbox" role="switch">
+                                                              </div>
+                                                            </li>
+                                                            
+                                                            <li  id="tp3"class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                                <div class="ms-2 me-auto">
+                                                                  <h6 class="mb-0">Nom</h6>
+                                                                </div> 
+                                                                <div class="form-check form-switch">
+                                                                  <input id="name" autocomplete="off" class="form-control" type="text" /></div>
+                                                            </li>
+                                                            <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                              <div class="ms-2 me-auto">
+                                                                <h6 class="mb-0">Retard de désarmement</h6>
+                                                              </div>
+                                                              <div class="form-check form-switch">
+                                                                <input id="lateE" class="form-check-input" type="checkbox" role="switch">
+                                                              </div>
+                                                            </li>
+                                                            <li  id="tlateE"class=" list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                              <div class="ms-2 me-auto  col-lg-8">
+                                                                <h6 class="mb-0">Programmation</h6>
+                                                              </div> 
+                                                              <div class="input-group">
+                                                                <input id="late" autocomplete="off" class="form-control" type="text">
+                                                                <span class="input-group-text"><i class="bi bi-clock"></i></span>
+                                                            </div>
+                                                          </li>
+                                                            
+                                                          </ul>
+                                                          <h5>Paramètres d'armement/de désarmement</h5>
+                                                        <ul class="level2Element1 list-group list-group-flush mx-n2">
+                                                          <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto">
+                                                              <h6 class="mb-0">Activer l'armement automatique</h6>
+                                                            </div>
+                                                            <div class="form-check form-switch">
+                                                              <input id="armingE" class="form-check-input" type="checkbox" role="switch">
+                                                            </div>
+                                                          </li>
+                                                          <li  id="tarmingE"class=" list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto  col-lg-8">
+                                                              <h6 class="mb-0">Programmation</h6>
+                                                            </div> 
+                                                            <div class="input-group">
+                                                              <input id="arming" autocomplete="off" class="form-control" type="text">
+                                                              <span class="input-group-text"><i class="bi bi-clock"></i></span>
+                                                          </div>
+                                                        </li>
+
+                                                        <li class="common1 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                          <div class="ms-2 me-auto">
+                                                            <h6 class="mb-0">Forcer l'armement lorsque le système rencontre des défaillances
+                                                            </h6>
+                                                          </div>
+                                                          <div class="form-check form-switch">
+                                                            <input id="mandatoryE" class="form-check-input" type="checkbox" role="switch">
+                                                          </div>
+                                                        </li>
+                                                        <li class="common1 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                          <div class="ms-2 me-auto">
+                                                            <h6 class="mb-0">Indication sonore d'armement automatique
+                                                            </h6>
+                                                          </div>
+                                                          <div class="form-check form-switch">
+                                                            <input id="singleE" class="form-check-input" type="checkbox" role="switch">
+                                                          </div>
+                                                        </li>
+                                                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                          <div class="ms-2 me-auto">
+                                                            <h6 class="mb-0">Activer le désarmement automatique</h6>
+                                                          </div>
+                                                          <div class="form-check form-switch">
+                                                            <input id="disarmingE" class="form-check-input" type="checkbox" role="switch">
+                                                          </div>
+                                                        </li>
+                                                        <li  id="tdisarmingE"class=" list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                          <div class="ms-2 me-auto  col-lg-8">
+                                                            <h6 class="mb-0">Programmation</h6>
+                                                          </div> 
+                                                          <div class="input-group">
+                                                            <input id="disarming" autocomplete="off" class="form-control" type="text">
+                                                            <span class="input-group-text"><i class="bi bi-clock"></i></span>
+                                                        </div>
+                                                      </li>
+                                                      <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h6 class="mb-0">Erreur weekend
+
+                                                          </h6>
+                                                        </div>
+                                                        <div class="form-check form-switch">
+                                                          <input id="weekE" class="form-check-input" type="checkbox" role="switch">
+                                                        </div>
+                                                      </li>
+                                                      <li id="tweekE" class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto col-lg-6">
+                                                          <h6 class="mb-0">Programmation</h6>
+                                                        </div>
+                                                        <ul class="list-group selectgroupe" id="week">
+                                                          <li class="list-group-item">
+                                                            <input class="form-check-input me-1" type="checkbox" id="Monday" value="Monday" aria-label="...">
+                                                            Monday
+                                                          </li>
+                                                          <li class="list-group-item">
+                                                            <input class="form-check-input me-1" type="checkbox" id="Tuesday" value="Tuesday" aria-label="...">
+                                                            Tuesday
+                                                          </li>
+                                                          <li class="list-group-item">
+                                                            <input class="form-check-input me-1" type="checkbox" id="Wednesday" value="Wednesday" aria-label="...">
+                                                            Wednesday
+                                                          </li>
+                                                          <li class="list-group-item">
+                                                            <input class="form-check-input me-1" type="checkbox" id="Thursday" value="Thursday" aria-label="...">
+                                                            Thursday
+                                                          </li>
+                                                          <li class="list-group-item">
+                                                            <input class="form-check-input me-1" type="checkbox" id="Friday" value="Friday" aria-label="...">
+                                                            Friday
+                                                          </li>
+                                                          <li class="list-group-item">
+                                                            <input class="form-check-input me-1" type="checkbox" id="Saturday" value="Saturday" aria-label="...">
+                                                            Saturday
+                                                          </li>
+                                                          <li class="list-group-item">
+                                                            <input class="form-check-input me-1" type="checkbox" id="Sunday" value="Sunday" aria-label="...">
+                                                            Sunday
+                                                          </li>
+                                                                 
+                                                        </ul>
+                                                      </li>
+                                                      <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h6 class="mb-0">Anomalie des congés
+
+                                                          </h6>
+                                                        </div>
+                                                        <div class="form-check form-switch">
+                                                          <input id="holidayE" class="form-check-input" type="checkbox" role="switch">
+                                                        </div>
+                                                      </li>
+                                                      <li id="tholidayE" class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h6 class="mb-0"></h6>
+                                                        </div>
+                                                        <div class="table-wrapper1">
+                                                          <div class="table-title1">
+                                                          <div class="row">
+                                                            <div class="col-sm-8"></div>
+                                                          <div class="col-sm-4">
+                                                          <button id="addHoliday" type="button" class="level2Element btn btn-info add-new1"><i class="fa fa-plus"></i> Ajouter des congés
+                                                          </button>
+                                                          </div>
+                                                          </div>
+                                                          </div>
+                                                          <table class="holidaytable table table-borderless">
+                                                          <thead>
+                                                          <tr>
+                                                          <th>Début</th>
+                                                          <th>Fin</th>
+              
+                                                          <th></th>
+                                                          </tr>
+                                                          </thead>
+                                                          <tbody>
+                                                          
+                                                         
+                                                         
+                                                          </tbody>
+                                                          </table>
+                                                          </div>
+                                                      </li>
+                                                        </ul>
+                                                      </div>
+                                                  </div>
+                                                  
+                                                </div>
+                                                <!-- Right side -->
+                                                <div class="col-lg-4 ">
+                                                  <!-- Notification settings -->
+                                                  
+                                                    <div class="card-body1 level2Element">
+                                                        <div class="hstack gap-3" id="save-cancel-buttons-container">
+                                                            <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                                            <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                                          </div>
+        
+                                                      
+                                                    </div>
+                                                  
+                                                </div>
+                                              </div>
+                                            </div>
+                                            
+                                              </div>
+                                    </div>
+                                    
+                                    
+                                </div>
+                                <!------------------>
+                                <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                                    <div class="card-body">
+                                        <!--<div>
+                                          <button type="button" class="btn btn-primary me-2 add-card"  style="display: none;"><i class="fa fa-plus"></i> Ajouter </button>
+                                          
+                                      </div>-->
+                                          <table id="datatablesSimplea" class="level2Element1 display nowrap">
+                                              <thead>
+                                                  <tr>
+    
+                                                      <th data-orderable="false"><input type="checkbox" class="form-check-input" id="master1"></th>
+                                                      <th>ID</th>
+                                                      <th>Nom</th>
+                                                      <th>État</th>
+                                                      <th>Type</th>
+                                                      
+                                                 
+                                                     
+                                                  </tr>
+                                              </thead>
+                                              
+                                              <tbody>
+                                                  
+                                                  
+                                              </tbody>
+                                          </table>
+                                      </div>
+                                </div>
+                                <!------------------------------- -->
+                                <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">
+                                    <div class="card-body">
+                                       
+                                          <table id="datatablesSimpleb" class="level2Element1 display nowrap">
+                                              <thead>
+                                                  <tr>
+                                                    
+                                                    <th data-orderable="false"><input type="checkbox" class="form-check-input" id="master2"></th>
+                                                    <th>ID</th>
+                                                    <th>Nom</th>
+                                                    <th>État</th>
+                                                    <th>Type</th>
+
+                                                  </tr>
+                                              </thead>
+                                              
+                                              <tbody>
+                                                  
+                                                  
+                                              </tbody>
+                                          </table>
+                                      </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                        <!----------------->
+                    </div>
+                </main>
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy;Website 2023</div>
+
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="/static/js/scripts.js"></script>
+        <script src="/static/js/datatables-simple-demo1.js"></script>
+        <script src="/static/js/partition.js">
+            
+        </script>
+         <script>
+         // $('#myTab').tabCollapse();
+          
+  </script>
+    </body>
+</html>

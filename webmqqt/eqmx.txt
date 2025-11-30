@@ -1,0 +1,46 @@
+2025-10-10 21:50:21 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-10 21:50:21 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-10 21:50:21 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-10 21:50:33 | client_id=client_id_mqqt0 | id=device43 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-10 21:50:33 | client_id=client_id_mqqt0 | id=device43 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-10 21:50:33 | client_id=client_id_mqqt0 | id=device43 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-10 21:50:47 | client_id= | id=device43 | status= | command= | username= | login=
+2025-10-10 21:51:16 | client_id=client_id_mqqt0 | id=device43 | status=ok | command=NO ALARM | username=appdemo | login=demo
+2025-10-10 21:51:16 | client_id=client_id_mqqt0 | id=device43 | status=ok | command=NO ALARM | username=appdemo | login=demo
+2025-10-10 21:51:17 | client_id=client_id_mqqt0 | id=device43 | status=ok | command=NO ALARM | username=appdemo | login=demo
+2025-10-10 21:51:31 | client_id= | id=device43 | status= | command= | username= | login=
+2025-10-10 21:52:08 | client_id=client_id_mqqt0 | id=device48 | status=ok | command=NO ALARM | username=appdemo | login=demo
+2025-10-10 21:52:08 | client_id=client_id_mqqt0 | id=device48 | status=ok | command=NO ALARM | username=appdemo | login=demo
+2025-10-10 21:52:08 | client_id=client_id_mqqt0 | id=device48 | status=ok | command=NO ALARM | username=appdemo | login=demo
+2025-10-10 21:52:11 | client_id= | id=device48 | status= | command= | username= | login=
+2025-10-10 21:52:38 | client_id= | id=device48 | status= | command= | username= | login=
+2025-10-10 21:52:53 | client_id=client_id_mqqt0 | id=device48 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-10 21:52:53 | client_id=client_id_mqqt0 | id=device48 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-10 21:52:53 | client_id=client_id_mqqt0 | id=device48 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-10 21:52:59 | client_id= | id=device48 | status= | command= | username= | login=
+2025-10-14 11:23:50 | client_id=cpp_client_2706404_945 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:23:51 | client_id=cpp_client_2706404_945 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:23:51 | client_id=cpp_client_2706404_945 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:23:55 | client_id=cpp_client_2706404_945 | id=device43 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:23:55 | client_id=cpp_client_2706404_945 | id=device43 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:23:56 | client_id=cpp_client_2706404_945 | id=device43 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:23:56 | client_id=cpp_client_2706404_945 | id=device43 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:23:57 | client_id=cpp_client_2706404_945 | id=device43 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:23:57 | client_id=cpp_client_2706404_945 | id=device43 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:24:09 | client_id= | id=device43 | status= | command= | username= | login=
+2025-10-14 11:24:16 | client_id= | id=device43 | status= | command= | username= | login=
+2025-10-14 11:57:51 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:57:51 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:57:51 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:57:55 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:57:55 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-14 11:57:55 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-15 20:37:08 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-15 20:37:09 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-15 20:37:09 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-15 20:38:09 | client_id= | id=device42 | status= | command= | username= | login=
+2025-10-28 11:55:44 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-28 11:55:54 | client_id= | id= | status= | command= | username= | login=
+2025-10-28 11:56:00 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-28 11:56:01 | client_id=client_id_mqqt0 | id=device42 | status=ok | command=ALARM | username=appdemo | login=demo
+2025-10-28 11:56:06 | client_id= | id= | status= | command= | username= | login=

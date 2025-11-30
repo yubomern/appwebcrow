@@ -1,0 +1,463 @@
+// mqq_cpp_fixed.cpp
+// Single-file EQMx-like broker + clients demo, no external libs.
+// Fixed: ClientSession defined before Broker and <algorithm> included.
+
+#ifdef _WIN32
+  #define _WIN32_WINNT 0x0601
+  #include <winsock2.h>
+  #include <ws2tcpip.h>
+  #pragma comment(lib, "ws2_32.lib")
+  typedef SOCKET socket_t;
+  #define CLOSE_SOCKET closesocket
+  #define SOCK_ERR WSAGetLastError()
+  using socklen_t = int;
+#else
+  #include <sys/types.h>
+  #include <sys/socket.h>
+  #include <netinet/in.h>
+  #include <arpa/inet.h>
+  #include <unistd.h>
+  #include <fcntl.h>
+  #include <netdb.h>
+  typedef int socket_t;
+  #define INVALID_SOCKET (-1)
+  #define SOCKET_ERROR   (-1)
+  #define CLOSE_SOCKET close
+  #define SOCK_ERR errno
+#endif
+
+#include <iostream>
+#include <thread>
+#include <mutex>
+#include <condition_variable>
+#include <unordered_map>
+#include <vector>
+#include <queue>
+#include <string>
+#include <sstream>
+#include <memory>
+#include <atomic>
+#include <chrono>
+#include <algorithm> // <-- fixed: remove_if, remove, etc.
+#include <cstring>
+#include <cerrno>
+
+using namespace std;
+
+// ---------- simple thread-safe queue ----------
+template<typename T>
+class TSQueue {
+    mutex m;
+    condition_variable cv;
+    queue<T> q;
+public:
+    void push(T v) {
+        {
+            lock_guard<mutex> lk(m);
+            q.push(move(v));
+        }
+        cv.notify_one();
+    }
+    // wait and pop
+    T wait_and_pop() {
+        unique_lock<mutex> lk(m);
+        cv.wait(lk, [&]{ return !q.empty(); });
+        T v = move(q.front()); q.pop();
+        return v;
+    }
+    bool try_pop(T &out) {
+        lock_guard<mutex> lk(m);
+        if (q.empty()) return false;
+        out = move(q.front()); q.pop();
+        return true;
+    }
+    void notify_all() { cv.notify_all(); }
+};
+
+// ---------- Broker message representation ----------
+struct BrokerMessage {
+    string topic;
+    string payload;
+    int origin_id = 0;
+};
+
+// Forward declare Broker (ClientSession needs a Broker pointer).
+class Broker;
+
+// ---------- ClientSession: represents a connected client ----------
+// Moved BEFORE Broker to ensure full type is visible when Broker calls methods.
+struct ClientSession : enable_shared_from_this<ClientSession> {
+    socket_t sock;
+    Broker *broker = nullptr;
+    int id = 0;
+    thread reader_thread;
+    thread writer_thread;
+    atomic<bool> running{false};
+
+    TSQueue<string> outq;
+
+    ClientSession(socket_t s, Broker *b, int idx) : sock(s), broker(b), id(idx) {}
+
+    void start() {
+        running = true;
+        reader_thread = thread([self = shared_from_this()](){ self->reader_loop(); });
+        writer_thread = thread([self = shared_from_this()](){ self->writer_loop(); });
+    }
+
+    void stop() {
+        running = false;
+        outq.notify_all();
+        #ifdef _WIN32
+            shutdown(sock, SD_BOTH);
+        #else
+            shutdown(sock, SHUT_RDWR);
+        #endif
+        if (reader_thread.joinable()) reader_thread.join();
+        if (writer_thread.joinable()) writer_thread.join();
+        CLOSE_SOCKET(sock);
+    }
+
+    void enqueue_outgoing(const string &s) {
+        outq.push(s);
+    }
+
+private:
+    void reader_loop() {
+        string buf;
+        char tmp[1024];
+        while (running) {
+            int n = recv(sock, tmp, (int)sizeof(tmp), 0);
+            if (n <= 0) break;
+            buf.append(tmp, tmp + n);
+            size_t pos;
+            while ((pos = buf.find('\n')) != string::npos) {
+                string line = buf.substr(0, pos);
+                buf.erase(0, pos + 1);
+                trim_inplace(line);
+                if (!line.empty()) process_line(line);
+            }
+        }
+        if (broker) broker->unsubscribe_all(shared_from_this());
+        running = false;
+        outq.notify_all();
+        cerr << "[Client " << id << "] disconnected.\n";
+    }
+
+    void writer_loop() {
+        while (running) {
+            string msg = outq.wait_and_pop();
+            if (msg.empty()) continue;
+            const char *p = msg.c_str();
+            size_t left = msg.size();
+            while (left > 0) {
+                int sent = send(sock, p, (int)left, 0);
+                if (sent == SOCKET_ERROR || sent == 0) {
+                    running = false;
+                    break;
+                }
+                left -= sent;
+                p += sent;
+            }
+        }
+    }
+
+    void process_line(const string &line) {
+        if (starts_with(line, "SUB ")) {
+            string topic = trim_copy(line.substr(4));
+            if (!topic.empty() && broker) broker->subscribe(topic, shared_from_this());
+        } else if (starts_with(line, "UNSUB ")) {
+            // For simplicity we remove all subscriptions for this client.
+            if (broker) broker->unsubscribe_all(shared_from_this());
+        } else if (starts_with(line, "PUB ")) {
+            string body = trim_copy(line.substr(4));
+            auto pos = body.find(':');
+            string topic = (pos==string::npos) ? body : body.substr(0,pos);
+            string payload = (pos==string::npos) ? "" : body.substr(pos+1);
+            BrokerMessage m{topic, payload, id};
+            if (broker) broker->publish(m);
+            enqueue_outgoing("ACK PUB " + topic + "\n");
+        } else {
+            enqueue_outgoing(string("ERR unknown cmd: ") + line + "\n");
+        }
+    }
+
+    // helpers
+    static inline void trim_inplace(string &s) {
+        const char *ws = " \t\r\n";
+        size_t start = s.find_first_not_of(ws);
+        if (start == string::npos) { s.clear(); return; }
+        size_t end = s.find_last_not_of(ws);
+        s = s.substr(start, end - start + 1);
+    }
+    static inline string trim_copy(const string &s) {
+        string t = s;
+        trim_inplace(t);
+        return t;
+    }
+    static inline bool starts_with(const string &s, const string &p) {
+        return s.size() >= p.size() && s.compare(0, p.size(), p) == 0;
+    }
+};
+
+// ---------- Broker: maintains subscriptions and dispatching ----------
+class Broker {
+    unordered_map<string, vector<weak_ptr<ClientSession>>> subs;
+    mutex subs_m;
+
+    TSQueue<BrokerMessage> mq;
+    atomic<bool> running{false};
+    thread dispatch_thread;
+
+public:
+    Broker() = default;
+
+    void start() {
+        running = true;
+        dispatch_thread = thread([this]{ this->dispatcher(); });
+    }
+    void stop() {
+        running = false;
+        mq.notify_all();
+        if (dispatch_thread.joinable()) dispatch_thread.join();
+    }
+
+    void subscribe(const string &topic, shared_ptr<ClientSession> client) {
+        lock_guard<mutex> lk(subs_m);
+        auto &vec = subs[topic];
+        for (auto &w : vec) {
+            if (auto s = w.lock()) {
+                if (s == client) return;
+            }
+        }
+        vec.push_back(client);
+        cerr << "[Broker] client " << client.get() << " subscribed to '" << topic << "'\n";
+    }
+
+    void unsubscribe_all(shared_ptr<ClientSession> client) {
+        lock_guard<mutex> lk(subs_m);
+        for (auto &kv : subs) {
+            auto &vec = kv.second;
+            vec.erase(remove_if(vec.begin(), vec.end(),
+                        [&](const weak_ptr<ClientSession>& w){
+                            return w.expired() || w.lock() == client;
+                        }), vec.end());
+        }
+    }
+
+    void publish(const BrokerMessage &m) {
+        mq.push(m);
+    }
+
+private:
+    void dispatcher() {
+        while (running) {
+            BrokerMessage m = mq.wait_and_pop();
+            vector<shared_ptr<ClientSession>> targets;
+            {
+                lock_guard<mutex> lk(subs_m);
+                auto it = subs.find(m.topic);
+                if (it != subs.end()) {
+                    auto &vec = it->second;
+                    for (auto itw = vec.begin(); itw != vec.end();) {
+                        if (auto s = itw->lock()) {
+                            targets.push_back(s);
+                            ++itw;
+                        } else {
+                            itw = vec.erase(itw);
+                        }
+                    }
+                }
+            }
+            for (auto &cptr : targets) {
+                if (cptr) {
+                    cptr->enqueue_outgoing("NOTIF " + m.topic + ":" + m.payload + "\n");
+                }
+            }
+        }
+    }
+};
+
+// ---------- Simple TCP server that accepts connections and creates ClientSession ----------
+class TcpServer {
+    socket_t listen_sock = INVALID_SOCKET;
+    Broker *broker;
+    atomic<bool> running{false};
+    thread accept_thread;
+    int next_client_id = 1;
+    vector<shared_ptr<ClientSession>> clients;
+    mutex clients_m;
+
+public:
+    TcpServer(Broker *b) : broker(b) {}
+
+    bool start(uint16_t port) {
+        #ifdef _WIN32
+            WSADATA wsa;
+            if (WSAStartup(MAKEWORD(2,2), &wsa) != 0) {
+                cerr << "WSAStartup failed\n"; return false;
+            }
+        #endif
+
+        listen_sock = socket(AF_INET, SOCK_STREAM, 0);
+        if (listen_sock == INVALID_SOCKET) {
+            cerr << "socket() failed: " << SOCK_ERR << "\n"; return false;
+        }
+
+        int yes = 1;
+        setsockopt(listen_sock, SOL_SOCKET, SO_REUSEADDR,
+                   (const char*)&yes, sizeof(yes));
+
+        sockaddr_in addr{};
+        addr.sin_family = AF_INET;
+        addr.sin_addr.s_addr = INADDR_ANY;
+        addr.sin_port = htons(port);
+
+        if (bind(listen_sock, (sockaddr*)&addr, sizeof(addr)) == SOCKET_ERROR) {
+            cerr << "bind() failed: " << SOCK_ERR << "\n";
+            CLOSE_SOCKET(listen_sock);
+            return false;
+        }
+        if (listen(listen_sock, 10) == SOCKET_ERROR) {
+            cerr << "listen() failed: " << SOCK_ERR << "\n";
+            CLOSE_SOCKET(listen_sock);
+            return false;
+        }
+
+        running = true;
+        accept_thread = thread([this](){ this->accept_loop(); });
+        cerr << "[Server] listening on port " << port << "\n";
+        return true;
+    }
+
+    void stop() {
+        running = false;
+        if (listen_sock != INVALID_SOCKET) CLOSE_SOCKET(listen_sock);
+        if (accept_thread.joinable()) accept_thread.join();
+        {
+            lock_guard<mutex> lk(clients_m);
+            for (auto &c : clients) {
+                if (c) c->stop();
+            }
+            clients.clear();
+        }
+        #ifdef _WIN32
+            WSACleanup();
+        #endif
+    }
+
+private:
+    void accept_loop() {
+        while (running) {
+            sockaddr_in client_addr;
+            socklen_t len = sizeof(client_addr);
+            socket_t client_sock = accept(listen_sock, (sockaddr*)&client_addr, &len);
+            if (client_sock == INVALID_SOCKET) {
+                if (!running) break;
+                cerr << "accept() failed: " << SOCK_ERR << "\n"; 
+                continue;
+            }
+            int cid = next_client_id++;
+            auto session = make_shared<ClientSession>(client_sock, broker, cid);
+            {
+                lock_guard<mutex> lk(clients_m);
+                clients.push_back(session);
+            }
+            session->start();
+            char addrbuf[INET_ADDRSTRLEN] = {0};
+            inet_ntop(AF_INET, &client_addr.sin_addr, addrbuf, sizeof(addrbuf));
+            cerr << "[Server] accepted connection id=" << cid
+                 << " from " << addrbuf << ":" << ntohs(client_addr.sin_port) << "\n";
+        }
+    }
+};
+
+// ---------- Simple demo clients (connect to broker and interact) ----------
+void demo_client_thread(int idx, uint16_t port, const vector<string> &commands, int wait_ms_between=500) {
+    #ifdef _WIN32
+        WSADATA wsa;
+        WSAStartup(MAKEWORD(2,2), &wsa);
+    #endif
+    socket_t s = socket(AF_INET, SOCK_STREAM, 0);
+    if (s == INVALID_SOCKET) {
+        cerr << "[demo client] socket error\n"; return;
+    }
+    sockaddr_in srv{};
+    srv.sin_family = AF_INET;
+    srv.sin_port = htons(port);
+    srv.sin_addr.s_addr = inet_addr("127.0.0.1");
+
+    if (connect(s, (sockaddr*)&srv, sizeof(srv)) == SOCKET_ERROR) {
+        cerr << "[demo client] connect failed " << SOCK_ERR << "\n";
+        CLOSE_SOCKET(s);
+        return;
+    }
+    cerr << "[demo client " << idx << "] connected\n";
+
+    atomic<bool> running{true};
+    thread reader([&](){
+        char buf[1024];
+        string acc;
+        while (running) {
+            int n = recv(s, buf, (int)sizeof(buf), 0);
+            if (n <= 0) break;
+            acc.append(buf, buf + n);
+            size_t pos;
+            while ((pos = acc.find('\n')) != string::npos) {
+                string line = acc.substr(0,pos);
+                acc.erase(0, pos+1);
+                cout << "[demo client " << idx << " RECV] " << line << "\n";
+            }
+        }
+    });
+
+    for (auto &cmd : commands) {
+        string out = cmd + "\n";
+        send(s, out.c_str(), (int)out.size(), 0);
+        this_thread::sleep_for(chrono::milliseconds(wait_ms_between));
+    }
+
+    this_thread::sleep_for(chrono::milliseconds(1500));
+    running = false;
+    #ifdef _WIN32
+        shutdown(s, SD_BOTH);
+    #else
+        shutdown(s, SHUT_RDWR);
+    #endif
+    if (reader.joinable()) reader.join();
+    CLOSE_SOCKET(s);
+    #ifdef _WIN32
+        WSACleanup();
+    #endif
+    cerr << "[demo client " << idx << "] done\n";
+}
+
+// ---------- main: start broker, server, and spawn demo clients ----------
+int main() {
+    uint16_t port = 55555;
+    Broker broker;
+    broker.start();
+
+    TcpServer server(&broker);
+    if (!server.start(port)) {
+        cerr << "Failed to start server\n";
+        return 1;
+    }
+
+    vector<thread> demos;
+    demos.emplace_back(demo_client_thread, 1, port,
+                       vector<string>{ "SUB topic1" }, 300);
+    demos.emplace_back(demo_client_thread, 2, port,
+                       vector<string>{ "PUB topic1:Hello_from_client2" }, 800);
+    demos.emplace_back(demo_client_thread, 3, port,
+                       vector<string>{ "SUB topic1", "SUB topic2" }, 300);
+    demos.emplace_back(demo_client_thread, 4, port,
+                       vector<string>{ "PUB topic2:message_for_topic2", "PUB topic1:by_client4" }, 700);
+
+    for (auto &t : demos) if (t.joinable()) t.join();
+
+    server.stop();
+    broker.stop();
+
+    cerr << "broker + demo clients finished\n";
+    return 0;
+}

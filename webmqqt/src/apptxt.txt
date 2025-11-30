@@ -1,0 +1,99 @@
+#include "SharedQueue.hpp"
+//#include <crow_all.h>
+#include <crow.h>
+#include <vector>
+#include <string>
+#include <mutex>
+#include <fstream>
+#include <sstream>
+#include <algorithm>
+#include <atomic>
+#include <thread>
+#include <iostream>
+
+void start_web_server(SharedQueue& queue, std::atomic<bool>& running) {
+    std::vector<Command> currentCommands;
+    std::mutex currentMtx;
+
+    std::vector<crow::websocket::connection*> clients;
+    std::mutex clientsMtx;
+
+    crow::SimpleApp app;
+
+    // Serve static HTML
+    CROW_ROUTE(app, "/")([](){
+        std::ifstream ifs("static/index.html");
+        if (!ifs.good()) return crow::response(404);
+        std::ostringstream ss;
+        ss << ifs.rdbuf();
+        crow::response res;
+        res.set_header("Content-Type", "text/html");
+        res.write(ss.str());
+        return res;
+    });
+
+    // API route
+    CROW_ROUTE(app, "/api/status")([&](){
+        crow::json::wvalue json;
+        std::lock_guard<std::mutex> lock(currentMtx);
+        for (auto& c : currentCommands) {
+            json["commands"].push_back(crow::json::wvalue{
+                {"id", c.id},
+                {"status", c.status},
+                {"commande", c.commande}
+            });
+        }
+        return json;
+    });
+
+    // WebSocket route
+    CROW_ROUTE(app, "/ws").websocket()
+    .onopen([&](crow::websocket::connection& conn){
+        std::lock_guard<std::mutex> lock(clientsMtx);
+        clients.push_back(&conn);
+        std::cout << "[WS] client connected\n";
+    })
+    .onclose([&](crow::websocket::connection& conn, const std::string& reason){
+        std::lock_guard<std::mutex> lock(clientsMtx);
+        clients.erase(std::remove(clients.begin(), clients.end(), &conn), clients.end());
+        std::cout << "[WS] client disconnected\n";
+    })
+    .onmessage([](crow::websocket::connection& conn, const std::string& msg, bool){
+        conn.send_text("echo: " + msg);
+    });
+
+    // Consumer thread: receive MQTT data and broadcast
+    std::thread consumer([&](){
+        while (running.load()) {
+            queue.wait_for_data();
+            auto batch = queue.pop_all_nonblocking();
+            if (batch.empty()) continue;
+
+            {
+                std::lock_guard<std::mutex> lock(currentMtx);
+                for (auto& c : batch) currentCommands.push_back(c);
+            }
+
+            crow::json::wvalue msg;
+            for (auto& c : batch) {
+                msg["commands"].push_back(crow::json::wvalue{
+                    {"id", c.id}, {"status", c.status}, {"commande", c.commande}
+                });
+            }
+            std::ostringstream oss;
+            oss << msg;
+
+            std::string payload = oss.str();
+            std::lock_guard<std::mutex> lock(clientsMtx);
+            for (auto* client : clients) client->send_text(payload);
+        }
+        std::cout << "[Consumer] stopping.\n";
+    });
+
+    std::cout << "[Crow] Running on port 18089...\n";
+    app.port(18089).multithreaded().run();
+
+    running.store(false);
+    queue.push(Command{0, "stop", "stop"});
+    if (consumer.joinable()) consumer.join();
+}

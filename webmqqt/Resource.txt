@@ -1,0 +1,476 @@
+// mqqt_web_app.cpp
+// Compile: Linux: g++ mqqt_web_app.cpp -lpthread -o mqqt_web_app
+// On Windows: compile with MSVC and link Ws2_32.lib, also include crow_all.h in project.
+
+#include "crow_all.h"
+#include <thread>
+#include <queue>
+#include <mutex>
+#include <condition_variable>
+#include <atomic>
+#include <string>
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <chrono>
+#include <vector>
+#include <map>
+
+#if defined(_WIN32)
+#include <winsock2.h>
+#include <ws2tcpip.h>
+typedef SOCKET socket_t;
+#define close_socket closesocket
+#else
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <unistd.h>
+typedef int socket_t;
+#define INVALID_SOCKET (-1)
+#define close_socket close
+#endif
+
+// --- Data structures ---
+struct Message {
+    std::string id;
+    std::string status;
+    std::string command;
+    std::string username;
+    std::string login;
+};
+
+struct Outgoing {
+    std::string topic;
+    std::string payload;
+};
+
+std::queue<Message> senderQueue;         // posted by web (sender) -> mqtt publisher
+std::queue<Outgoing> mqttOutQueue;      // messages sent to broker
+std::queue<Message> receiverExecQueue;  // messages delivered to receiver (after mqtt publish)
+std::mutex mtx;
+std::condition_variable cv_sender_to_mqtt;
+std::condition_variable cv_mqtt_to_receiver;
+std::atomic<bool> running(true);
+
+// Keep last received for receiver UI
+Message lastReceived;
+std::mutex lastReceivedMtx;
+
+// Config
+struct Config {
+    std::string sender_user;
+    std::string sender_login;
+    std::string receiver_user;
+    std::string receiver_login;
+    std::string host = "127.0.0.1";
+    int port = 1883;
+    int web_port = 18084;
+} conf;
+
+// simple helper: remove spaces
+static inline std::string trim(const std::string& s) {
+    size_t a = s.find_first_not_of(" \t\r\n");
+    if (a == std::string::npos) return "";
+    size_t b = s.find_last_not_of(" \t\r\n");
+    return s.substr(a, b - a + 1);
+}
+
+// Parse CONF.txt simple parser
+bool read_conf(const std::string& path) {
+    std::ifstream f(path);
+    if (!f.is_open()) return false;
+    std::string line, section;
+    while (std::getline(f, line)) {
+        line = trim(line);
+        if (line.empty() || line[0] == '#') continue;
+        if (line.size() >= 2 && line[0] == '[' && line.back() == ']') {
+            section = line;
+            continue;
+        }
+        auto pos = line.find('=');
+        if (pos == std::string::npos) continue;
+        std::string key = trim(line.substr(0, pos));
+        std::string val = trim(line.substr(pos + 1));
+        // remove optional brackets or spaces
+        if (section.find("sender") != std::string::npos) {
+            if (key == "username") conf.sender_user = val;
+            if (key == "login") conf.sender_login = val;
+        }
+        else if (section.find("reciver") != std::string::npos || section.find("receiver") != std::string::npos) {
+            if (key == "username") conf.receiver_user = val;
+            if (key == "login") conf.receiver_login = val;
+        }
+        else if (section.find("conf_glob") != std::string::npos) {
+            if (key == "host") conf.host = val;
+            else if (key == "port") conf.port = std::stoi(val);
+            else if (key == "web_port") conf.web_port = std::stoi(val);
+        }
+        else {
+            // tolerate lines like "127.0.0.1" or "port = 1883"
+            if (key == "host") conf.host = val;
+            if (key == "port") conf.port = std::stoi(val);
+        }
+    }
+    return true;
+}
+
+// Build a small JSON payload using crow's wvalue
+std::string mapToJsonString(const std::map<std::string, std::string>& m) {
+    crow::json::wvalue w;
+    for (auto& p : m) w[p.first] = p.second;
+    std::ostringstream os; os << w.dump();
+    return os.str();
+}
+
+// Simple TCP publisher that imitates minimal MQTT CONNECT + PUBLISH (NOT full MQTT)
+void mqtt_publish_thread(const std::string& host, int port) {
+#if defined(_WIN32)
+    WSADATA wsa;
+    WSAStartup(MAKEWORD(2, 2), &wsa);
+#endif
+
+    socket_t sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock == INVALID_SOCKET) {
+        std::cerr << "[MQTT] socket() failed\n";
+        return;
+    }
+
+    sockaddr_in serv{};
+    serv.sin_family = AF_INET;
+    serv.sin_port = htons(port);
+    if (inet_pton(AF_INET, host.c_str(), &serv.sin_addr) <= 0) {
+        std::cerr << "[MQTT] invalid host\n";
+        close_socket(sock);
+#if defined(_WIN32)
+        WSACleanup();
+#endif
+        return;
+    }
+
+    if (connect(sock, (sockaddr*)&serv, sizeof(serv)) < 0) {
+        std::cerr << "[MQTT] connect failed to " << host << ":" << port << "\n";
+        close_socket(sock);
+#if defined(_WIN32)
+        WSACleanup();
+#endif
+        return;
+    }
+
+    std::cout << "[MQTT] Connected to broker " << host << ":" << port << "\n";
+
+    // Build and send CONNECT (very naive): this is for demonstration only.
+    std::vector<uint8_t> connect_packet;
+    std::string client_id = "cpp_client_crow";
+    // minimal MQTT CONNECT: not full; broker may or may not accept it
+    // This part mirrors your example: building a payload.
+    connect_packet.push_back(0x10);
+    std::string payload;
+    payload += '\x00'; payload += '\x04'; payload += "MQTT";
+    payload += '\x04';
+    payload += '\x02';
+    payload += '\x00'; payload += '\x3C';
+    payload += '\x00'; payload += (char)client_id.size();
+    payload += client_id;
+    connect_packet.push_back((uint8_t)payload.size());
+    connect_packet.insert(connect_packet.end(), payload.begin(), payload.end());
+    send(sock, (const char*)connect_packet.data(), connect_packet.size(), 0);
+    std::cout << "[MQTT] CONNECT sent\n";
+
+    // main loop: wait for senderQueue items, publish them and notify receiver
+    while (running) {
+        Message msg;
+        {
+            std::unique_lock<std::mutex> lock(mtx);
+            cv_sender_to_mqtt.wait_for(lock, std::chrono::milliseconds(200),
+                [] { return !senderQueue.empty() || !running; });
+            if (!running) break;
+            if (senderQueue.empty()) continue;
+            msg = senderQueue.front();
+            senderQueue.pop();
+        }
+
+        // Build a simple PUBLISH-like payload
+        // topic: "device/<id>/cmd"
+        std::string topic = "device/" + msg.id + "/cmd";
+        // payload: JSON with id,status,command
+        std::map<std::string, std::string> pl;
+        pl["id"] = msg.id;
+        pl["status"] = msg.status;
+        pl["command"] = msg.command;
+        std::string jsonPayload = mapToJsonString(pl);
+
+        // Build very simple packet: [byte 0x30][len][topic_len(2)][topic][payload]
+        std::vector<uint8_t> packet;
+        packet.push_back(0x30);
+        uint16_t topic_len = (uint16_t)topic.size();
+        std::vector<uint8_t> body;
+        body.push_back((topic_len >> 8) & 0xFF);
+        body.push_back(topic_len & 0xFF);
+        body.insert(body.end(), topic.begin(), topic.end());
+        body.insert(body.end(), jsonPayload.begin(), jsonPayload.end());
+        packet.push_back((uint8_t)body.size());
+        packet.insert(packet.end(), body.begin(), body.end());
+
+        // send (error handling basic)
+        size_t sent = send(sock, (const char*)packet.data(), packet.size(), 0);
+        if (sent <= 0) {
+            std::cerr << "[MQTT] publish failed or broker closed\n";
+            break;
+        }
+        std::cout << "[MQTT] Published topic=" << topic << " payload=" << jsonPayload << "\n";
+
+        // After publishing, notify receiver thread: put into receiverExecQueue
+        {
+            std::lock_guard<std::mutex> lk(mtx);
+            receiverExecQueue.push(msg);
+        }
+        cv_mqtt_to_receiver.notify_one();
+    }
+
+    close_socket(sock);
+#if defined(_WIN32)
+    WSACleanup();
+#endif
+    std::cout << "[MQTT] publisher stopped\n";
+}
+
+// receiver thread: waits until mqtt publishes a message then executes it
+void receiver_thread() {
+    while (running) {
+        Message msg;
+        {
+            std::unique_lock<std::mutex> lock(mtx);
+            cv_mqtt_to_receiver.wait_for(lock, std::chrono::milliseconds(300),
+                [] { return !receiverExecQueue.empty() || !running; });
+            if (!running) break;
+            if (receiverExecQueue.empty()) continue;
+            msg = receiverExecQueue.front();
+            receiverExecQueue.pop();
+        }
+
+        // simulate "execute" only after last mqtt publish occurred for this msg
+        // (we are notified only after publish above)
+        std::cout << "[RECEIVER] Executing command for id=" << msg.id << " cmd=" << msg.command << "\n";
+
+        // simulate work:
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+
+        // update lastReceived for UI
+        {
+            std::lock_guard<std::mutex> lk(lastReceivedMtx);
+            lastReceived = msg;
+        }
+
+        // Prepare a response message to publish by send_receiver_thread
+        {
+            std::lock_guard<std::mutex> lk(mtx);
+            // pack into mqttOutQueue with topic "device/<id>/resp"
+            std::map<std::string, std::string> resp;
+            resp["id"] = msg.id;
+            resp["status"] = msg.status;
+            resp["command"] = msg.command;
+            resp["execute"] = "true";
+            std::string respJson = mapToJsonString(resp);
+            Outgoing o; o.topic = "device/" + msg.id + "/resp"; o.payload = respJson;
+            mqttOutQueue.push(o);
+        }
+        // notify any thread that sends receiver responses
+        cv_sender_to_mqtt.notify_one();
+    }
+    std::cout << "[RECEIVER] stopped\n";
+}
+
+// A thread that sends responses placed in mqttOutQueue to the broker.
+// We reuse a TCP connection (for demo). In a robust app you'd pool / reconnect.
+void send_receiver_thread(const std::string& host, int port) {
+#if defined(_WIN32)
+    WSADATA wsa;
+    WSAStartup(MAKEWORD(2, 2), &wsa);
+#endif
+    socket_t sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock == INVALID_SOCKET) {
+#if defined(_WIN32)
+        WSACleanup();
+#endif
+        std::cerr << "[SENDREC] socket failed\n"; return;
+    }
+    sockaddr_in serv{};
+    serv.sin_family = AF_INET; serv.sin_port = htons(port);
+    inet_pton(AF_INET, host.c_str(), &serv.sin_addr);
+    if (connect(sock, (sockaddr*)&serv, sizeof(serv)) < 0) {
+        std::cerr << "[SENDREC] connect failed\n"; close_socket(sock);
+#if defined(_WIN32)
+        WSACleanup();
+#endif
+        return;
+    }
+
+    while (running) {
+        Outgoing o;
+        {
+            std::unique_lock<std::mutex> lock(mtx);
+            cv_sender_to_mqtt.wait_for(lock, std::chrono::milliseconds(300),
+                [] { return !mqttOutQueue.empty() || !running; });
+            if (!running) break;
+            if (mqttOutQueue.empty()) continue;
+            o = mqttOutQueue.front(); mqttOutQueue.pop();
+        }
+
+        // Pack and send same simple format as publisher
+        std::string topic = o.topic;
+        std::string payload = o.payload;
+        std::vector<uint8_t> packet;
+        packet.push_back(0x30);
+        uint16_t topic_len = (uint16_t)topic.size();
+        std::vector<uint8_t> body;
+        body.push_back((topic_len >> 8) & 0xFF);
+        body.push_back(topic_len & 0xFF);
+        body.insert(body.end(), topic.begin(), topic.end());
+        body.insert(body.end(), payload.begin(), payload.end());
+        packet.push_back((uint8_t)body.size());
+        packet.insert(packet.end(), body.begin(), body.end());
+
+        send(sock, (const char*)packet.data(), packet.size(), 0);
+        std::cout << "[SENDREC] published response topic=" << topic << " payload=" << payload << "\n";
+    }
+
+    close_socket(sock);
+#if defined(_WIN32)
+    WSACleanup();
+#endif
+    std::cout << "[SENDREC] stopped\n";
+}
+
+// WEB server thread: Crow app
+void web_thread_func(int web_port) {
+    crow::SimpleApp app;
+
+    // Serve static HTML
+    CROW_ROUTE(app, "/sender")
+        ([]() {
+        std::ifstream t("sender_index.html");
+        if (!t.is_open()) return std::string("sender_index.html missing");
+        std::stringstream ss; ss << t.rdbuf(); return ss.str();
+            });
+    // Serve index.html
+    CROW_ROUTE(app, "/")
+        ([] {
+        std::ifstream t("pagehome.html");
+        std::stringstream buffer;
+        buffer << t.rdbuf();
+        return buffer.str();
+            });
+    CROW_ROUTE(app, "/dashboard")
+        ([] {
+        std::ifstream t("dashboard.html");
+        std::stringstream buffer;
+        buffer << t.rdbuf();
+        return buffer.str();
+            });
+    CROW_ROUTE(app, "/receiver")
+        ([]() {
+        std::ifstream t("receiver_index.html");
+        if (!t.is_open()) return std::string("receiver_index.html missing");
+        std::stringstream ss; ss << t.rdbuf(); return ss.str();
+            });
+
+    // API: send from web -> server pushes to senderQueue
+    CROW_ROUTE(app, "/api/send").methods("POST"_method)
+        ([](const crow::request& req) {
+        auto j = crow::json::load(req.body);
+        if (!j) return crow::response(400, "invalid json");
+        // simple auth check against conf (optional)
+        std::string username = j.has("username") ? j["username"].s() : std::string("");
+        std::string login = j.has("login") ? j["login"].s() : std::string("");
+        if (username != conf.sender_user || login != conf.sender_login) {
+            return crow::response(403, "auth failed");
+        }
+        Message m;
+        m.id = j.has("id") ? j["id"].s() : std::string("");
+        m.status = j.has("status") ? j["status"].s() : std::string("");
+        m.command = j.has("command") ? j["command"].s() : std::string("");
+        m.username = username; m.login = login;
+        {
+            std::lock_guard<std::mutex> lk(mtx);
+            senderQueue.push(m);
+        }
+        cv_sender_to_mqtt.notify_one();
+        return crow::response(200, "queued");
+            });
+
+    // API: receiver get last
+    CROW_ROUTE(app, "/api/last")
+        ([]() {
+        crow::json::wvalue w;
+        {
+            std::lock_guard<std::mutex> lk(lastReceivedMtx);
+            w["id"] = lastReceived.id;
+            w["status"] = lastReceived.status;
+            w["command"] = lastReceived.command;
+            w["username"] = lastReceived.username;
+            w["login"] = lastReceived.login;
+        }
+        return crow::response{ w };
+            });
+
+    // API: receiver send response manually (optional)
+    CROW_ROUTE(app, "/api/response").methods("POST"_method)
+        ([](const crow::request& req) {
+        auto j = crow::json::load(req.body);
+        if (!j) return crow::response(400, "invalid json");
+        std::string username = j.has("username") ? j["username"].s() : std::string("");
+        std::string login = j.has("login") ? j["login"].s() : std::string("");
+        if (username != conf.receiver_user || login != conf.receiver_login) {
+            return crow::response(403, "auth failed");
+        }
+        bool execute = j.has("execute") ? j["execute"].b() : true;
+        std::string id = j.has("id") ? j["id"].s() : lastReceived.id;
+        std::map<std::string, std::string> resp;
+        resp["id"] = id;
+        resp["execute"] = execute ? "true" : "false";
+        std::string payload = mapToJsonString(resp);
+        {
+            std::lock_guard<std::mutex> lk(mtx);
+            Outgoing o; o.topic = "device/" + id + "/resp"; o.payload = payload;
+            mqttOutQueue.push(o);
+        }
+        cv_sender_to_mqtt.notify_one();
+        return crow::response(200, "response queued");
+            });
+
+    app.port(web_port).multithreaded().run();
+}
+
+int main(int argc, char** argv) {
+    // Read config
+    if (!read_conf("CONF.txt")) {
+        std::cerr << "Could not read CONF.txt, using defaults\n";
+    }
+    std::cout << "CONF: host=" << conf.host << " port=" << conf.port << " web_port=" << conf.web_port << "\n";
+
+    // start threads
+    std::thread mqttPub(mqtt_publish_thread, conf.host, conf.port);
+    std::thread receiver(receiver_thread);
+    std::thread senderWeb(web_thread_func, conf.web_port);
+    std::thread sendRec(send_receiver_thread, conf.host, conf.port);
+
+    std::cout << "Press Enter to stop...\n";
+    std::cin.get();
+
+    running = false;
+    cv_sender_to_mqtt.notify_all();
+    cv_mqtt_to_receiver.notify_all();
+
+    if (mqttPub.joinable()) mqttPub.join();
+    if (receiver.joinable()) receiver.join();
+    if (sendRec.joinable()) sendRec.join();
+    // Crow's run blocks in app; we detached in this minimal sample by not joining senderWeb (Crow cleans up on process exit)
+    if (senderWeb.joinable()) {
+        // best-effort: on many platforms Crow stops when process ends - we detach to allow join on shutdown
+        senderWeb.detach();
+    }
+
+    std::cout << "Shutdown complete\n";
+    return 0;
+}

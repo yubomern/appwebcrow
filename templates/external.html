@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <title>AX PRO Wireless Alarm System
+      </title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+       
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+        <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+        <link href="/static/css/styles.css" rel="stylesheet" />
+       
+        <script src="/static/js/common.js"></script>
+        <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+        <!--<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        -->
+        
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css">
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+      </head>
+    <body class="sb-nav-fixed">
+         
+<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+    <!-- Navbar Brand-->
+    <a class="navbar-brand ps-3" href="/">AX PRO<br> Système d'alarme
+    </a>
+    <!-- Sidebar Toggle-->
+    <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
+    <!-- Navbar Search-->
+    <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+        <!--<div class="input-group">
+            <input autocomplete="off" class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
+            <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
+        </div>-->
+    </form>
+    <!-- Navbar-->
+    <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <li><a id="username" class="dropdown-item" href="#!">{{username}} {{lastname}}</a></li>
+                <!--<li><a class="dropdown-item" href="#!">Settings</a></li>-->
+                <li><hr class="dropdown-divider" /></li>
+                <form id="logout-form">
+                    <button type="submit" class="dropdown-item">Déconnexion</button>
+                </form>
+            </ul>
+        </li>
+    </ul>
+    <div id="myRole" style="display: none;">{{role}}</div>
+</nav>
+
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+               
+            </div>
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid px-4">
+                        <h1 class="mt-4">Configuration des périphériques</h1>
+                        <ol class="breadcrumb mb-4">
+                            
+                        </ol>
+                           <div class="w-100 pt-3">
+    <div class="scroller scroller-left float-left mt-2"><i class="fa fa-chevron-left"></i></div>
+    <div class="scroller scroller-right float-right mt-2"><i class="fa fa-chevron-right"></i></div>
+    <div class="wrapper">
+        <nav class="nav nav-tabs list mt-2" id="myTab" role="tablist">
+            <a class="nav-item nav-link active" data-toggle="tab" href="#tab1" role="tab" aria-controls="public" aria-expanded="true">Sirènes</a>
+            <a class="nav-item nav-link" href="#tab2" role="tab" data-toggle="tab">Caméras réseau</a>
+            <a class="nav-item nav-link" href="#tab7" role="tab" data-toggle="tab">Tags</a>
+            <a class="nav-item nav-link" href="#tab6" role="tab" data-toggle="tab">Claviers</a>
+            <a class="nav-item nav-link" href="#tab5" role="tab" data-toggle="tab">Télécommandes </a>
+            <!--<a class="nav-item nav-link" href="#tab3" role="tab" data-toggle="tab">Repeater Configuration</a>
+            <a class="nav-item nav-link" href="#tab4" role="tab" data-toggle="tab">Relay Configuration</a>
+
+            <a class="nav-item nav-link" href="#tab6" role="tab" data-toggle="tab">Configuration du clavier</a>
+            
+            <a class="nav-item nav-link" href="#tab8" role="tab" data-toggle="tab">Card Reader Configuration</a>-->
+            
+        </nav>
+    </div>
+    <div class="tab-content mt-2" id="myTabContent">
+        <div class="tab-pane fade show active" id="tab1" role="tabpanel" aria-labelledby="tab1-tab">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                    <div class="col">
+                    <i class="fas fa-table me-1"></i>
+                    Configuration des sirènes
+                </div>
+                <div class="col-auto">
+                  <div class="input-group">
+                    <input autocomplete="off" id="serial1" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                    
+                    <button class="btn btn-primary" id="search1" type="button" disabled>
+                      <i class="fas fa-search"></i>
+                    </button>
+                    <div class="invalid-tooltip">
+                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                    </div>
+                  </div>
+                </div>
+                </div>   
+                </div>
+                <div class="card-body">
+                  <div class="level2Element">
+                    <button type="button" class="btn btn-primary me-2 add-siren"  style="display: none; margin-bottom: 10px;"><i class="fa fa-plus"></i> Ajouter </button>
+                    
+                </div>
+                    <table id="datatablesSimple" class="display nowrap">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>N° de série</th>
+                                <th>Nom</th>
+                                <th>Lié</th>
+                                <th>Volume</th>
+                                <th>Type</th>
+                                <th>Couleur</th>
+                                <th>Opération</th>
+                                <th>c1</th>
+                                <th>c2</th>
+                                <th>c3</th>
+                                <th>c4</th>
+                                <th>c5</th>
+                                <th>c6</th>
+                                <th>c7</th>
+                                <th>c8</th>
+                                <th>c9</th>
+                                <th>c10</th>
+                                <th>c11</th>
+                                <th>c12</th>
+                                <th>c13</th>
+                               
+                            </tr>
+                        </thead>
+                        
+                        <tbody>
+                            
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal1">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Paramètres de la sirène</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class=" list-group list-group-flush mx-n2">
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">ID</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="sirenp1" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                        </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">N° de série</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="sirenp2" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                        </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Nom</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="sirenp3" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+                        </div>
+                    </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Type</h6>
+                    </div>
+                    <select id="sirenp4" class="form-select" aria-label="Default select example">
+                      <option value="indoor">Indoor</option>
+                      <option  value="outdoor">Outdoor</option>
+                      <option  value="audio">Audio</option>
+                    </select>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Zone associée</h6>
+                    </div>
+                    <ul class="selectgroupe"id="sirenp5">
+                      
+                             
+                    </ul>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Volume</h6>
+                    </div>
+                    <select id="sirenp6" class="form-select" aria-label="Default select example">
+                      <option value="0">0</option>
+                      <option  value="1">1</option>
+                      <option value="2">2</option>
+                      <option  value="3">3</option>
+                    </select>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Durée d'alarme(s)</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="sirenp7" type="number" class="form-control"aria-describedby="basic-addon3" min="10" max="900" >
+                    </div>
+                  </li>
+
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Voyant d'armement/désarmement</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="sirenp9" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">
+                        Avertisseur d'armement/désarmement
+                        </h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="sirenp10" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Avertisseur d'alarme</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="sirenp11" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Ouverture du couvercle lorsque désarmé
+                      </h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="sirenp12" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Indicateur LED d'alarme</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="sirenp13" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Indication sonore après déclenchement de la zone de délai
+                      </h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="sirenp14" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Indication de carillon</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="sirenp15" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Service d'interphone</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="sirenp16" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Durée d'interphone(min)</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="sirenp17" type="number" class="form-control"aria-describedby="basic-addon3" min="1" max="15">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Taux d'interrogation</h6>
+                    </div>
+                    <select id="sirenp18" class="form-select" aria-label="Default select example">
+                    </select>
+                  </li>
+                </ul>
+
+          </div>
+          <div class="modal-footer">
+              <button  id="saveBtn1" type="button" class="btn btn-outline-primary">Enregistrer</button>
+              <button  id="cancelBtn1" type="button" class="btn btn-light" >Annuler</button>
+              
+            </div>
+      </div>
+  </div>
+</div>
+
+<!--------------------------------->
+<div class="modal-backdrop fade show" id="backdrop1" style="display: none;"></div>
+ <!-- Creating a popup modal -->
+
+ <div class="modal" tabindex="-1" role="dialog" id="exampleModalSiren">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Ajouter une sirène</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class="list-group list-group-flush mx-n2">
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">N° de série</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="sirenSerial" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" pattern="[A-Za-z0-9]{9}" maxlength="9" required>
+                          <div class="invalid-tooltip">
+                            Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                          </div>
+                        </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Type</h6>
+                    </div>
+                    <select id="sirenType" class="form-select" aria-label="Default select example">
+                 
+                    </select>
+                  </li>
+                  </ul>
+
+                </div>
+                <div class="modal-footer">
+                    <button id="saveBtnSiren" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                    <button id="cancelBtnSiren" type="button" class="btn btn-light" >Annuler</button>
+                </div>
+            </div>
+        </div>
+      </div>
+      
+      <!--------------------------------->
+      <div class="modal-backdrop fade show" id="backdropSiren" style="display: none;"></div>
+        </div>
+        <!--------------------------------->
+        <div class="tab-pane fade" id="tab2" role="tabpanel" aria-labelledby="tab2-tab">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                    <div class="col">
+                    <i class="fas fa-table me-1"></i>
+                    Configuration des caméras réseau
+                </div>
+                <div class="col-auto">
+                  <div class="input-group">
+                    <input autocomplete="off" id="serial2" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                    
+                    <button class="btn btn-primary" id="search2" type="button" disabled>
+                      <i class="fas fa-search"></i>
+                    </button>
+                    <div class="invalid-tooltip">
+                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                    </div>
+                  </div>
+                </div>
+                </div>   
+                </div>
+                <div class="card-body">
+                  <div class="level2Element">
+                    <button type="button" class="btn btn-primary me-2 add-ipc"  style="display: none; margin-bottom: 10px;"><i class="fa fa-plus"></i> Ajouter </button>   
+                </div>
+                    <table id="datatablesSimple1" class="display nowrap">
+                        <thead>
+                            <tr>
+                                <th>Canal</th>
+                                <th>Nom</th>
+                                <th>Adresse IP/Nom d’hôte</th>
+                                <th>Type d’adressage</th>
+                                <th>Port</th>
+                                <th>Canal de périphérique</th>
+                                <th>Nom d'utilisateur
+                                </th>
+                                <th>Type de protocole</th>
+                                <th>État</th>
+                                <th>Résultat de la détection </th>
+                                <th>Canal vidéo</th>
+                                <th>Opération</th>
+                                <th>arm</th>
+                                <th>enter</th>
+                                <th>exit</th>
+                                <th>link</th>
+                                <th>linktime</th>
+                                <th>report</th>
+                                <th>silent</th>
+                                <th>stay</th>
+                                <th>stayenabled</th>
+                                <th>subsys</th>
+                                <th>supportsub</th>
+                                <th>supportzone</th>
+                                <th>timeout</th>
+                                <th>timeout type</th>
+                                <th>zonetype</th>
+                                <th>zone</th>
+                                 <th>reportSendDelayTimeEnabled</th>
+                                 <th>linkzone</th>
+                            </tr>
+                        </thead>
+                        
+                        <tbody>
+                            
+                            
+                        </tbody>
+                    </table>
+                </div>
+              </div>
+<!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal2" aria-hidden="true">
+  <div class="modal-dialog modal-xl" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Paramètres de la caméra réseau</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+             <!-- Main content -->
+             <div class="row ">
+              <!-- Left side -->
+              <div class="col-lg-5">
+               
+                <!-- Basic information -->
+                <div class="card1 mb-4">
+                  
+                  <div class="card-body1">
+                    <h3 class="h6">Canal de la caméra réseau</h3>
+                      <ul class="list-group list-group-flush mx-n2">
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Canal</h6>
+                          </div>
+                          <div class="input-group mb-3 ">
+                            <input autocomplete="off" id="ipcp0" type="text" class="form-control"aria-describedby="basic-addon3" readonly>
+                          </div>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Nom</h6>
+                          </div>
+                          <div class="input-group mb-3 ">
+                            <input autocomplete="off" id="ipcp1" type="text" class="form-control"aria-describedby="basic-addon3">
+                          </div>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Mode Armement</h7>
+                          </div>
+                          <select id="ipcp2" class="form-select" aria-label="Default select example">
+                            <option value="and">And</option>
+                            <option  value="or">Or</option>
+                           
+                          </select>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Type zone</h7>
+                          </div>
+                          <select id="ipcp3" class="form-select" aria-label="Default select example">
+                            <option value="Instant">Immédiat</option>
+                            <option  value="Delay">Appui prolongé pour le déclenchement</option>
+                            <option  value="24h">24 heures</option>
+                            <option  value="Timeout">Temporisation</option>
+                           
+                          </select>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Zone associée</h7>
+                          </div>
+                          <ul id="ipcp4">
+                            
+                                   
+                          </ul>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Délai d'entrée</h7>
+                          </div>
+                          <div class="input-group mb-3 ">
+                            <input autocomplete="off" id="ipcp5" type="text" class="form-control"aria-describedby="basic-addon3">
+                          </div>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Délai de sortie</h7>
+                          </div>
+                          <div class="input-group mb-3 ">
+                            <input autocomplete="off" id="ipcp6" type="text" class="form-control"aria-describedby="basic-addon3">
+                          </div>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Délai d'armement en mode à domicile</h7>
+                          </div>
+                          <div class="input-group mb-3 ">
+                            <input autocomplete="off" id="ipcp7" type="text" class="form-control"aria-describedby="basic-addon3">
+                          </div>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto">
+                            <h7 class="mb-0">Temps d'avertissement activé</h7>
+                          </div>
+                          <div class="form-check form-switch">
+                            <input id="ipcp14" class="form-check-input" type="checkbox" role="switch">
+                          </div>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Temps d'avertissement</h7>
+                          </div>
+                          <div class="input-group mb-3 ">
+                            <input autocomplete="off" id="ipcp8" type="text" class="form-control"aria-describedby="basic-addon3">
+                          </div>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Type d'alarme de délai d'attente</h7>
+                          </div>
+                          <select id="ipcp9" class="form-select" aria-label="Default select example">
+                            <option value="tigger">Alarme dans la zone activée</option>
+                            <option  value="recover">Réinitialiser la temporisation</option>
+                           
+                          </select>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Délai d'attente</h7>
+                          </div>
+                          <div class="input-group mb-3 ">
+                            <input autocomplete="off" id="ipcp10" type="text" class="form-control"aria-describedby="basic-addon3">
+                          </div>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto">
+                            <h7 class="mb-0">Effacement d'alarme</h7>
+                          </div>
+                          <div class="form-check form-switch">
+                            <input id="ipcp11" class="form-check-input" type="checkbox" role="switch">
+                          </div>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto">
+                            <h7 class="mb-0">Suspension en mode à domicile</h7>
+                          </div>
+                          <div class="form-check form-switch">
+                            <input id="ipcp12" class="form-check-input" type="checkbox" role="switch">
+                          </div>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Zone de croisement</h7>
+                          </div>
+                          <select id="ipcp13" class="form-select" aria-label="Default select example">
+                         
+                          </select>
+                        </li>
+                        
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                          <div class="ms-2 me-auto col-lg-6">
+                            <h7 class="mb-0">Combiné dans</h7>
+                          </div>
+                          <select class="form-select" aria-label="Default select example" id="ipcp15">
+                         
+                            
+                          </select>                          
+                        </li>
+                        
+                      </ul>
+                    </div>
+                </div>
+                
+              </div>
+              <!-- Right side -->
+              <div class="col-lg-7 ">
+                
+               
+                <!-- Notification settings -->
+                <div class="card1 mb-4">
+                  <div class="card-body1">
+                      <h3 class="h6">Canal digital</h3>
+
+                    <ul class="list-group list-group-flush mx-n2">
+                      <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h7 class="mb-0">Adresse IP</h7>
+                        </div>
+                        <div class="input-group mb-3 ">
+                          <input autocomplete="off" id="ipcpp1" type="text" class="form-control"aria-describedby="basic-addon3">
+                        </div>
+                      </li>
+                      <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h7 class="mb-0">Protocol</h7>
+                        </div>
+                        <select id="ipcpp2" class="form-select" aria-label="Default select example">
+                          <option value="HIKVISION">HIKVISION</option>
+                          <option  value="ONVIF">ONVIF</option>
+                         
+                        </select>
+                      </li>
+                      <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h7 class="mb-0">Port</h7>
+                        </div>
+                        <div class="input-group mb-3 ">
+                          <input autocomplete="off" id="ipcpp3" type="number" class="form-control"aria-describedby="basic-addon3">
+                        </div>
+                      </li>
+                      <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h7 class="mb-0">Nom d'utilisateur</h7>
+                        </div>
+                        <div class="input-group mb-3 ">
+                          <input autocomplete="off" id="ipcpp4" type="text" class="form-control"aria-describedby="basic-addon3">
+                        </div>
+                      </li>
+                      <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h7 class="mb-0">Password</h7>
+                        </div>
+                        <div class="input-group mb-3 ">
+                          <input autocomplete="off" id="ipcpp5" name="password" type="password" class="form-control">
+                          <span class="input-group-text" id="show_password2" >
+                              <i class="bi bi-eye-fill" id="show_eye"></i>
+                              <i class="bi bi-eye-slash-fil d-none" id="hide_eye"></i>
+                          </span>
+                          <div class="invalid-tooltip">
+                            Please enter a valid password (lenght between 8 and 16 numeric only).
+                          </div>
+                        </div>
+                      </li>
+                      <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto col-lg-6">
+                          <h7 class="mb-0">Canal de périphérique</h7>
+                        </div>
+                        <div class="input-group mb-3 ">
+                          <input autocomplete="off" id="ipcpp6" type="text" class="form-control"aria-describedby="basic-addon3" readonly>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                
+              </div>
+            </div>
+
+          </div>
+          <div class="modal-footer">
+              <button  id="saveBtn2" type="button" class="btn btn-outline-primary">Enregistrer</button>
+              <button  id="cancelBtn2" type="button" class="btn btn-light" >Annuler</button>
+          </div>
+      </div>
+  </div>
+</div>
+
+<!--------------------------------->
+<div class="modal-backdrop fade show" id="backdrop2" style="display: none;"></div>
+ <!-- Creating a popup modal -->
+
+ <div class="modal" tabindex="-1" role="dialog" id="exampleModalIpc">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Ajouter une caméra réseau</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class="list-group list-group-flush mx-n2">
+               
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Adresse IP Address</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="ipcip" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+                        </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Protocol</h6>
+                    </div>
+                    <select id="ipcprotocol" class="form-select" aria-label="Default select example">
+                      <option value="HIKVISION">HIKVISION</option>
+                      <option  value="ONVIF">ONVIF</option>
+  
+                    </select>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Port</h6>
+                    </div>
+                    <div class="input-group mb-3">
+                        <input autocomplete="off" id="ipcport" type="number" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+                      </div>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                  <div class="ms-2 me-auto col-lg-6">
+                    <h6 class="mb-0">Nom d'utilisateur</h6>
+                  </div>
+                  <div class="input-group mb-3">
+                      <input autocomplete="off" id="ipcuser" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+                    </div>
+              </li>
+              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                <div class="ms-2 me-auto col-lg-6">
+                  <h6 class="mb-0">Password</h6>
+                </div>
+                <div class="input-group mb-3">
+                  <input autocomplete="off" id="ipcpass" name="password" type="password" class="form-control" >
+                  <span class="input-group-text" id="show_password1" >
+                      <i class="bi bi-eye-fill" id="show_eye"></i>
+                      <i class="bi bi-eye-slash-fil d-none" id="hide_eye"></i>
+                  </span>
+                  <div class="invalid-tooltip">
+                    Please enter a valid password (lenght between 8 and 16 numeric only).
+                  </div>
+                  </div>
+            </li>
+                  </ul>
+
+                </div>
+                <div class="modal-footer">
+                    <button id="saveBtnIpc" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                    <button id="cancelBtnIpc" type="button" class="btn btn-light" >Annuler</button>
+                </div>
+            </div>
+        </div>
+      </div>
+      
+      <!--------------------------------->
+      <div class="modal-backdrop fade show" id="backdropIpc" style="display: none;"></div>
+       <!-- Creating a popup modal -->
+
+ <div class="modal" tabindex="-1" role="dialog" id="exampleModalStream">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Paramètres vidéo</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class="list-group list-group-flush mx-n2">
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                  <div class="ms-2 me-auto col-lg-6">
+                    <h6 class="mb-0">ID</h6>
+                  </div>
+                  <div class="input-group mb-3">
+                      <input autocomplete="off" id="streamid" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" readonly>
+                    </div>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Type de débit binaire</h6>
+                    </div>
+                    <select id="streamtype" class="form-select" aria-label="Default select example">
+                      <option value="CBR">Constant</option>
+                      <option  value="VBR">Débit binaire variable</option>
+  
+                    </select>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Débit binaire vidéo</h6>
+                    </div>
+                    <div class="input-group mb-3">
+                        <input autocomplete="off" id="streamdebit" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+                      </div>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                  <div class="ms-2 me-auto col-lg-6">
+                    <h6 class="mb-0">Résolution</h6>
+                  </div>
+                  <select id="streamreso" class="form-select" aria-label="Default select example">
+             
+
+                  </select>
+                </li>
+                
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                  <div class="ms-2 me-auto col-lg-6">
+                    <h6 class="mb-0">Longueur de la vidéo en cache (avant alarme)</h6>
+                  </div>
+                  <select id="streamfront" class="form-select" aria-label="Default select example">
+
+
+                  </select>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                  <div class="ms-2 me-auto col-lg-6">
+                    <h6 class="mb-0">Longueur de la vidéo en cache (après alarme)</h6>
+                  </div>
+                  <select id="streamafter" class="form-select" aria-label="Default select example">
+
+
+                  </select>
+                </li>
+                  </ul>
+
+                </div>
+                <div class="modal-footer">
+                    <button  id="saveBtnStream" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                    <button id="cancelBtnStream" type="button" class="btn btn-light" >Annuler</button>
+                </div>
+            </div>
+        </div>
+      </div>
+      
+      <!--------------------------------->
+      <div class="modal-backdrop fade show" id="backdropStream" style="display: none;"></div>
+            </div>
+        
+        <!------------------------------- -->
+        <div class="tab-pane fade" id="tab3" role="tabpanel" aria-labelledby="tab3-tab">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                    <div class="col">
+                    <i class="fas fa-table me-1"></i>
+                    Repeater Configuration
+                </div>
+                <div class="col-auto">
+                  <div class="input-group">
+                    <input autocomplete="off" id="serial3" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                    
+                    <button class="btn btn-primary" id="search3" type="button" disabled>
+                      <i class="fas fa-search"></i>
+                    </button>
+                    <div class="invalid-tooltip">
+                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                    </div>
+                  </div>
+                </div>
+                </div>   
+                </div>
+                <div class="card-body">
+                </div>
+            </div>
+        </div>
+        <!------------------------------- -->
+        <div class="tab-pane fade" id="tab4" role="tabpanel" aria-labelledby="tab4-tab">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                    <div class="col">
+                    <i class="fas fa-table me-1"></i>
+                    Relay Configuration
+                </div>
+                <div class="col-auto">
+                  <div class="input-group">
+                    <input autocomplete="off" id="serial4" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                    
+                    <button class="btn btn-primary" id="search4" type="button" disabled>
+                      <i class="fas fa-search"></i>
+                    </button>
+                    <div class="invalid-tooltip">
+                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                    </div>
+                  </div>
+                </div>
+                </div>   
+                </div>
+                <div class="card-body">
+                  
+                </div>
+            </div>
+        </div>
+        <!------------------------------- -->
+        <div class="tab-pane fade" id="tab5" role="tabpanel" aria-labelledby="tab5-tab">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                    <div class="col">
+                    <i class="fas fa-table me-1"></i>
+                    Configuration des télécommandes
+                </div>
+                <div class="col-auto">
+                  <div class="input-group">
+                    <input autocomplete="off" id="serial5" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                    
+                    <button class="btn btn-primary" id="search5" type="button" disabled>
+                      <i class="fas fa-search"></i>
+                    </button>
+                    <div class="invalid-tooltip">
+                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                    </div>
+                  </div>
+                </div>
+                </div>   
+                </div>
+                <div class="card-body">
+                  <div class="level2Element">
+                    <button type="button" class="btn btn-primary me-2 add-keyfob"  style="display: none; margin-bottom: 10px;"><i class="fa fa-plus"></i> Ajouter </button>
+                    
+                </div>
+                  <table id="datatablesSimple5" class="display nowrap">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Enabled</th>
+                                <th>N° de série</th>
+                                <th>Nom</th>
+                                <th>Utilisateur associé</th>
+                                <th>Batterie</th>
+                                <th>Version</th>
+                                <th>Modèle</th>
+                                <th>Anormal</th>
+                                <th>Opération</th>
+                                <th>subsys</th>
+                                <th>suppsys</th>
+                                <th>selkey</th>
+                                <th>combkey</th>
+                                <th>users</th>
+                            </tr>
+                        </thead>
+                        
+                        <tbody>
+                            
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal5">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Paramètre de télécommande</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class=" list-group list-group-flush mx-n2">
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">ID</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="keyfobp1" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                        </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">N° de série</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="keyfobp6" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                        </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Activer</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input autocomplete="off" id="keyfobp2" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Nom</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="keyfobp3" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+                        </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Utilisateur associé</h6>
+                      </div>
+                      <select id="keyfobp4" class="form-select" aria-label="Default select example">
+                       
+
+                      </select>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Zone associée</h6>
+                      </div>
+                      <ul class="selectgroupe" id="keyfobp5">
+                        
+                               
+                      </ul>
+                    </li>
+                    <li  class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto">
+                        <h6 class="mb-0">Clés</h6>
+                      </div>
+                      <div class="table-wrapper1">
+                        <table id ="keyfobp7" class="tablegroupe table table-borderless">
+                        <thead>
+                        <tr>
+                        <th>Clé</th>
+                        <th>Fonction</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                        </table>
+                        </div>
+                    </li>
+                  </ul>
+
+                </div>
+                <div class="modal-footer">
+                    <button  id="saveBtn5" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                    <button  id="cancelBtn5" type="button" class="btn btn-light" >Annuler</button>
+                    
+                  </div>
+            </div>
+        </div>
+      </div>
+      
+      <!--------------------------------->
+      <div class="modal-backdrop fade show" id="backdrop5" style="display: none;"></div>
+        </div>
+        <!------------------------------- -->
+        <div class="tab-pane fade" id="tab6" role="tabpanel" aria-labelledby="tab6-tab">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                    <div class="col">
+                    <i class="fas fa-table me-1"></i>
+                    Configuration des claviers
+                </div>
+                <div class="col-auto">
+                  <div class="input-group">
+                    <input autocomplete="off" id="serial6" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                    
+                    <button class="btn btn-primary" id="search6" type="button" disabled>
+                      <i class="fas fa-search"></i>
+                    </button>
+                    <div class="invalid-tooltip">
+                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                    </div>
+                  </div>
+                </div>
+                </div>   
+                </div>
+                <div class="card-body">
+                  <div class="level2Element">
+                    <button type="button" class="btn btn-primary me-2 add-keypad"  style="display: none; margin-bottom: 10px;"><i class="fa fa-plus"></i> Ajouter </button>
+                    
+                </div>
+                  <table id="datatablesSimple6" class="display nowrap">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>N° de série</th>
+                                <th>Nom</th>
+                                <th>Lié</th>
+                                <th>Type</th>
+                                <th>Opération</th>
+                                <th>black</th>
+                                <th>wake</th>
+                                <th>subsys</th>
+                                <th>suppsys</th>
+                                <th>alarmv</th>
+                                <th>mute</th>
+                                <th>armby</th>
+                                <th>armw</th>
+                                <th>heart</th>
+                                <th>ex</th>
+                                <th>timeID</th>
+                                <th>enabled</th>
+                                <th>begin</th>
+                                <th>end</th>
+                                <th>active</th>
+                                <th>alarmbu</th>
+                                <th>button</th>
+                                <th>company</th>
+                                <th>phone</th>
+                                
+                                <th>operation</th>
+                                <th>armAndDisarmAuthorityCfg</th>
+                               
+
+                            </tr>
+                        </thead>
+                        
+                        <tbody>
+                            
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal6">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Configuration du clavier</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class=" list-group list-group-flush mx-n2">
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">ID</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="keypadp1" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                        </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">N° de série</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="keypadp2" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                        </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Nom</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="keypadp3" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+                        </div>
+                    </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Mode de fonctionnement </h6>
+                    </div>
+                    <select id="keypadp4" class="form-select" aria-label="Default select example">
+                      <option value="standard">Standard</option>
+                      <option  value="simple">Simple</option>
+                
+                    </select>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Zone associée</h6>
+                    </div>
+                    <ul class="selectgroupe" id="keypadp5">
+                      
+                             
+                    </ul>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Autorisation</h6>
+                    </div>
+                    <select id="keypadp6" class="form-select" aria-label="Default select example">
+                      <option value="tag">Étiquette uniquement</option>
+                      <option  value="password">Code PIN au clavier uniquement</option>
+                      <option value="tagOrPassword">Code PIN au clavier ou par badge</option>
+                      <option  value="tagAndPassword">Code PIN au clavier et par badge</option>
+                    </select>
+                  </li>
+                
+
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Alarme de panique silencieuse</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="keypadp9" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Alarme médicale silencieuse</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="keypadp10" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Boutons de fonction</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="keypadp11" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                      <h6 class="mb-0">Armement sans mot de passe</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="keypadp12" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Actif en cas de délai d'entrée</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="keypadp13" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Avertisseur d'alarme</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="keypadp14" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Vibreur sonore de bouton</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="keypadp16" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Heure d'activation du clavier(s)</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="keypadp17" type="number" class="form-control"aria-describedby="basic-addon3" min="10" max="30">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Éclairage du clavier</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="keypadp19" type="number" class="form-control"aria-describedby="basic-addon3" min="1" max="2">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Échec d'interrogation Nombre de tentatives</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="keypadp20" type="number" class="form-control"aria-describedby="basic-addon3" min="3" max="10">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Taux d'interrogation</h6>
+                    </div>
+                    <select id="keypadp18" class="form-select" aria-label="Default select example">
+                    </select>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Text1</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="keypadp21" type="text" class="form-control"aria-describedby="basic-addon3">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Text2</h6>
+                    </div>
+                    <div class="input-group mb-3 ">
+                      <input autocomplete="off" id="keypadp22" type="text" class="form-control"aria-describedby="basic-addon3">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Rétroéclairage</h6>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input autocomplete="off" id="keypadp23" class="form-check-input" type="checkbox" role="switch">
+                    </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-4">
+                      <label for="keypadp24">Begin Time:</label>
+      <input type="time" id="keypadp24" class="form-control keypadTime" min="00:00" max="23:59" step="1" value="00:00">
+                    </div>
+                    <div class="ms-2 me-auto col-lg-4">
+                      <label for="keypadp25">End Time: </label>
+      <input type="time" id="keypadp25" class="form-control keypadTime" min="00:00" max="23:59" step="1" value="23:59">
+                    </div>
+                  </li>
+                </ul>
+
+          </div>
+          <div class="modal-footer">
+              <button  id="saveBtn6" type="button" class="btn btn-outline-primary">Enregistrer</button>
+              <button  id="cancelBtn6" type="button" class="btn btn-light" >Annuler</button>
+              
+            </div>
+      </div>
+  </div>
+</div>
+
+<!--------------------------------->
+<div class="modal-backdrop fade show" id="backdrop6" style="display: none;"></div>
+<!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModalKeypad">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Ajouter un clavier</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class="list-group list-group-flush mx-n2">
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">N° de série</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="keypadSerial" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" pattern="[A-Za-z0-9]{9}" maxlength="9" required>
+                          <div class="invalid-tooltip">
+                            Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                          </div>
+                        </div>
+                  </li>
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Type</h6>
+                    </div>
+                    <select id="keypadType" class="form-select" aria-label="Default select example">
+                 
+                    </select>
+                  </li>
+                  </ul>
+
+                </div>
+                <div class="modal-footer">
+                    <button id="saveBtnKeypad" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                    <button id="cancelBtnKeypad" type="button" class="btn btn-light" >Annuler</button>
+                </div>
+            </div>
+        </div>
+      </div>
+      
+      <!--------------------------------->
+      <div class="modal-backdrop fade show" id="backdropKeypad" style="display: none;"></div>        
+</div>
+        <!------------------------------- -->
+        <div class="tab-pane fade" id="tab7" role="tabpanel" aria-labelledby="tab7-tab">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                    <div class="col">
+                    <i class="fas fa-table me-1"></i>
+                    Configuration des tags
+                </div>
+                <div class="col-auto">
+                  <div class="input-group">
+                    <input autocomplete="off" id="serial7" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                    
+                    <button class="btn btn-primary" id="search7" type="button" disabled>
+                      <i class="fas fa-search"></i>
+                    </button>
+                    <div class="invalid-tooltip">
+                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                    </div>
+                  </div>
+                </div>
+                </div>   
+                </div>
+                <div class="card-body">
+                  <div class="level2Element">
+                    <button type="button" class="btn btn-primary me-2 add-card"  style="display: none; margin-bottom: 10px;"><i class="fa fa-plus"></i> Ajouter </button>
+                    
+                </div>
+                    <table id="datatablesSimple7" class="display nowrap">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Enabled</th>
+                                <th>N° de série</th>
+                                <th>Nom</th>
+                                <th>Utilisateur associé</th>
+                                <th>Type</th>
+                                <th>Opération</th>
+                                <th>names</th>
+                           
+                               
+                            </tr>
+                        </thead>
+                        
+                        <tbody>
+                            
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Creating a popup modal -->
+
+<div class="modal" tabindex="-1" role="dialog" id="exampleModal7">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Paramètre de tag</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class=" list-group list-group-flush mx-n2">
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">ID</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="cardp1" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                        </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">N° de série</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="cardp6" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" disabled readonly>
+                        </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Activer</h6>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input autocomplete="off" id="cardp2" class="form-check-input" type="checkbox" role="switch">
+                      </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Nom</h6>
+                      </div>
+                      <div class="input-group mb-3">
+                          <input autocomplete="off" id="cardp3" type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1">
+                        </div>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Utilisateur associé</h6>
+                      </div>
+                      <select id="cardp4" class="form-select" aria-label="Default select example">
+                       
+
+                      </select>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                      <div class="ms-2 me-auto col-lg-6">
+                        <h6 class="mb-0">Type</h6>
+                      </div>
+                      <select id="cardp5" class="form-select" aria-label="Default select example">
+                        <option value="operateCard">Operate Card</option>
+                        <option  value="patrolCard">Patrol Card</option>
+
+                      </select>
+                    </li>
+                  </ul>
+
+                </div>
+                <div class="modal-footer">
+                    <button  id="saveBtn7" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                    <button  id="cancelBtn7" type="button" class="btn btn-light" >Annuler</button>
+                    
+                  </div>
+            </div>
+        </div>
+      </div>
+      
+      <!--------------------------------->
+      <div class="modal-backdrop fade show" id="backdrop7" style="display: none;"></div>
+    <!-- Creating a popup modal -->
+
+ <div class="modal" tabindex="-1" role="dialog" id="exampleModalCard">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Ajouter une tag</h5>
+              <button type="button" class="btn-close" aria-label="Close"></button>
+                  <!--<span aria-hidden="true">&times;</span>-->
+              </button>
+          </div>
+          <div class="modal-body">
+              <ul class="list-group list-group-flush mx-n2">
+             
+                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto col-lg-6">
+                      <h6 class="mb-0">Utilisateur associé</h6>
+                    </div>
+                    <select id="cardUser" class="form-select" aria-label="Default select example">
+                      
+                    </select>
+                  </li>
+                  </ul>
+
+                </div>
+                <div class="modal-footer">
+                    <button id="saveBtnCard" type="button" class="btn btn-outline-primary">Enregistrer</button>
+                    <button id="cancelBtnCard" type="button" class="btn btn-light" >Annuler</button>
+                </div>
+            </div>
+        </div>
+      </div>
+      
+      <!--------------------------------->
+      <div class="modal-backdrop fade show" id="backdropCard" style="display: none;"></div>   
+    
+    </div>
+        <!------------------------------- -->
+        <div class="tab-pane fade" id="tab8" role="tabpanel" aria-labelledby="tab8-tab">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="row align-items-center">
+                    <div class="col">
+                    <i class="fas fa-table me-1"></i>
+                    Card Reader Configuration
+                </div>
+                <div class="col-auto">
+                  <div class="input-group">
+                    <input autocomplete="off" id="serial8" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                    
+                    <button class="btn btn-primary" id="search8" type="button" disabled>
+                      <i class="fas fa-search"></i>
+                    </button>
+                    <div class="invalid-tooltip">
+                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                    </div>
+                  </div>
+                </div>
+                </div>   
+                </div>
+                <div class="card-body">
+                </div>
+            </div>
+        </div>
+        <!------------------------------- -->
+    </div>
+    
+         
+            </div>         
+                </main>
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy;Website 2023</div>
+
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="/static/js/scripts.js"></script>
+        <script src="/static/js/datatables-simple-demo2.js"></script>
+        <script src="/static/js/deviceModels.js"></script>
+        <script src="/static/js/siren.js"></script>
+        <script src="/static/js/ipc.js"></script>
+       <script src="/static/js/card.js"></script>
+       <script src="/static/js/keypad.js"></script>
+       <script src="/static/js/keyfob.js"></script>
+        <script>
+         /*  $(document).ready(function() {
+    $('.select2').select2();
+    $('.dropdown-toggle').dropdown();
+  });*/
+  var hidWidth;
+var scrollBarWidths = 40;
+
+var widthOfList = function(){
+  var itemsWidth = 0;
+  $('.list a').each(function(){
+    var itemWidth = $(this).outerWidth();
+    itemsWidth+=itemWidth;
+  });
+  return itemsWidth;
+};
+
+var widthOfHidden = function(){
+    var ww = 0 - $('.wrapper').outerWidth();
+    var hw = (($('.wrapper').outerWidth())-widthOfList()-getLeftPosi())-scrollBarWidths;
+    var rp = $(document).width() - ($('.nav-item.nav-link').last().offset().left + $('.nav-item.nav-link').last().outerWidth());
+    
+    if (ww>hw) {
+        //return ww;
+        return (rp>ww?rp:ww);
+    }
+    else {
+        //return hw;
+        return (rp>hw?rp:hw);
+    }
+};
+
+var getLeftPosi = function(){
+    
+    var ww = 0 - $('.wrapper').outerWidth();
+    var lp = $('.list').position().left;
+    
+    if (ww>lp) {
+        return ww;
+    }
+    else {
+        return lp;
+    }
+};
+
+var reAdjust = function(){
+  
+  // check right pos of last nav item
+  var rp = $(document).width() - ($('.nav-item.nav-link').last().offset().left + $('.nav-item.nav-link').last().outerWidth());
+  if (($('.wrapper').outerWidth()) < widthOfList() && (rp<0)) {
+    $('.scroller-right').show().css('display', 'flex');
+  }
+  else {
+    $('.scroller-right').hide();
+  }
+  
+  if (getLeftPosi()<0) {
+    $('.scroller-left').show().css('display', 'flex');
+  }
+  else {
+    $('.item').animate({left:"-="+getLeftPosi()+"px"},'slow');
+  	$('.scroller-left').hide();
+  }
+}
+
+reAdjust();
+
+$(window).on('resize',function(e){  
+  	reAdjust();
+});
+
+$('.scroller-right').click(function() {
+  
+  $('.scroller-left').fadeIn('slow');
+  $('.scroller-right').fadeOut('slow');
+  
+  $('.list').animate({left:"+="+widthOfHidden()+"px"},'slow',function(){
+    reAdjust();
+  });
+});
+
+$('.scroller-left').click(function() {
+  
+	$('.scroller-right').fadeIn('slow');
+	$('.scroller-left').fadeOut('slow');
+  
+  	$('.list').animate({left:"-="+getLeftPosi()+"px"},'slow',function(){
+  	    reAdjust();
+  	});
+});    
+
+</script>
+    </body>
+</html>

@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <title>AX PRO Wireless Alarm System
+      </title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+     
+        <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+        <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" />
+        <link href="/static/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css">
+       
+        <script src="/static/js/common.js"></script>
+
+<script src="https://kit.fontawesome.com/dbb26c55c4.js" crossorigin="anonymous"></script>
+
+        <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        
+        <link  rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.min.css"   />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.full.js"></script>
+         <!-- Include moment.js and moment-timezone libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.36/moment-timezone-with-data.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.13.6/dataRender/ellipsis.js"></script>    
+      <!-- Styles -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+<!-- Or for RTL support -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.rtl.min.css" />
+
+<!-- Scripts -->
+
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+-->
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.full.min.js"></script>
+<!------------>
+<!-- Popperjs -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha256-BRqBN7dYgABqtY9Hd4ynE+1slnEw+roEPFzQ7TRRfcg=" crossorigin="anonymous"></script>
+<!-- Tempus Dominus JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.7.13/dist/js/tempus-dominus.min.js" crossorigin="anonymous"></script>
+
+<!-- Tempus Dominus Styles -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.7.13/dist/css/tempus-dominus.min.css" crossorigin="anonymous">
+</head>
+    <body class="sb-nav-fixed">
+         
+<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+    <!-- Navbar Brand-->
+    <a class="navbar-brand ps-3" href="/">AX PRO<br> Système d'alarme
+    </a>
+    <!-- Sidebar Toggle-->
+    <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
+    <!-- Navbar Search-->
+    <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+        <!--<div class="input-group">
+            <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
+            <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
+        </div>-->
+    </form>
+    <!-- Navbar-->
+    <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <li><a id="username" class="dropdown-item" href="#!">{{username}} {{lastname}}</a></li>
+                <!--<li><a class="dropdown-item" href="#!">Settings</a></li>-->
+                <li><hr class="dropdown-divider" /></li>
+                <form id="logout-form">
+                    <button type="submit" class="dropdown-item">Déconnexion</button>
+                </form>
+            </ul>
+        </li>
+    </ul>
+    <div id="myRole" style="display: none;">{{role}}</div>
+</nav>
+
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+               
+            </div>
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid px-4">
+                        <h1 class="mt-4">
+                          Paramètres du système </h1>
+                        <ol class="breadcrumb mb-4">
+                            <!---- <li class="breadcrumb-item"><a href="/index">Dashboard</a></li>
+                            <li class="breadcrumb-item active">System Configuration</li>-->
+                        </ol>
+                        <div class="card mb-4">
+                          <ul class="nav nav-tabs" id="myTab" role="tablist">
+                              <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#network" type="button" role="tab" aria-controls="home" aria-selected="true">Gestion des options</button>
+                              </li>
+                              <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="profile-tab4" data-bs-toggle="tab" data-bs-target="#time" type="button" role="tab" aria-controls="profile" aria-selected="false">Réglage de l'heure </button>
+                              </li>
+                              <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#hik" type="button" role="tab" aria-controls="profile" aria-selected="false">Contrôle des pannes du système</button>
+                              </li>
+                              <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="profile-tab1" data-bs-toggle="tab" data-bs-target="#hik1" type="button" role="tab" aria-controls="profile" aria-selected="false">Options d'armement</button>
+                              </li>
+                              <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="profile-tab2" data-bs-toggle="tab" data-bs-target="#hik2" type="button" role="tab" aria-controls="profile" aria-selected="false">Mode Inscription </button>
+                              </li>
+                              <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="profile-tab3" data-bs-toggle="tab" data-bs-target="#logs" type="button" role="tab" aria-controls="profile" aria-selected="false">Journal </button>
+                              </li>
+                            </ul>
+                            
+                          </div>
+                          <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="network" role="tabpanel" aria-labelledby="home-tab">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                <div class="col">
+                                <i class="fas fa-table me-1"></i>
+                                Gestion des options
+                            </div>
+                            <div class="col-auto">
+                              <div class="input-group">
+                                <input id="serial1" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                
+                                <button class="btn btn-primary" id="search1" type="button" disabled>
+                                  <i class="fas fa-search"></i>
+                                </button>
+                                <div class="invalid-tooltip">
+                                  Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                </div>
+                              </div>
+                            </div>
+                            </div>   
+                            </div>
+                            <div class="card-body form1">
+                                <div class="container-fluid">
+
+                                    <div class="container">
+                                      <!-- Title -->
+                                      
+                                      <div class="d-flex justify-content-between align-items-lg-center py-3 flex-column flex-lg-row">
+                                        <button class="level2Element btn btn-outline-primary btn-sm" id="enter-edit-mode">Passer au mode d'édition</button>
+                                      <button class="btn btn-outline-primary btn-sm d-none" id="exit-edit-mode">Quitter le mode édition</button> 
+                                      <div class="hstack gap-3 d-none" id="save-cancel-buttons-container">
+                                        <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                        <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                      </div>
+                                      
+                                      </div>
+                                      
+                                      <!-- Main content -->
+                                      <div class="row">
+                                        <!-- Left side -->
+                                        <div class="col-lg-6">
+                                         
+                                          <!-- Basic information -->
+                                          <div class="card1 mb-4">
+                                            
+                                            <div class="card-body1">
+                                               <h5>Paramètre de l'appareil</h5>
+                                                <ul class="list-group list-group-flush mx-n2">
+                                                  <!--<li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">Suspendre au réarmement
+
+                                                      </h6>
+                                                      <small>Si la valeur est vraie, the security system will arm even if some zones have faults. If set to false, the system will not arm if any zones have faults.</small>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p1" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>-->
+                                                 
+                                                  
+                                                  <!---<li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">Disarm And Clear Alarm Voice Prompt</h6>
+                                                      <small>Si la valeur est vraie, a voice prompt will be played when the system is disarmed or an alarm is cleared.</small>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p5" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                                                  
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">Mandatory Arm</h6>
+                                                      <small> Si la valeur est vraie, the security system will require arming before it can be disarmed.</small>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p10" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>-->
+                                                  <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto col-lg-7">
+                                                      <h6 class="mb-0">Durée d'alarme(s)</h6>
+                                                    </div>
+                                                    <div class="input-group mb-3">
+                                                      <input id="p16" autocomplete="off" class="form-control" type="number" min="10" max="900"/>
+                                                      </div>
+                                                  </li>
+                                                  
+                                                  <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto col-lg-6">
+                                                      <h6 class="mb-0">Volume du système</h6>
+                                                    </div>
+                                                    <div class="input-group mb-3">
+                                                      <input id="p3" type="range" class="form-range" min="0" max="10" value="0" id="volume">
+                                                      <label class="form-label">Volume: <span id="timetext">0</span></label>
+                                                      </div>
+                                                  </li>
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">
+                                                        Alarme de sabotage sonore</h6>
+                                                      <small>Si la valeur est vraie, le système déclenche une alarme en cas de détection d'un sabotage.</small>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p11" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">Bouton de verrouillage du panneau
+
+                                                      </h6>
+                                                      <small>Si la valeur est vraie, le système peut être verrouillé avec une seule clé.</small>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p12" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">Suspendre au réarmement</h6>
+                                                      <small>Si la valeur est vraie, le système s’armera automatiquement même en cas de défaillance.</small>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p13" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                          
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">Certification régionale</h6>
+                                                      <small>La norme PD6662 s'applique au marché du Royaume-Uni. Si cette fonction est activée, la fonction d'armement et la logique d'alarme du panneau de contrôle changeront.</small>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p15" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                                                  <li class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto col-lg-7">
+                                                      <h6 class="mb-0">Délai d'envoi d'échec de communication (s)</h6>
+                                                    <small>La configuration définit le délai au bout lequel le défaut de communication ATP est signalé à l'ARC.</small>
+                                                    </div>
+                                                    <div class="input-group mb-3">
+                                                      <input id="p161" autocomplete="off" class="form-control" type="number" min="1800" max="15000"/>
+                                                      </div>
+                                                  </li>
+                                                  
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">Mode Économie d'énergie</h6>
+                                                     
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p21" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">Tamper Detection</h6>
+                                                    
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p22" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto col-lg-7">
+                                                      <h6 class="h6">Rétablissement du détecteur de mouvement</h6>
+                                                      <small>Cela définit le comportement des détecteurs de mouvement lorsque le système est désarmé.</small>
+                                                    </div>
+                                                    <select id="p19" class="form-select">
+                                        
+                                                      <option value="off" selected="">Désactivé</option>
+                                                      <option value="alarmRestore">Immédiatement après l'alarme</option>
+                                                      <option value="disarmRestore">Après le désarmement</option>
+                                                    </select>
+                                                  </li>
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto col-lg-7">
+                                                      <h6 class="mb-0">Paramètres de sensibilité de brouillage
+                                                      </h6>
+                                                      
+                                                    </div>
+                                                    <select id="p14" class="form-select">
+                                          
+                                                      <option value="close" selected="">Désactiver</option>
+                                                      <option value="high">Élevé</option>
+                                                      <option value="low">Faible</option>
+                                                    </select>
+                                                  </li>
+                                                  
+                                                </ul>
+                                              </div>
+                                          </div>
+                                          
+                                        </div>
+                                        <!-- Right side -->
+                                        <div class="col-lg-6 ">
+                                          
+                                         
+                                          <!-- Notification settings -->
+                                          <div class="card1 mb-4">
+                                            <div class="card-body1">
+                                                <h5 >Message sonore du panneau
+                                                </h5>
+
+                                              <ul class="list-group list-group-flush mx-n2">
+                                                <!--<li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h6 class="mb-0">Arming Promot</h6>
+                                                    <small>Si la valeur est vraie, a voice prompt will be played when the system is armed.</small>
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="p6" class="form-check-input" type="checkbox" role="switch">
+                                                  </div>
+                                                </li>-->
+                                                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h6 class="mb-0">Activer</h6>
+                                                    <small>Si la valeur est vraie, Les messages vocaux seront activés lors d'événements système.</small>
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="p4" class="form-check-input" type="checkbox" role="switch">
+                                                  </div>
+                                                </li>
+                                                <h3 class="h6">Option d'annonce vocale
+                                                </h3>
+                                                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h6 class="mb-0">Indications de défaillance lorsque le dispositif est armé</h6>
+                                                    
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="p7" class="form-check-input" type="checkbox" role="switch" checked="">
+                                                  </div>
+                                                </li>
+                                                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">Indications de défaillance lorsque le dispositif est désarmé</h6>
+                                                     
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p8" class="form-check-input" type="checkbox" role="switch" checked="">
+                                                    </div>
+                                                  </li>
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h6 class="mb-0">Annonces vocales en cas d'alarme</h6>
+                                                   
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="p9" class="form-check-input" type="checkbox" role="switch" checked="">
+                                                    </div>
+                                                  </li>
+                                                
+                                              </ul>
+                                            </div>
+                                          </div>
+                                          <!-- Status -->
+                                          <div class="card1 mb-4">
+                                            <div class="card-body1">
+                                              <h5>Panneau d'affichage LED
+                                              </h5>
+
+                                            <ul class="list-group list-group-flush mx-n2">
+                                              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h6 class="mb-0">Activer</h6>
+                              
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                  <input id="p2" class="form-check-input" type="checkbox" role="switch" checked="">
+                                                </div>
+                                              </li>
+                                              <h3 class="h6">Option d'éclairage
+                                              </h3>
+                                              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h6 class="mb-0">Le voyant de défaillance reste allumé</h6>
+                                                
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                  <input id="p17" class="form-check-input" type="checkbox" role="switch">
+                                                </div>
+                                              </li>
+                                              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h6 class="mb-0">Indicateur ezviz</h6>
+                                                 
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                  <input id="p18" class="form-check-input" type="checkbox" role="switch">
+                                                </div>
+                                              </li>
+                                              <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                <div class="ms-2 me-auto">
+                                                  <h6 class="mb-0">Le voyant d'armement reste allumé.</h6>
+                                                 
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                  <input id="p20" class="form-check-input" type="checkbox" role="switch">
+                                                </div>
+                                              </li>
+                                            </ul>
+                                            </div>
+                                          </div>
+                                         <!--<div class="card1 mb-4">
+                                            <div class="card-body1">
+                                              <h3 class="h6">Rétablissement du détecteur de mouvement</h3>
+                                              <small>This sets the behavior of motion detectors when the system is disarmed. It can be set to "off", "memory", or "auto".</small>
+                                              <select id="p19" class="form-select">
+                                        
+                                                <option value="off" selected="">Désactivé</option>
+                                                <option value="alarmRestore">Immédiatement après l'alarmee</option>
+                                                <option value="disarmRestore">Après le désarmement</option>
+                                              </select>
+                                            </div>
+                                          </div>
+                                          <div class="card1 mb-4">
+                                            <div class="card-body1">
+                                              <h6 class="mb-0">Paramètres de sensibilité de brouillage
+                                              </h6>
+                                                      <small>Si la valeur est vraie, voice prompts will be enabled for system events.</small>
+                                              <select id="p14" class="form-select">
+                                          
+                                                <option value="close" selected="">Close</option>
+                                                <option value="high">High</option>
+                                                <option value="low">Low</option>
+                                              </select>
+                                            </div>
+                                          </div>
+                                          <div class="card1 mb-4">
+                                            <div class="card-body1">
+                                              <h6 class="mb-0">Volume du système</h6>
+                                              <input id="p3" type="range" class="form-range" min="0" max="10" value="0" id="volume">
+                                              <label class="form-label">Volume: <span id="timetext">0</span></label>
+                                            </div>
+                                          </div>
+                                          <div class="card1 mb-4">
+                                            <div class="card-body1">
+                                              <h6 class="mb-0">ATP Fault Send DelayTime</h6>
+                                              <small>Determines the delay time for sending ATP faults.</small>
+                                              <input id="p16" autocomplete="off" class="form-control" type="text"/>
+                                            </div>
+                                          </div>-->
+                                        </div>
+                                      </div>
+                                    </div>
+                                    
+                                      </div>
+                            </div>
+                        </div></div>
+                        <div class="tab-pane fade" id="hik" role="tabpanel" aria-labelledby="profile-tab">
+                          <div class="card mb-4">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                <div class="col">
+                                <i class="fas fa-table me-1"></i>
+                                Contrôle des pannes du système
+                            </div>
+                            <div class="col-auto">
+                              <div class="input-group">
+                                <input id="serial2" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                
+                                <button class="btn btn-primary" id="search2" type="button" disabled>
+                                  <i class="fas fa-search"></i>
+                                </button>
+                                <div class="invalid-tooltip">
+                                  Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                </div>
+                              </div>
+                            </div>
+                            </div>   
+                            </div>
+                            <div class="card-body form2">
+                                <div class="container-fluid">
+
+                                    <div class="container">
+                                      <!-- Title -->
+                                      
+                                      <div class="d-flex justify-content-between align-items-lg-center py-3 flex-column flex-lg-row">
+                                        <button class="level2Element btn btn-outline-primary btn-sm" id="enter-edit-mode1">Passer au mode d'édition</button>
+                                      <button class="btn btn-outline-primary btn-sm d-none" id="exit-edit-mode1">Quitter le mode édition</button> 
+                                      <div class="hstack gap-3 d-none" id="save-cancel-buttons-container1">
+                                        <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                        <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                      </div>
+                                      
+                                      </div>
+                                      
+                                      <!-- Main content -->
+                                      <div class="row">
+                                        <!-- Left side -->
+                                        <div class="col-lg-8">
+                                         
+                                          <!-- Basic information -->
+                                          <div class="card1 mb-4">
+                                            
+                                            <div class="card-body1">
+                                               
+                                                <ul class="ul2 list-group list-group-flush mx-n2">
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Détecter la déconnexion de caméra réseau</h7>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="b1" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                                                  <li id="tb1" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Signaler un retard (s)</h7>
+                                                    </div> 
+                                                    <div class="form-check form-switch">
+                                                      <input id="b12" autocomplete="off" class="form-control" type="number" min="0" max="600" /></div>
+                                                  </li>
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Perte de batterie du panneau</h7>
+
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="b2" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                                                  <li id="tb2" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Signaler un retard (s)</h7>
+                                                    </div> 
+                                                    <div class="form-check form-switch">
+                                                      <input id="b13" autocomplete="off" class="form-control" type="number" min="0" max="600" /></div>
+                                                  </li>
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Batterie du panneau faible</h7>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="b3" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                                                  <li id="tb3" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Signaler un retard (s)</h7>
+                                                    </div> 
+                                                    <div class="form-check form-switch">
+                                                      <input id="b14" autocomplete="off" class="form-control" type="number" min="0" max="600"  /></div>
+                                                  </li>
+                                                <li  class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Perte de réseau local</h7>
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="b4" class="form-check-input" type="checkbox" role="switch">
+                                                  </div>
+                                                </li>
+                                                <li id="tb4" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Signaler un retard (s)</h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="b5" autocomplete="off" class="form-control" type="number" min="0" max="600"  /></div>
+                                                </li>
+                                                <li  class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Perte de réseau WiFi</h7>
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="b6" class="form-check-input" type="checkbox" role="switch">
+                                                  </div>
+                                                </li>
+                                                <li  id="tb6" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Signaler un retard (s)</h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="b7" autocomplete="off" class="form-control" type="number" min="0" max="600"  /></div>
+                                                </li>
+                                                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Perte de réseau cellulaire</h7>
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="b8" class="form-check-input" type="checkbox" role="switch">
+                                                  </div>
+                                                </li>
+                                                <li id="tb8" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Signaler un retard (s)</h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="b9" autocomplete="off" class="form-control" type="number" min="0" max="600" /></div>
+                                                </li>
+                                                <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Perte d'alimentation secteur du panneau</h7>
+                                                    
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="b10" class="form-check-input" type="checkbox" role="switch">
+                                                  </div>
+                                                </li>
+                                                <li id="tb10" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Signaler un retard (s)</h7>
+                                                  </div> 
+                                                  <div class="form-check form-switch">
+                                                    <input id="b11" autocomplete="off" class="form-control" type="number" min="0" max="600" /></div>
+                                                </li>
+                                                
+                                                </ul>
+                                              </div>
+                                          </div>
+                                          
+                                        </div>
+                                        <!-- Right side -->
+                                        
+                                      </div>
+                                    </div>
+                                    
+                                      </div>
+                            </div>
+                        </div></div>
+                              <!---------------------------->
+                              <div class="tab-pane fade" id="hik1" role="tabpanel" aria-labelledby="profile-tab1">
+                                <div class="card mb-4">
+                                  <div class="card-header">
+                                      <div class="row align-items-center">
+                                      <div class="col">
+                                      <i class="fas fa-table me-1"></i>
+                                      Options d'armement
+                                  </div>
+                                  <div class="col-auto">
+                                    <div class="input-group">
+                                      <input id="serial3" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                      
+                                      <button class="btn btn-primary" id="search3" type="button" disabled>
+                                        <i class="fas fa-search"></i>
+                                      </button>
+                                      <div class="invalid-tooltip">
+                                        Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                      </div>
+                                    </div>
+                                  </div>
+                                  </div>   
+                                  </div>
+                                  <div class="card-body form3">
+                                      <div class="container-fluid">
+      
+                                          <div class="container">
+                                            <!-- Title -->
+                                            
+                                            <div class="d-flex justify-content-between align-items-lg-center py-3 flex-column flex-lg-row">
+                                              <button class="level2Element btn btn-outline-primary btn-sm" id="enter-edit-mode2">Passer au mode d'édition</button>
+                                            <button class="btn btn-outline-primary btn-sm d-none" id="exit-edit-mode2">Quitter le mode édition</button> 
+                                            <div class="hstack gap-3 d-none" id="save-cancel-buttons-container2">
+                                              <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                              <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                            </div>
+                                            
+                                            </div>
+                                            
+                                            <!-- Main content -->
+                                            <div class="row">
+                                              <!-- Left side -->
+                                              <div class="col-lg-4">
+                                               
+                                                <!-- Notification settings -->
+                                                <div class="card1 mb-4">
+                                                  <div class="card-body1">
+                                                    <ul class="ul2 list-group list-group-flush mx-n2">
+                                                      <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Liste de contrôle de pannes à l'armement
+                                                          </h7>
+                                                        </div>
+                                                        <div class="form-check form-switch">
+                                                          <input id="c1" class="form-check-input" type="checkbox" role="switch">
+                                                        </div>
+                                                      </li>
+                                                      <!--<li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Pre Alarm</h7>
+    
+                                                        </div>
+                                                        <div class="form-check form-switch">
+                                                          <input id="c2" class="form-check-input" type="checkbox" role="switch">
+                                                        </div>
+                                                      </li>
+                                                     
+                                                    <li id="tc1" class="li2 list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Delay Time</h7>
+                                                      </div> 
+                                                      <div class="form-check form-switch">
+                                                        <input id="c3" autocomplete="off" class="form-control" type="text" /></div>
+                                                    </li>-->
+                                                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Annonces vocales défaillantes lors du désarmement
+
+                                                        </h7>
+  
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input id="c4" class="form-check-input" type="checkbox" role="switch">
+                                                      </div>
+                                                    </li>
+                                                   
+                                                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                      <div class="ms-2 me-auto">
+                                                        <h7 class="mb-0">Annonces vocales défaillantes lors de l'armement </h7>
+  
+                                                      </div>
+                                                      <div class="form-check form-switch">
+                                                        <input id="c5" class="form-check-input" type="checkbox" role="switch">
+                                                      </div>
+                                                    </li>
+                                                   
+                                                    </ul>
+                                                  </div>
+                                                </div>
+                                                
+                                              </div>
+                                              <!-- Right side -->
+                                              <div class="col-lg-8 ">
+                                                <!-- Basic information -->
+                                                <div class="card1 mb-4">
+                                                  
+                                                  <div class="card-body1">
+                                                    <ul class="list-group list-group-light">
+                                                      <li class="list-group-item">
+                                                        <div class="row">
+                                                          <div class="col-lg-6"></div>
+                                                          <div class="col-lg-4">Configuration de la détection durant l'armement</div>
+                                                          <!--<div class="col-lg-2">Arm With Fault</div>-->
+                                                        </div>
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Capot de l'appareil ouvert</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca1" value="tamperEvident">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb1" value="tamperEvident">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Échec d'interrogation de zone/appareils/hors ligne</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off"autocomplete="off" class="form-check-input" type="checkbox" id="ca2" value="offline">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb2" value="offline">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Batterie faible de zone/appareils</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca3" value="undervoltage">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb3" value="undervoltage">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Zone déclenchée</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca4" value="trigger">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb4" value="trigger">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Détecter la déconnexion de caméra réseau</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca5" value="ipcDisconnection">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb5" value="ipcDisconnection">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Perte de batterie du panneau</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca6" value="batteryLost">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb6" value="batteryLost">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Batterie du panneau faible</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca7" value="batteryLow">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb7" value="batteryLow">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Perte de réseau local</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca8" value="LANFault">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb8" value="LANFault">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Perte de réseau WiFi</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca9" value="WiFiFault">
+                                                        </div>
+                                                        <!--<<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb9" value="WiFiFault">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Perte de réseau cellulaire</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca10" value="cellularFault">
+                                                        </div>
+                                                        <!--<<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb10" value="cellularFault">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Perte d'alimentation secteur du panneau</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca11" value="power">
+                                                        </div>
+                                                        <!--<<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb11" value="power">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Perte d'alimentation secteur des périphériques
+                                                        </label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca12" value="peripheralPower">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb12" value="peripheralPower">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Défaut de connexion de l'ARC</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca13" value="ATSAbnormal">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb13" value="ATSAbnormal">
+                                                        </div>-->
+                                                      </li>
+                                                      <li class="list-group-item">
+                                                        <label class="col-lg-6 form-check-label">Vérification du brouillage</label>
+                                                        <div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="ca14" value="RFFault">
+                                                        </div>
+                                                        <!--<div class="col-lg-2 form-check form-check-inline">
+                                                          <input autocomplete="off" class="form-check-input" type="checkbox" id="cb14" value="RFFault">
+                                                        </div>-->
+                                                      </li>
+                                                    </ul>
+                                                    
+                                                    </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                          
+                                            </div>
+                                  </div>
+                              </div></div>
+                              <!--------------------------------->
+                              <div class="tab-pane fade" id="hik2" role="tabpanel" aria-labelledby="profile-tab2">
+                                <div class="card mb-4">
+                                    
+                                    <div class="card-header">
+                                        <div class="row align-items-center">
+                                        <div class="col">
+                                        <i class="fas fa-table me-1"></i>
+                                        Mode Inscription
+                                    </div>
+                                    <div class="col-auto">
+                                      <div class="input-group">
+                                        <input id="serial4" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                        
+                                        <button class="btn btn-primary" id="search4" type="button" disabled>
+                                          <i class="fas fa-search"></i>
+                                        </button>
+                                        <div class="invalid-tooltip">
+                                          Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                        </div>
+                                      </div>
+                                    </div>
+                                    </div>   
+                                    </div>
+                                    <div class="card-body form4">
+                                      <div class="container-fluid">
+      
+                                          <div class="container">
+                                            <!-- Title -->
+                                            
+                                            
+                                            
+                                            <!-- Main content -->
+                                            <div class="row">
+                                              <!-- Left side -->
+                                              <div class="col-lg-4">
+                                               
+                                                <!-- Notification settings -->
+                                                <div class="card1 mb-4">
+                                                  <div class="card-body1">
+                                                    <ul class="ul2 list-group list-group-flush mx-n1">
+                                                      <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                        <div class="ms-2 me-auto">
+                                                          <h7 class="mb-0">Mode d'inscription de l'appareil sans fil est:</h7>
+                                                        </div>
+                                                        <span id="mode" class="col-lg-4 badge bg-success">Light</span>
+                                                      </li>
+                                                     
+                                                    
+                                                    </ul>
+                                                  </div>
+                                                </div>
+                                                
+                                              </div>
+                                              <!-- Right side -->
+                                              <div class="col-lg-4 ">
+                                                <!-- Basic information -->
+                                                <div class="card1 mb-4">
+                                                  
+                                                  <div class="card-body1">
+                                                    <ul class="list-group list-group-light">
+                                                      <button class="btn btn-outline-primary btn-sm" id="enter">Activer mode d'inscription </button>
+                                                      <button class="btn btn-outline-primary btn-sm" id="exit">Désactiver mode d'inscription </button>
+                                                    
+                                                    </ul>
+                                                    
+                                                    </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                          
+                                            </div>
+                                  </div></div></div>
+                                  <!--------------------------------->
+                              <div class="tab-pane fade" id="logs" role="tabpanel" aria-labelledby="profile-tab3">
+                                <div class="card mb-4">
+                                    
+                                    <div class="card-header">
+                                        <div class="row align-items-center">
+                                        <div class="col">
+                                        <i class="fas fa-table me-1"></i>
+                                        Journal
+                                    </div>
+                                    <div class="col-auto">
+                                      
+                                    </div>
+                                    </div>   
+                                    </div>
+                                    <div class="card-body">
+                                      <div class="container-fluid">
+      
+                                          <div class="container">
+                                            <form id="logs">
+                                              <div class="row align-items-center g-3">
+                                                <div class="col-auto">
+                                                  <label for="serialLog"></label>
+                                                  <div class="input-group">
+                                                    <input id="serialLog" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" minlength="9" maxlength="9" required/>
+
+                                                    <div class="invalid-tooltip">
+                                                      Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                                    </div>
+                                                  </div>
+                                                </div> 
+                                                <div class="col-auto">
+                                                    <label for="logp1">Événement primaire:</label>
+                                                    <select id="logp1" class="form-select">
+                                                      <option value="all">Tous types</option>
+                                                      <option value="Alarm">Alarme</option>
+                                                      <option value="Operation">Opération</option>
+                                                      <option value="Exception">Erreur</option>
+                                                      <option value="Event">Événement</option>
+                                                      <option value="Mandatory">Obligatoire</option>
+                                                  </select>
+                                                  </div>
+                                                  <div class="col-auto">
+                                                    <label for="logp2">Événement secondaire:</label>
+                                                    <select id="logp2" class="form-select">
+                                                      
+                                                  </select>
+                                                  </div>
+                                                 
+                                              </div>
+                                              <div class="row align-items-center g-3">
+                                                <div class="col-auto">
+                                                  <label for="datepicker">Heure de début:</label>
+                                                  <div class="input-group">
+                                                    <input id="datepicker" autocomplete="off" class="form-control" type="text" readonly>
+                                      
+                                                  <button class="btn btn-secondary" disabled>
+                                                    <i class="fa fa-calendar" aria-hidden="true"></i>
+
+                                                  </button>
+                                                </div>
+
+                                                </div>
+                                                <div class="col-auto">
+                                                  <label for="datepicker1">Heure de fin:</label>
+                                                  <div class="input-group">
+                                                    <input id="datepicker1" autocomplete="off" class="form-control" type="text" readonly/>
+                                      
+                                                  <button class="btn btn-secondary" disabled>
+                                                    <i class="fa fa-calendar" aria-hidden="true"></i>
+
+                                                  </button>
+                                                </div>
+
+                                                </div>
+                                                <div class="col-auto">
+                                                  <label for="searchLog"></label>
+                                                  <div class="input-group">
+                                                    <button id="searchLog" type="submit" class="btn btn-primary" disabled>Recherche</button>
+                                                </div>
+                                            </div>
+                                              </div>
+                                          </form>
+                                          </div>
+                                          
+                                            </div>
+                                  </div>
+                                  <div class="card-body">
+                                    <table id="datatablesSimple3" class="display nowrap">
+                                        <thead>
+                                            <tr>
+                                                <th>Durée de fonctionnement</th>
+                                                <th>Événement primaire</th>
+                                                <th>Événement secondaire</th>
+                                                <th>Utilisateur local/distant</th>
+                                                <th>Adresse de l'hôte distant</th>
+                                                <th>Géré par</th>
+                                                <th>Paramètres</th>
+                                                
+                        
+                                            </tr>
+                                        </thead>
+                                        
+                                        <tbody>
+                                            
+                                            
+                                        </tbody>
+                                    </table>
+                                </div>
+                                </div></div>
+                                <!--------------------------------->
+                              <div class="tab-pane fade" id="time" role="tabpanel" aria-labelledby="profile-tab4">
+                                <div class="card mb-4">
+                                    
+                                    <div class="card-header">
+                                        <div class="row align-items-center">
+                                        <div class="col">
+                                        <i class="fas fa-table me-1"></i>
+                                        Réglage de l'heure
+                                    </div>
+                                    <div class="col-auto">
+                                      <div class="input-group">
+                                        <input id="serial5" autocomplete="off" class="form-control" type="text" placeholder="Saisir le n° série d'AX PRO" aria-label="Search for..." aria-describedby="btnNavbarSearch" pattern="[A-Za-z0-9]{9}" maxlength="9" required />
+                                        
+                                        <button class="btn btn-primary" id="search5" type="button" disabled>
+                                          <i class="fas fa-search"></i>
+                                        </button>
+                                        <div class="invalid-tooltip">
+                                          Veuillez entrer un numéro de série valide de 9 caractères (alphanumérique seulement).
+                                        </div>
+                                      </div>
+                                    </div>
+                                    </div>   
+                                    </div>
+                              
+                                  <div class="card-body form5">
+                                    <div class="container-fluid">
+      
+                                      <div class="container">
+                                        <!-- Title -->
+                                        
+                                        <div class="d-flex justify-content-between align-items-lg-center py-3 flex-column flex-lg-row">
+                                          <button class="level2Element btn btn-outline-primary btn-sm" id="enter-edit-mode3">Passer au mode d'édition</button>
+                                        <button class="btn btn-outline-primary btn-sm d-none" id="exit-edit-mode3">Quitter le mode édition</button> 
+                                        <div class="hstack gap-3 d-none" id="save-cancel-buttons-container3">
+                                          <button class="btn btn-light btn-sm btn-icon-text"><i class="bi bi-x"></i> <span class="text">Annuler</span></button>
+                                          <button class="btn btn-primary btn-sm btn-icon-text"><i class="bi bi-save"></i> <span class="text">Enregistrer</span></button>
+                                        </div>
+                                        
+                                        </div>
+                                        
+                                        <!-- Main content -->
+                                        <div class="row">
+                                          <!-- Left side -->
+                                          <div class="col-lg-6">
+                                           
+                                            <!-- Notification settings -->
+                                            <div class="card1 mb-4">
+                                              <div class="card-body1">
+                                                <ul class="ul2 list-group list-group-flush mx-n2">
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Heure de l'appareil
+                                                      </h7>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input id="axprotime" autocomplete="off" class="form-control" type="text"  readonly/>
+                                                    </div>
+                                                  </li>
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto col-lg-7">
+                                                      <h7 class="mb-0">Fuseau horaire
+                                                      </h7>
+                                                    
+                                                    </div>
+                                                    <select class="form-select" name="state" id="timep1">
+                                                      <option value="-12:00">(UTC-12:00) Ligne de changement de date ouest</option>
+                                                      <option value="-11:00">(UTC-11:00) Îles Midway, Samoa</option>
+                                                      <option value="-10:00">(UTC-10:00) Hawaï</option>
+                                                      <option value="-09:00">(UTC-09:00) Alaska</option>
+                                                      <option value="-08:00">(UTC-08:00) Heure du Pacifique (États-Unis et Canada)</option>
+                                                      <option value="-07:00">(UTC-07:00) Heure des Rocheuses (États-Unis et Canada)</option>
+                                                      <option value="-06:00">(UTC-06:00) Heure du Centre (États-Unis et Canada)</option>
+                                                      <option value="-05:00">(UTC-05:00) Heure de l'Est (États-Unis et Canada)</option>
+                                                      <option value="-04:30">(UTC-04:30) Caracas</option>
+                                                      <option value="-04:00">(UTC-04:00) Heure de l'Atlantique (Canada)</option>
+                                                      <option value="-03:30">(UTC-03:30) Terre-Neuve</option>
+                                                      <option value="-03:00">(UTC-03:00) Georgetown, Brasilia</option>
+                                                      <option value="-02:00">(UTC-02:00) Centre-Atlantique</option>
+                                                      <option value="-01:00">(UTC-01:00) Îles du Cap-Vert, Açores</option>
+                                                      <option value="+00:00">(UTC+00:00) Dublin, Édimbourg, Londres</option>
+                                                      <option value="+01:00">(UTC+01:00) Amsterdam, Berlin, Rome, Paris</option>
+                                                      <option value="+02:00">(UTC+02:00) Athènes, Jérusalem</option>
+                                                      <option value="+03:00">(GMT+03:00) Baghdad, Koweït, Moscou</option>
+                                                      <option value="+03:30">(UTC+03:30) Téhéran</option>
+                                                      <option value="+04:00">(UTC+04:00) Heure standard du Caucase</option>
+                                                      <option value="+04:30">(UTC+04:30) Kaboul</option>
+                                                      <option value="+05:00">(UTC+05:00) Islamabad, Karachi, Tachkent</option>
+                                                      <option value="+05:30">(UTC+05:30) Madras, Bombay, New Delhi</option>
+                                                      <option value="+05:45">(UTC+05:45) Katmandou</option>
+                                                      <option value="+06:00">(UTC+06:00) Almaty, Dakar</option>
+                                                      <option value="+06:30">(UTC+06:30) Yangon</option>
+                                                      <option value="+07:00">(UTC+07:00) Bangkok, Hanoï, Djakarta, Novossibirsk</option>
+                                                      <option value="+08:00">(UTC+08:00) Pékin, Ürümqi, Singapour, Perth</option>
+                                                      <option value="+09:00">(UTC+09:00) Séoul, Tokyo, Osaka, Sapporo</option>
+                                                      <option value="+09:30">(UTC+09:30) Adélaïde, Darwin</option>
+                                                      <option value="+10:00">(UTC+10:00) Melbourne, Sydney, Canberra, Brisbane, Hobart</option>
+                                                      <option value="+11:00">(UTC+11:00) Magadan, Îles Salomon</option>
+                                                      <option value="+12:00">(UTC+12:00) Auckland, Wellington, Fidji</option>
+                                                      <option value="+13:00">(UTC+13:00) Nuku'alofa</option>
+                                                    </select>
+                                                  </li>
+                                                  <li  class="common list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto col-lg-8">
+                                                      <h7 class="mb-0">Mode de synchronisation de l'heure</h7>
+                                                    </div> 
+                                                    <div class="common form-check form-check-inline">
+                                                      <input class="form-check-input" type="radio" name="timemode" id="timep2" value="NTP">
+                                                      <label class="form-check-label" for="NTP">NTP</label>
+                                                    </div>
+                                                    <div class="common form-check form-check-inline">
+                                                      <input class="form-check-input" type="radio" name="timemode" id="timep3" value="manual">
+                                                      <label class="form-check-label" for="manual">Manuel</label>
+                                                    </div>
+                                                    
+                                                </li>
+                                                <li class="ntp list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Adresse IP
+                                                    </h7>
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="timep4" autocomplete="off" class="form-control" type="text"/>
+                                                  </div>
+                                                </li>
+                                                <li class="ntp list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Port NTP
+                                                    </h7>
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="timep5" autocomplete="off" class="form-control" type="text"/>
+                                                  </div>
+                                                </li>
+                                                <li class="ntp list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Intervalle (min)
+                                                    </h7>
+                                                  </div>
+                                                  <div class="form-check form-switch">
+                                                    <input id="timep6" autocomplete="off" class="form-control" type="number" min="1" max="10080"/>
+                                                  </div>
+                                                </li>
+                                                <li class="man list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                  <div class="ms-2 me-auto">
+                                                    <h7 class="mb-0">Régler l'heure
+
+                                                    </h7>
+                                                  </div>
+                                                  <!--<div class="form-check form-switch">
+                                                    <input id="timep7" autocomplete="off" class="form-control" type="text"/>
+                                                  </div>-->
+                                                  <div class="form-group">
+                                
+                                                    <div class="input-group" data-target-input="nearest">
+                                                      <input autocomplete="off" id="timep7" class="form-control" />
+                                                    </div>
+                                                  </div>
+                                
+                                                </li>
+                                                
+                                                </ul>
+                                              </div>
+                                            </div>
+                                            
+                                          </div>
+                                          <!-- Right side -->
+                                          <div class="col-lg-6 ">
+                                            <!-- Basic information -->
+                                            <div class="card1 mb-4">
+                                              <h6>Heure d'été</h6>
+                                              <div class="card-body1">
+                                                <ul class="list-group list-group-light">
+                                                  <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Heure d'été</h7>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                      <input autocomplete="off" id="timep8" class="form-check-input" type="checkbox" role="switch">
+                                                    </div>
+                                                  </li>
+                                                  <li class="dst list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Heure de début</h7>
+                                                      <div class="time-row">
+                                                        <select class="form-select" name="startMonth" id="timep9">
+                                                        <option value="1">Janvier</option>
+                                                        <option value="2">Février</option> 
+                                                        <option value="3">Mars</option>
+                                                        <option value="4" selected>Avril</option>
+                                                        <option value="5">Mai</option>
+                                                        <option value="6">Juin</option>
+                                                        <option value="7">Juillet</option>
+                                                        <option value="8">Août</option>
+                                                        <option value="9">Septembre</option>
+                                                        <option value="10">Octobre</option>
+                                                        <option value="11">Novembre</option>
+                                                        <option value="12">Décembre</option>
+                                                        </select>
+                                                        <select class="form-select" name="startWeek" id="timep10">
+                                                          <option value="1" selected>Premier</option>
+                                                          <option value="2">Deuxième</option>
+                                                          <option value="3">Troisième</option>
+                                                          <option value="4">Quatrième</option>
+                                                          <option value="5">Dernier</option>
+                                                        </select>
+                                                        <select class="form-select" name="startDay" id="timep11">
+                                                          <option value="0" selected>Dimanche</option>
+                                                          <option value="1">Lundi</option>
+                                                          <option value="2">Mardi</option>
+                                                          <option value="3">Mercredi</option>
+                                                          <option value="4">Jeudi</option>
+                                                          <option value="5">Vendredi</option>
+                                                          <option value="6">Samedi</option>
+                                                        </select>
+                                                        <select class="form-select" name="startHour" id="timep12">
+                                                          <option value="00">00</option>
+                                                          <option value="01">01</option>
+                                                          <option value="02" selected>02</option>
+                                                          <option value="03">03</option>
+                                                          <option value="04">04</option>
+                                                          <option value="05">05</option>
+                                                          <option value="06">06</option>
+                                                          <option value="07">07</option>
+                                                          <option value="08">08</option>
+                                                          <option value="09">09</option>
+                                                          <option value="10">10</option>
+                                                          <option value="11">11</option>
+                                                          <option value="12">12</option>
+                                                          <option value="13">13</option>
+                                                          <option value="14">14</option>
+                                                          <option value="15">15</option>
+                                                          <option value="16">16</option>
+                                                          <option value="17">17</option>
+                                                          <option value="18">18</option>
+                                                          <option value="19">19</option>
+                                                          <option value="20">20</option>
+                                                          <option value="21">21</option>
+                                                          <option value="22">22</option>
+                                                          <option value="23">23</option>
+                                                        </select>
+                                                      </div>
+                                                  </li>
+                                                  <li class="dst list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto">
+                                                      <h7 class="mb-0">Heure de fin</h7>
+                                                      <div class="time-row">
+                                                        <select class="form-select" name="startMonth" id="timep13">
+                                                        <option value="1">Janvier</option>
+                                                        <option value="2">Février</option> 
+                                                        <option value="3">Mars</option>
+                                                        <option value="4">Avril</option>
+                                                        <option value="5">Mai</option>
+                                                        <option value="6">Juin</option>
+                                                        <option value="7">Juillet</option>
+                                                        <option value="8">Août</option>
+                                                        <option value="9">Septembre</option>
+                                                        <option value="10" selected>Octobre</option>
+                                                        <option value="11">Novembre</option>
+                                                        <option value="12">Décembre</option>
+                                                        </select>
+                                                        <select class="form-select" name="startWeek" id="timep14">
+                                                          <option value="1">Premier</option>
+                                                          <option value="2">Deuxième</option>
+                                                          <option value="3">Troisième</option>
+                                                          <option value="4">Quatrième</option>
+                                                          <option value="5" selected>Dernier</option>
+                                                        </select>
+                                                        <select class="form-select" name="startDay" id="timep15">
+                                                          <option value="0" selected>Dimanche</option>
+                                                          <option value="1">Lundi</option>
+                                                          <option value="2">Mardi</option>
+                                                          <option value="3">Mercredi</option>
+                                                          <option value="4">Jeudi</option>
+                                                          <option value="5">Vendredi</option>
+                                                          <option value="6">Samedi</option>
+                                                        </select>
+                                                        <select class="form-select" name="startHour" id="timep16">
+                                                          <option value="00">00</option>
+                                                          <option value="01">01</option>
+                                                          <option value="02" selected>02</option>
+                                                          <option value="03">03</option>
+                                                          <option value="04">04</option>
+                                                          <option value="05">05</option>
+                                                          <option value="06">06</option>
+                                                          <option value="07">07</option>
+                                                          <option value="08">08</option>
+                                                          <option value="09">09</option>
+                                                          <option value="10">10</option>
+                                                          <option value="11">11</option>
+                                                          <option value="12">12</option>
+                                                          <option value="13">13</option>
+                                                          <option value="14">14</option>
+                                                          <option value="15">15</option>
+                                                          <option value="16">16</option>
+                                                          <option value="17">17</option>
+                                                          <option value="18">18</option>
+                                                          <option value="19">19</option>
+                                                          <option value="20">20</option>
+                                                          <option value="21">21</option>
+                                                          <option value="22">22</option>
+                                                          <option value="23">23</option>
+                                                        </select>
+                                                      </div>
+                                                  </li>
+                                                  <li class="dst list-group-item px-0 d-flex justify-content-between align-items-start">
+                                                    <div class="ms-2 me-auto col-lg-6">
+                                                      <h7 class="mb-0">Décalage DST</h7>
+                                                    </div>
+                                                    <select id="timep17" class="form-select" aria-label="Default select example">
+                                                      <option value="00:30">
+                                                        30Minute(s)
+                                                      </option>
+                                                      <option value="01:00">
+                                                        60Minute(s)
+                                                      </option>  
+                                                      <option value="01:30">
+                                                        90Minute(s)
+                                                      </option>  
+                                                      <option value="02:00">
+                                                        120Minute(s)
+                                                      </option>  
+                                                    </select>
+                                                  </li>
+                                                </ul>
+                                                
+                                                </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      
+                                        </div>
+                                </div>
+                                </div></div>
+                      </div>
+                    </div>
+                </main>
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy;Website 2023</div>
+
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="/static/js/scripts.js"></script>
+
+        <script src="/static/js/datatables-simple-demo.js"></script>
+        <script src="/static/js/sys-options.js"></script>
+        <script src="/static/js/sys-faults.js"></script>
+        <script src="/static/js/process.js"></script>
+        <script src="/static/js/mode.js"></script>
+        <script src="/static/js/logs.js"></script>
+        <script src="/static/js/time.js"></script>
+        <script type="text/javascript">
+          
+        </script>
+    </body>
+</html>

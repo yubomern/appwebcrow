@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/webmqqt.dir/app_28.cpp.o -o webmqqt  -lpthread -lpthread 

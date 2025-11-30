@@ -1,0 +1,134 @@
+#include <crow.h>
+#include <thread>
+#include <queue>
+#include <mutex>
+#include <condition_variable>
+#include <atomic>
+#include <string>
+#include <iostream>
+#include <sstream>
+#include <chrono>
+#include <vector>
+#include <cstring>
+#include <arpa/inet.h>
+#include <unistd.h>
+
+struct Command {
+    std::string topic;
+    std::string message;
+};
+
+// Shared queue between MQTT and web threads
+std::queue<Command> commandQueue;
+std::mutex queueMutex;
+std::condition_variable queueCond;
+std::atomic<bool> running(true);
+
+// Simple MQTT 3.1.1 client (connect + publish)
+void mqtt_client_thread(const std::string &server_ip, int port) {
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock < 0) { perror("socket"); return; }
+
+    sockaddr_in server_addr{};
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_port = htons(port);
+    inet_pton(AF_INET, server_ip.c_str(), &server_addr.sin_addr);
+
+    if (connect(sock, (sockaddr*)&server_addr, sizeof(server_addr)) < 0) {
+        perror("connect");
+        close(sock);
+        return;
+    }
+    std::cout << "[MQTT] Connected to broker " << server_ip << ":" << port << "\n";
+
+    // Build simple CONNECT packet
+    std::string client_id = "cpp_client";
+    std::vector<uint8_t> connect_packet;
+    connect_packet.push_back(0x10); // CONNECT
+    std::string payload;
+    payload += '\x00'; payload += '\x04'; payload += "MQTT"; // Protocol Name
+    payload += '\x04'; // Protocol Level
+    payload += '\x02'; // Connect Flags (clean session)
+    payload += '\x00'; payload += '\x3C'; // Keep alive = 60s
+    payload += '\x00'; payload += client_id.size();
+    payload += client_id;
+    connect_packet.push_back(payload.size());
+    connect_packet.insert(connect_packet.end(), payload.begin(), payload.end());
+
+    send(sock, connect_packet.data(), connect_packet.size(), 0);
+    std::cout << "[MQTT] CONNECT sent\n";
+
+    while (running) {
+        // Check queue for commands
+        std::unique_lock<std::mutex> lock(queueMutex);
+        queueCond.wait_for(lock, std::chrono::milliseconds(100), [] { return !commandQueue.empty() || !running; });
+        while (!commandQueue.empty()) {
+            Command cmd = commandQueue.front();
+            commandQueue.pop();
+            lock.unlock();
+
+            // Build simple PUBLISH packet
+            std::vector<uint8_t> pub;
+            pub.push_back(0x30); // PUBLISH
+            std::string topic_msg;
+            topic_msg += '\x00'; topic_msg += cmd.topic.size();
+            topic_msg += cmd.topic;
+            topic_msg += cmd.message;
+            pub.push_back(topic_msg.size());
+            pub.insert(pub.end(), topic_msg.begin(), topic_msg.end());
+            send(sock, pub.data(), pub.size(), 0);
+            std::cout << "[MQTT] Published: " << cmd.topic << " -> " << cmd.message << "\n";
+
+            lock.lock();
+        }
+    }
+
+    close(sock);
+    std::cout << "[MQTT] Client stopped\n";
+}
+
+// Web server thread
+void web_server_thread(int port) {
+    crow::SimpleApp app;
+
+    // Serve index.html
+    CROW_ROUTE(app, "/")
+    ([] {
+        std::ifstream t("index.html");
+        std::stringstream buffer;
+        buffer << t.rdbuf();
+        return buffer.str();
+    });
+
+    // POST /send to queue MQTT messages
+    CROW_ROUTE(app, "/send").methods(crow::HTTPMethod::POST)
+    ([](const crow::request &req) {
+        auto x = crow::json::load(req.body);
+        if (!x)
+            return crow::response(400);
+
+        Command cmd{x["topic"].s(), x["message"].s()};
+        {
+            std::lock_guard<std::mutex> lock(queueMutex);
+            commandQueue.push(cmd);
+        }
+        queueCond.notify_one();
+        return crow::response(200, "Message queued");
+    });
+
+    app.port(port).multithreaded().run();
+}
+
+int main() {
+    std::thread mqttThread(mqtt_client_thread, "163.172.99.182", 1883);
+    std::thread webThread(web_server_thread, 18089);
+
+    std::cout << "Press Enter to stop...\n";
+    std::cin.get();
+    running = false;
+    queueCond.notify_all();
+
+    mqttThread.join();
+    webThread.detach(); // Crow stops automatically on exit
+    return 0;
+}
